@@ -9,28 +9,42 @@ Quizlet Alternative
 
 
 ## Features
-1.   Create/delete a flashcards
+1.  Create/delete a flashcards
+    - difficulty level(per card)
 2.  Tagging/grouping by subject
 3.  Account Management (add/delete)
-4.  Study guides
-5.  AI Flashcard Maker
-6.  Mock Test
-    - Timer
-    - Choose study groups
-    - Performance Summary
-7.  Gamified Systems
-8.  External user feedback system
-9.  Classroom functionality
-10. Set up reminders
-11. Progress Trackers
-    - Quiz Performance
-    - Topic Coverage
+   - display your flash cards
 
-### Iteration 1
-- Create/delete a flashcards
-- Tagging/grouping by subject
-- Account Management (add/delete)
-- 
-### Iteration 2
-- 
-### Iteration 3
+4. *Study guides*
+   - Article with flashcards baked in
+5. *AI Flashcard Maker*
+6. Mock Test
+  - pick from randomized flashcards
+  - Timer
+  - Choose study groups
+  - Performance Summary
+7. Gamified Systems
+  - gain xp from doing things 
+  - creating flashcards, finishing tests, completing study guides
+  - xp gets you to a certain level
+8. *external user feedback system*
+9.  classroom functionality
+10. Set up reminders/notifications
+11. Progress Trackers
+   - Quiz Performance 
+   - Topic Coverage 
+12. Follow users
+   - Notified whenever a new set of flashcards are added
+
+
+
+### Iteration 1 (14 days)
+- Create/delete a flashcards #high
+- Account Management (add/delete) #high
+- Tagging/grouping by subject #med
+### Iteration 2 (28 days)
+- Mock Test 
+- Study Guide
+- Reminders
+### Iteration 3 (21 days)
+- Gamified System
