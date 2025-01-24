@@ -1,65 +1,21 @@
-# A02-G16-BlackJacK
 
+# (Examit) Vision Statement    
 
-# Iteration 0
+Examit is a student focused study tool designed to help learn a variety of subjects using flashcards, study guides, and mock tests. It features performance reviews and a rewards system to boost engagement.
 
-## (Examit) Vision Statement    
+The system is an educational platform aimed primarily at students, offering a dynamic way to study through customizable flashcards, study guides, and mock tests. Users will be able to create their own learning material or utilize content shared by others within the community. The platform's account management system allows users to publicly display or hide their content, promoting user privacy while facilitating easy sharing and collaboration across peers.
 
-Examit is a comprehensive study tool designed to help students and educators learn and teach a variety of subjects using flashcards, study guides, and mock tests. It features performance reviews and a rewards system to boost engagement and efficiency.
+For students, Examit provides an interactive way to reinforce learning and track progress. They can create flashcards, and study guides which combine a student’s personal notes, external notes, and flashcards into a single space. Students can also browse and utilize high-quality content curated by other users. To further enhance their learning experience, the platform includes performance tracking, allowing students to review their strengths and weaknesses based on mock test results and study guide completion.
 
-Examit is an all-in-one educational platform aimed primarily at students, offering a dynamic way to study through customizable flashcards, study guides, and mock tests. Users will have the flexibility to create their own learning materials or utilize content shared by others within the community. The platform's account management system allows users to publicly display their content, facilitating easy sharing and collaboration across peers and educators.
+Teachers may also find Examit as a useful tool to support their students as it enables them to share planned study materials and quizzes directly with their students through their profiles. The performance review feature allows teachers to monitor students progress, identify areas of improvement, and offer targeted feedback. 
 
-For students, Examit provides an intuitive and interactive way to reinforce learning and track progress. They can create personalized study materials tailored to their learning style or browse and utilize high-quality content curated by other users. To further enhance their learning experience, the platform includes performance tracking, enabling students to review their strengths and weaknesses based on mock test results and study guide completion.
+A standout aspect of Examit is its incorporation of a rewards system that encourages continuous engagement. Users can earn experience points for completing various tasks such as creating flashcards, finishing tests, and completing study guides. Students can set timers during mock tests to improve their time management. They can level up their accounts, unlocking visual progression and achievements that keep them motivated and engaged with their studies. To ensure students get quality study material, users can rate and review other content provided by others. Users can leave feedback on shared study guides and tests, ensuring that the highest-quality content has the highest ratings. This ensures a collaborative learning environment where students can rely on peer-reviewed materials to enhance their study experience.
 
-Teachers will find Examit particularly valuable as it enables them to share structured study materials and quizzes directly with their students through their profiles. The performance review feature allows teachers to monitor students' progress, identify areas of improvement, and offer targeted feedback. This feature enhances classroom engagement and ensures a more personalized learning experience.
+The value of Examit lies in its simple design and user engagement strategies. The platform is designed to be straightforward and user-friendly, allowing students to navigate and utilize its features effortlessly, without the need for a steep learning curve. The rewards system acts as an incentive, making studying more enjoyable and goal oriented. Furthermore, the collaboration and review system promotes a sense of community. With Examit, learning becomes more engaging, structured, and effective. 
 
-A standout aspect of Examit is its content rating and review system. Users can leave feedback on shared study guides and tests, ensuring that the highest-quality resources gain visibility. This fosters a collaborative learning environment where students and educators can rely on peer-reviewed materials to enhance their study experience.
-
-To further motivate users, Examit incorporates an innovative rewards system that encourages continuous engagement. Users can earn points for completing various tasks such as creating flashcards, finishing tests, and completing study guides. As users accumulate points, they can level up their accounts, unlocking new features and achieving milestones that keep them motivated and engaged with their studies.
-
-The value of Examit lies in its user catered design and efficiency in fostering effective learning. The platform is designed to be simple and intuitive, ensuring that students can easily navigate and use its features without steep learning curves. The system gives its user the reigns to curate their own learning process, or they can check out other users and see if it works for them. The rewards system acts as an incentive, making studying more enjoyable and goal oriented. Furthermore, the collaboration and review system promotes a sense of community, allowing students and teachers to work together towards academic success. With Examit, learning becomes more engaging, structured, and effective.
-
-Examit will be considered a success if there’s high engagement on active users creating, sharing, and utilizing study materials. (this not good enuff, we gotta fix)
-
-
-
-## Features
-1.  Create/delete a flashcards
-    - difficulty level(per card)
-2.  Tagging/grouping by subject
-3.  Account Management (add/delete)
-   - display your flash cards
-
-4. *Study guides*
-   - Article with flashcards baked in
-5. *AI Flashcard Maker*
-6. Mock Test
-  - pick from randomized flashcards
-  - Timer
-  - Choose study groups
-  - Performance Summary
-7. Gamified Systems
-  - gain xp from doing things 
-  - creating flashcards, finishing tests, completing study guides
-  - xp gets you to a certain level
-8. *external user feedback system*
-9.  classroom functionality
-10. Set up reminders/notifications
-11. Progress Trackers
-   - Quiz Performance 
-   - Topic Coverage 
-12. Follow users
-   - Notified whenever a new set of flashcards are added
-
-
-
-### Iteration 1 (14 days)
-- Create/delete a flashcards #high
-- Account Management (add/delete) #high
-- Tagging/grouping by subject #med
-### Iteration 2 (28 days)
-- Mock Test 
-- Study Guide
-- Reminders
-### Iteration 3 (21 days)
-- Gamified System
+Examit will be considered a success if
+   - We achieve at least 10,000 registered users within the first year.
+   - Maintain an active user retention rate of 80% for an entire academic term.
+   - Users complete at least 3 study activities (flashcards, study guides, or mock tests) per week on average.
+   - At least 60% of users should engage with the rewards system by earning points or completing activities to level up their accounts.
+   - Achieve a usability rating of 85% or higher in user satisfaction surveys.
