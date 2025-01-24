@@ -1,5 +1,5 @@
 
-# (Examit) Vision Statement    
+# Examit (Vision Statement)    
 
 Examit is a student focused study tool designed to help learn a variety of subjects using flashcards, study guides, and mock tests. It features performance reviews and a rewards system to boost engagement.
 
