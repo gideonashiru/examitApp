@@ -2,7 +2,6 @@
 
 
 # Iteration 0
-Quizlet Alternative
 
 ## (Examit) Vision Statement    
 
