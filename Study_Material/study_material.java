@@ -5,8 +5,8 @@ import java.util.Objects;
 import javax.print.attribute.standard.Sides;
 public class study_material
 {
-    private String SID ;
-    private String owner ;
+    private String SID;
+    private String owner;
     private int Material_Type;
 
     public study_material()
