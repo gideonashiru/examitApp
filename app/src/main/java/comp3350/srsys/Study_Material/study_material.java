@@ -1,4 +1,4 @@
-package Study_Material;
+package comp3350.srsys.Study_Material;
 
 import java.util.ArrayList;
 import java.util.Objects;
