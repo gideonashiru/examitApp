@@ -44,6 +44,13 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.srsys.presentation.CoursesActivity" />
         </activity>
+        <activity
+            android:name="comp3350.srsys.presentation.MaterialListActivity"
+            android:label="@string/title_activity_courses" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.srsys.presentation.HomeActivity" />
+        </activity>
 
     </application>
 
