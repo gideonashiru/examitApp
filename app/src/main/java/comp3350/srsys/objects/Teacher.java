@@ -1,0 +1,13 @@
+package comp3350.srsys.objects;
+
+// sub class of the user abstract class
+public class Teacher extends User {
+    public Teacher(String username, String email, String password) {
+        super(username, email, password);
+    }
+
+    @Override
+    public String getUserType() {
+        return "Teacher";
+    }
+}
