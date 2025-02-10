@@ -1,7 +1,10 @@
-package comp3350.srsys.objects;
+package comp3350.srsys.Study_Material;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
 //For each object, an xml defines the UI layout, an activity class controls the display flow with the xml.
@@ -12,33 +15,33 @@ import java.util.List;
 //I wonder if we can check sample builtin xmls in android studio, I don't see the option
 
 
-public class StudyMaterial
+public class study_material
 {
     private String SID;
     private String owner;
-    private int materialType;
+    private int Material_Type;
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
 
-    public StudyMaterial()
+    public study_material()
     {
         SID = null;
         owner = null;
-        materialType = 0;
+        Material_Type = 0;
     }
 
-    public StudyMaterial(String nSID , String creator , int type)
+    public study_material(String nSID , String creator , int type)
     {
         SID = nSID;
         owner = creator;
-        materialType = type;
+        Material_Type = type;
     }
-    public void addTag(String tag)
+    public void Add_Tag(String tagname)
     {
-        Tags.add(tag);
+        Tags.add(tagname);
     }
-    public ArrayList<String> getTags(){
+    public ArrayList<String> Get_Tags(){
         return Tags;
     }
 
@@ -51,14 +54,14 @@ public class StudyMaterial
         return Tags.get(index);
     }
 
-    public String getID(){
+    public String Get_ID(){
         return SID;
     }
-    public String getOwner(){
+    public String Get_owner(){
         return owner;
     }
-    public int getType(){
-        return materialType;
+    public int Get_Type(){
+        return Material_Type;
     }
 
     //Kunhao's part below
