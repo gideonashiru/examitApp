@@ -2,6 +2,7 @@ package comp3350.srsys.objects;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.lang.Object;
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
 //For each object, an xml defines the UI layout, an activity class controls the display flow with the xml.
@@ -129,6 +130,19 @@ public class StudyMaterial
         }
 
         return result;
+    }
+
+    public String tagInOne(){
+
+        StringBuilder result = new StringBuilder();
+        for(String tag : this.Tags){
+            result.append(tag);
+            result.append(", ");
+        }
+        if(result.length() != 0){
+            result.setLength(result.length() - 2);
+        }
+        return result.toString();
     }
 
 

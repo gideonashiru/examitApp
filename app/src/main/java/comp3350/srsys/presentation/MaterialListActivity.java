@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import comp3350.srsys.R;
+import comp3350.srsys.persistence.stubs.StudyMaterialStub;
 import comp3350.srsys.objects.StudyMaterial;
 
 
@@ -35,15 +36,16 @@ public class MaterialListActivity extends Activity {
         setContentView(R.layout.material_list);
 
 
-        StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
-        StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);
-        StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
+        //StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
+        //StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);
+        //StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
         try
         {
-            materialList = new ArrayList<StudyMaterial>();
-            materialList.add(testItem1);
-            materialList.add(testItem2);
-            materialList.add(testItem3);
+            StudyMaterialStub stubList = new StudyMaterialStub();
+            materialList = stubList.studyMaterials;
+            //materialList.add(testItem1);
+            //materialList.add(testItem2);
+            //materialList.add(testItem3);
             itemArrayAdapter = new ArrayAdapter<StudyMaterial>(this, R.layout.material_item, R.id.textView1, materialList)
             {
                 @Override
@@ -56,7 +58,7 @@ public class MaterialListActivity extends Activity {
 
                     text1.setText(materialList.get(position).getID());
                     text2.setText(materialList.get(position).getOwner());
-                    text3.setText((String)"Tags, Tags, Tags, Tags....");
+                    text3.setText(materialList.get(position).tagInOne());
 
                     return view;
                 }
