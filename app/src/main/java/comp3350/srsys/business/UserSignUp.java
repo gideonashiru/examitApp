@@ -1,10 +1,10 @@
 package comp3350.srsys.business;
 
-import comp3350.srsys.persistence.stubs.IUserDatabase;
+import comp3350.srsys.database.IUserDatabase;
 import comp3350.srsys.objects.Student;
 import comp3350.srsys.objects.Teacher;
 import comp3350.srsys.objects.User;
-import comp3350.srsys.utilities.PasswordHasher;
+import comp3350.srsys.utils.PasswordHasher;
 
 public class UserSignUp {
     private IUserDatabase userDatabase; // an Instance of a stub database that will hold users

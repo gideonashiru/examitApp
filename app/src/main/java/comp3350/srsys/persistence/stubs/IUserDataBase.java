@@ -1,4 +1,4 @@
-package comp3350.srsys.persistence.stubs;
+package comp3350.srsys.database;
 
 import comp3350.srsys.objects.User;
 
