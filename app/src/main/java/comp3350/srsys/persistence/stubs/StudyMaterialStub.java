@@ -4,9 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.srsys.objects.StudyMaterial;
+import comp3350.srsys.persistence.StudyMaterialPersistence;
 
-public class StudyMaterialStub {
-    public List<StudyMaterial> studyMaterials;
+public class StudyMaterialStub implements StudyMaterialPersistence {
+    private ArrayList<StudyMaterial> studyMaterials;
 
     public StudyMaterialStub() {
         studyMaterials = new ArrayList<>();
@@ -61,5 +62,8 @@ public class StudyMaterialStub {
 
     }
 
-
+    @Override
+    public ArrayList<StudyMaterial> getList() {
+        return studyMaterials;
+    }
 }

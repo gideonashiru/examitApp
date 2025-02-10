@@ -42,7 +42,7 @@ public class MaterialListActivity extends Activity {
         try
         {
             StudyMaterialStub stubList = new StudyMaterialStub();
-            materialList = stubList.studyMaterials;
+            materialList = stubList.getList();
             //materialList.add(testItem1);
             //materialList.add(testItem2);
             //materialList.add(testItem3);
