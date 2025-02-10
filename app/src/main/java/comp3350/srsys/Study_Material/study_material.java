@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import javax.print.attribute.standard.Sides;
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
 //For each object, an xml defines the UI layout, an activity class controls the display flow with the xml.
