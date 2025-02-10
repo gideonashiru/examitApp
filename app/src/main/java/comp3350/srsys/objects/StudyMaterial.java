@@ -16,7 +16,7 @@ public class StudyMaterial
 {
     private String SID;
     private String owner;
-    private int Material_Type;
+    private int materialType;
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
@@ -25,14 +25,14 @@ public class StudyMaterial
     {
         SID = null;
         owner = null;
-        Material_Type = 0;
+        materialType = 0;
     }
 
     public StudyMaterial(String nSID , String creator , int type)
     {
         SID = nSID;
         owner = creator;
-        Material_Type = type;
+        materialType = type;
     }
     public void addTag(String tagname)
     {
@@ -58,7 +58,7 @@ public class StudyMaterial
         return owner;
     }
     public int getType(){
-        return Material_Type;
+        return materialType;
     }
 
     //Kunhao's part below
