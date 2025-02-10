@@ -1,9 +1,9 @@
-package comp3350.srsys.utils;
+package comp3350.srsys.utilities;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-public class PasswordManager {
+public class PasswordHasher {
 
     // Hashes a password using SHA-256
     public static String hashPassword(String password) {

@@ -1,4 +1,4 @@
-package comp3350.srsys.database;
+package comp3350.srsys.persistence.stubs;
 
 import comp3350.srsys.objects.User;
 import java.util.ArrayList;
@@ -23,6 +23,11 @@ public class StubUserDatabase implements IUserDatabase {
             }
         }
         return null;
+    }
+
+    @Override
+    public boolean checkUserExists(String email) {
+        return false;
     }
 
 }
