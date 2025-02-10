@@ -1,14 +1,13 @@
 package comp3350.srsys.persistence.stubs;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import comp3350.srsys.objects.User;
-import comp3350.srsys.persistence.StudentTwoPersistence;
+import comp3350.srsys.persistence.UserPersistence;
 
-public class StudentTwoPersistenceStub implements StudentTwoPersistence {
-    private static final List<User> users = new ArrayList<>();
+public class UserPersistenceStub implements UserPersistence {
+    private final List<User> users = new ArrayList<>();
 
     @Override
     // add a users to the list of users

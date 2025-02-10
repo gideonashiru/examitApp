@@ -1,19 +1,16 @@
 package comp3350.srsys.business;
 
 import comp3350.srsys.objects.StudentTwo;
-import comp3350.srsys.persistence.StudentPersistence;
-import comp3350.srsys.objects.Student;
 import comp3350.srsys.objects.Teacher;
 import comp3350.srsys.objects.User;
-import comp3350.srsys.persistence.StudentTwoPersistence;
+import comp3350.srsys.persistence.UserPersistence;
+import comp3350.srsys.persistence.stubs.UserPersistenceStub;
 import comp3350.srsys.utilities.PasswordManager;
 
 public class UserSignUp {
-    private StudentTwoPersistence userDatabase; // an Instance of a stub database that will hold users
-
-    // constructor - initialize a user Database
-    public UserSignUp(StudentPersistence database) {
-        this.userDatabase = (StudentTwoPersistence) database;
+    private UserPersistence userDatabase;
+    public UserSignUp(UserPersistence database) {
+        this.userDatabase = database;
     }
 
     // register a user for the first time, with credentials validation
