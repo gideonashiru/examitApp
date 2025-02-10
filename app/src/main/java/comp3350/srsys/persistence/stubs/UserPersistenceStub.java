@@ -32,4 +32,5 @@ public class UserPersistenceStub implements UserPersistence {
         return getUserByEmail(email) != null;
     }
 
+
 }
