@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Question Input -->
+    <EditText
+        android:id="@+id/editQuestion"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter Question" />
+
+    <!-- Answer Input -->
+    <EditText
+        android:id="@+id/editAnswer"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter Answer"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Flashcard Set Selection -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Flashcard Set to Add to:"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"/>
+
+    <ListView
+        android:id="@+id/listFlashcardSets"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:choiceMode="singleChoice"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Button to create a new set -->
+    <Button
+        android:id="@+id/btnCreateSet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Create New Flashcard Set"
+        android:layout_marginTop="8dp"/>
+
+    <!-- Button to Save Flashcard -->
+    <Button
+        android:id="@+id/btnSaveFlashcard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save Flashcard"
+        android:layout_marginTop="16dp"/>
+</LinearLayout>

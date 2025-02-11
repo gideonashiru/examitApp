@@ -84,7 +84,21 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.srsys.presentation.HomeActivity" />
         </activity>
+        <activity
+            android:name=".presentation.FlashCardActivity"
+            android:label="Examit: Flashcards">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.FlashCardActivity"/>
+        </activity>
 
+        <activity
+            android:name=".presentation.CreateFlashCardActivity"
+            android:label="Examit: Flashcards">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.CreateFlashCardActivity"/>
+        </activity>
     </application>
 
 </manifest>
