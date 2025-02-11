@@ -1,0 +1,43 @@
+package comp3350.srsys.persistence.stubs;
+
+import java.util.ArrayList;
+import java.util.List;
+import comp3350.srsys.objects.User;
+import comp3350.srsys.persistence.UserPersistence;
+
+public class UserPersistenceStub implements UserPersistence {
+    private final List<User> users = new ArrayList<>();
+
+    // create a public constructor, add dummy data
+
+    @Override
+    public boolean addUser(User user) {
+        users.add(user);
+        return true;
+    }
+
+    @Override
+    public User getUserByEmail(String email) {
+        for (User user : users) {
+            if (user.getEmail().equals(email)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public boolean checkUserExists(String email) {
+        return getUserByEmail(email) != null;
+    }
+
+    @Override
+    public boolean checkUsernameExists(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}

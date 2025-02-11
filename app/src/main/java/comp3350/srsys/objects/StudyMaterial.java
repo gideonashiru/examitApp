@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.lang.Object;
 
+
 //Kunhao: We will need a toString() method implemented, it provides text to display.
 //For each object, an xml defines the UI layout, an activity class controls the display flow with the xml.
 //A list object can be used to store data, and ArrayAdaptor uses the list and layouts specified to print stuff, it calls toString().
