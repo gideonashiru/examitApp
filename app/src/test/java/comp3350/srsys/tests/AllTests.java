@@ -15,7 +15,7 @@ import comp3350.srsys.tests.business.CalculateGPATest;
         CourseTest.class,
         SCTest.class,
         CalculateGPATest.class,
-        TagTest.class
+        StudyMaterialTest.class
 })
 public class AllTests
 {
