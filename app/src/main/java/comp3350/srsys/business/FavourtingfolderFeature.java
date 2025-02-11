@@ -1,8 +1,11 @@
 /*
-* DB we will be useing persistence.StudyMaterialPersistence.getlist() in the test file
+* for theDB we will be using persistence.StudyMaterialPersistence.getlist() in the test file
+* AddStudyMaterialtoFolder have different version , if the user didnt indecate which folder , the study material will be added to the default which is the "favourited"
 *
+* getMaterialsInFolderIndex will implement the auto delete part , since it will compare with the DB , and see if the study material is still in the db , if not remove it
+* most of the method will be using it so it is kind of auto
 *
-*
+*getMaterialsInFolder is just like getMaterialsInFolderIndex but do not return index list but the study material content
 * */
 package comp3350.srsys.business;
 import java.util.List;

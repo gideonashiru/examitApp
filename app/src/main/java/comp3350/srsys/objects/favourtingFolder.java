@@ -1,3 +1,10 @@
+/* This is a folder object
+*
+*
+*
+*
+* */
+
 package comp3350.srsys.objects;
 
 import java.util.HashMap;
