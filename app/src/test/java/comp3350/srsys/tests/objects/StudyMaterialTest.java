@@ -8,13 +8,16 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 
-public class TagTest {
+public class StudyMaterialTest {
 
     @Test
     public void testNormal(){
 
-        System.out.println("\nTesting Tag interface in StudyMaterial class");
+        System.out.println("\nTesting StudyMaterial class");
         StudyMaterial testCase = new StudyMaterial("Test 1", "Kunhao", 1);
+        assert testCase.getID().equals("Test 1");
+        assert testCase.getOwner().equals("Kunhao");
+        assert testCase.getType() == 1;
         ArrayList<String> testTags = new ArrayList<>();
         ArrayList<String> emptyTags = new ArrayList<>();
         testTags.add("1");
@@ -35,8 +38,12 @@ public class TagTest {
         assert testCase.removeTags(testTags) == 1;
         assert testCase.removeTags(testTags) == 0;
         assert testCase.modifyTags(testTags) == 1;
+        assert testCase.getTags().contains("1");
+        assert testCase.getTags().size() == 1;
+        testCase.addTag("test");
+        assert testCase.getTags().size() == 2;
 
 
-        System.out.println("Finished testing Tag interface");
+        System.out.println("Finished testing StudyMaterial interface");
     }
 }
