@@ -1,4 +1,5 @@
 package app.src.main.java.comp3350.srsys.business;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Filter;
 
@@ -6,14 +7,47 @@ import comp3350.srsys.objects.StudyMaterial;
 public class StudyMaterialFilter {
     //filter by study material and grouping
     private List<StudyMaterial> TheList;
+    private List<StudyMaterial> StudyMaterialDB;
+
+    // need to call studymaterial DB
     public StudyMaterialFilter(List<StudyMaterial> TargetList) {
         TheList = TargetList;
+        StudyMaterialDB = null;
     }
-    public FilterByTag(){
-
+    public void setStudyMaterialDB(List<StudyMaterial>  DB){
+        this.StudyMaterialDB = DB;
     }
-    public FilterByType(){
+    //return list of studyMaterial
+    public List<StudyMaterial>FilterByTag(List<String> Tags){
+        List<StudyMaterial> returnList = new ArrayList<StudyMaterial>();
+                    if (Tags != null) {
 
+                        for (int j = 0; j < TheList.size(); j++) {
+                            if (TheList.get(j).getTags().containsAll(Tags)) {
+                                returnList.add(TheList.get(j));
+                            }
+                        }
+                    } else {
+                        System.out.print("Tags cannot be null");
+                        return null;
+                    }
+                return returnList;
+    }
+    // return list of Study material
+    public List<StudyMaterial>FilterByType(int type){
+        List<StudyMaterial> returnList = new ArrayList<StudyMaterial>();
+        if (type>0 && type <=4) {
+
+            for (int j = 0; j < TheList.size(); j++) {
+                if (TheList.get(j).getType() == type) {
+                    returnList.add(TheList.get(j));
+                }
+            }
+        } else {
+            System.out.print("wrong type");
+            return null;
+        }
+        return returnList;
     }
 
 }
