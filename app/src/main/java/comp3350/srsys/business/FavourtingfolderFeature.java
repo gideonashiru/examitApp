@@ -12,4 +12,5 @@ public class FavourtingfolderFeature {
     public FavourtingfolderFeature(favourtingFolder folder) {
         this.folder = folder;
     }
+    //function
 }
