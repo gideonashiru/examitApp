@@ -3,7 +3,7 @@ package comp3350.srsys.persistence;
 import java.util.List;
 
 import comp3350.srsys.objects.FlashCard;
-import comp3350.srsys.objects.FlashCardSet;
+import comp3350.srsys.business.FlashCardSet;
 
 public interface FlashCardPersistence {
 

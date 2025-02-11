@@ -14,7 +14,7 @@ import android.widget.Toast;
 import java.util.List;
 
 import comp3350.srsys.R;
-import comp3350.srsys.objects.FlashCardSet;
+import comp3350.srsys.business.FlashCardSet;
 import comp3350.srsys.objects.FlashCard;
 import comp3350.srsys.persistence.FlashCardPersistence;
 import comp3350.srsys.persistence.stubs.FlashCardStub;

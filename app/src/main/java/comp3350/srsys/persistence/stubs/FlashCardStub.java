@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import comp3350.srsys.business.ListOfFlashcardSets;
+import comp3350.srsys.objects.Constants;
 import comp3350.srsys.objects.FlashCard;
-import comp3350.srsys.objects.FlashCardSet;
+import comp3350.srsys.business.FlashCardSet;
 import comp3350.srsys.persistence.FlashCardPersistence;
 
 public class FlashCardStub implements FlashCardPersistence {
@@ -14,14 +14,14 @@ public class FlashCardStub implements FlashCardPersistence {
     private static List<FlashCardSet> flashcardSets;
 
 
-    private final String ISEMPTY = ".ismt.";
+
     public FlashCardStub(){
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet(ISEMPTY);
+        FlashCardSet deckOne = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
         FlashCardSet deckTwo = new FlashCardSet("Chemistry midterm");
-        FlashCardSet deckThree = new FlashCardSet(ISEMPTY);
+        FlashCardSet deckThree = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
         FlashCardSet deckFour = new FlashCardSet("Comp sci");
 
         deckOne.addFlashcard(new FlashCard("What is the capital of France?", "Paris"));

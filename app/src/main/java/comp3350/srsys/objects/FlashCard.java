@@ -3,18 +3,16 @@ package comp3350.srsys.objects;
 
 import androidx.annotation.NonNull;
 
-public class FlashCard {
+public class FlashCard  {
 
     private String question;
     private String answer;
-    //private final String topic;
+
 
     public FlashCard(String question, String answer) {
         this.question = question;
         this.answer = answer;
-        //this.topic = topic;
-
-    }
+        }
 
     // getters
     public String getQuestion() {
@@ -25,9 +23,6 @@ public class FlashCard {
         return answer;
     }
 
-//    public String getTopic() {
-//        return topic;
-//    }
 
     // setters
     public void EditQuestion(String question) {
@@ -43,13 +38,6 @@ public class FlashCard {
         return "Flashcard [question= " + question + ", answer = " + answer + "]";
     }
 
-    protected boolean validateCard(){
-        return this.question != null && this.answer != null;
-    }
 
-    protected void addToDatabase(){
-        //add card to current deck
-        //.add(this);
-    }
 
 }
