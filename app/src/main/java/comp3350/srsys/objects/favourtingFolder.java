@@ -11,9 +11,7 @@ public class favourtingFolder {
 
 
     /**
-     * studentMarks.put("Alice", 85);
-     *studentMarks.remove("Alice", 90);  // Won't remove because value doesn't match
-     * studentMarks.remove("Alice", 85);  // Removes because value matches
+     *
      */
     // favourting Student Material
 
@@ -38,6 +36,9 @@ public class favourtingFolder {
 
          }
        }
+       else{
+           System.out.print("Folder not found");
+       }
     }
     //remove study material into the folder
     public void UnfavourtingStudyMaterial(String filename ,  String materialSID) {
@@ -50,6 +51,8 @@ public class favourtingFolder {
                 }
 
 
+        }else{
+            System.out.print("Folder not found");
         }
     }
     //remove folder
@@ -61,5 +64,21 @@ public class favourtingFolder {
         if (!favourtingStudyMaterialsFolder.containsKey(foldername)) {
         favourtingStudyMaterialsFolder.put(foldername, new ArrayList<String>());
         }
+    }
+
+    //get folder , if there is a folder with the name , return , else return null
+    public  List<String> returnfolderStudyMaterials(String foldername) {
+        if (!favourtingStudyMaterialsFolder.containsKey(foldername)) {
+            return favourtingStudyMaterialsFolder.get(foldername);
+        }
+        System.out.print("No such folder");
+        return null;
+    }
+    //return the default folder , which is favourited
+    public  List<String> returnfolderStudyMaterials() {
+        if (!favourtingStudyMaterialsFolder.containsKey("favourited")) {
+            return favourtingStudyMaterialsFolder.get("favourited");
+        }
+        return null;
     }
 }
