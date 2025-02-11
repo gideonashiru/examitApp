@@ -7,6 +7,8 @@
     <string name="title_activity_courses">SRSYS: Courses</string>
     <string name="title_activity_student_courses">SRSYS: Student Course History</string>
     <string name="title_activity_course_students">SRSYS: Course Registrations</string>
+    <string name="title_activity_home_page">SRSYS: Home Page</string> // adding home page for signup and login
+    <string name="title_activity_home">Home</string> // original home page for the sample project
     <string name="students">Students</string>
     <string name="courses">Courses</string>
     <string name="registrations">Registrations</string>
@@ -20,4 +22,6 @@
     <string name="gpa">GPA</string>
     <string name="fatalError">Fatal error</string>
     <string name="warning">Warning</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="login">Login</string>
 </resources>

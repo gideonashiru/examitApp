@@ -7,6 +7,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+
         <activity
             android:name=".presentation.HomeActivity"
             android:label="@string/app_name"
@@ -47,6 +48,13 @@
         <activity
             android:name="comp3350.srsys.presentation.MaterialListActivity"
             android:label="@string/title_activity_courses" >
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.srsys.presentation.HomeActivity" />
+        </activity>
+        <activity
+            android:name="comp3350.srsys.presentation.HomePageActivity"
+            android:label="@string/title_activity_home_page" >
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.srsys.presentation.HomeActivity" />
