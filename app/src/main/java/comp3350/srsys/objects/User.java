@@ -1,6 +1,7 @@
 package comp3350.srsys.objects;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -12,6 +13,7 @@ public abstract class User {
 
     // New field: a list to store the study materials that the user owns
     protected List<StudyMaterial> studyMaterials;
+    // a list to store favourtingstudyMaterials
 
     public User(String username, String email, String password) {
         this.userId = UUID.randomUUID().toString(); // Generates unique ID
@@ -57,4 +59,6 @@ public abstract class User {
 
     // Abstract method: subclasses must define their user type
     public abstract String getUserType();
+
+
 }
