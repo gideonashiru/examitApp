@@ -8,7 +8,8 @@
     <string name="title_activity_student_courses">SRSYS: Student Course History</string>
     <string name="title_activity_course_students">SRSYS: Course Registrations</string>
     <string name="title_activity_home_page">SRSYS: Home Page</string> // adding home page for signup and login
-    <string name="title_activity_home">Home</string> // original home page for the sample project
+    <string name="title_activity_home">SRSYS: Home</string> // original home page for the sample project
+    <string name="title_activity_sign_up">SRSYS: Sign Up Page</string> // original home page for the sample project
     <string name="students">Students</string>
     <string name="courses">Courses</string>
     <string name="registrations">Registrations</string>

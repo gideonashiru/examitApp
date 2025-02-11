@@ -1,6 +1,7 @@
 package comp3350.srsys.presentation;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,7 +15,7 @@ import comp3350.srsys.business.UserSignUp;
 import comp3350.srsys.application.Services;
 
 public class SignUpActivity extends Activity {
-    private EditText editTextUsername, editTextEmail, editTextPassword;
+    private EditText editTextUsername, editTextEmail, editTextPassword, editTextConfirmPassword;
     private RadioGroup radioGroupUserType;
     private Button buttonSignUp;
     private TextView textViewResult;
@@ -29,11 +30,12 @@ public class SignUpActivity extends Activity {
         editTextUsername = findViewById(R.id.editTextUsername);
         editTextEmail = findViewById(R.id.editTextEmail);
         editTextPassword = findViewById(R.id.editTextPassword);
+        editTextConfirmPassword = findViewById(R.id.editTextConfirmPassword);
         radioGroupUserType = findViewById(R.id.radioGroupUserType);
         buttonSignUp = findViewById(R.id.buttonSignUp);
         textViewResult = findViewById(R.id.textViewResult);
 
-        // Fetch the database instance from Service and inject into UserSignUp
+        // Fetch the database instance from Services and inject into UserSignUp
         userSignUp = new UserSignUp(Services.getUserPersistence());
 
         // Set up click listener for the Sign Up button
@@ -49,6 +51,7 @@ public class SignUpActivity extends Activity {
         String username = editTextUsername.getText().toString().trim();
         String email = editTextEmail.getText().toString().trim();
         String password = editTextPassword.getText().toString().trim();
+        String confirmPassword = editTextConfirmPassword.getText().toString().trim();
 
         int selectedId = radioGroupUserType.getCheckedRadioButtonId();
         String userType;
@@ -61,11 +64,25 @@ public class SignUpActivity extends Activity {
             return;
         }
 
+        // **Confirm Password Check**
+        if (!password.equals(confirmPassword)) {
+            editTextConfirmPassword.setError("Passwords do not match.");
+            return;
+        }
+
         // Call the business logic
         String result = userSignUp.registerUser(username, email, password, userType);
 
         // Show result
         textViewResult.setText(result);
         Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
+
+        // If registration is successful, navigate to HomeActivity
+        if (result.contains("signed up successfully")) {
+            Intent intent = new Intent(SignUpActivity.this, HomeActivity.class);
+            startActivity(intent);
+            finish();  // Optionally finish SignUpActivity so the user can't go back to it
+        }
+
     }
 }
