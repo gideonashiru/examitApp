@@ -7,7 +7,7 @@
 *
 *getMaterialsInFolder is just like getMaterialsInFolderIndex but do not return index list but the study material content
 * */
-package comp3350.srsys.business;
+package app.src.main.java.comp3350.srsys.business;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
@@ -109,14 +109,7 @@ public class FavourtingfolderFeature {
         }
 
     }
-    //if user did not indecate whic folder to add the study material , use the default
-    public void AddStudyMaterialtoFolder(String SID){
-        List <String> defaultFolder= ListOffolder.returnfolderStudyMaterials();
 
-    }
-    public void AddStudyMaterialtoFolder(String folderName ,String SID){
-        List <String> defaultFolder= ListOffolder.returnfolderStudyMaterials(folderName);
 
-    }
 
 }
