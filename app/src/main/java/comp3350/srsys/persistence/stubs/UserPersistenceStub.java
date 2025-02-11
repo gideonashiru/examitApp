@@ -2,7 +2,6 @@ package comp3350.srsys.persistence.stubs;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import comp3350.srsys.objects.User;
 import comp3350.srsys.persistence.UserPersistence;
 
@@ -10,14 +9,12 @@ public class UserPersistenceStub implements UserPersistence {
     private final List<User> users = new ArrayList<>();
 
     @Override
-    // add a users to the list of users
     public boolean addUser(User user) {
         users.add(user);
         return true;
     }
 
     @Override
-    // returns a user on basis of their email
     public User getUserByEmail(String email) {
         for (User user : users) {
             if (user.getEmail().equals(email)) {
@@ -32,5 +29,13 @@ public class UserPersistenceStub implements UserPersistence {
         return getUserByEmail(email) != null;
     }
 
-
+    @Override
+    public boolean checkUsernameExists(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

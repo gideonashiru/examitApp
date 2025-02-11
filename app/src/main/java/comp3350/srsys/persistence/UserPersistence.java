@@ -7,4 +7,6 @@ public interface UserPersistence {
     boolean addUser(User user);
     User getUserByEmail(String email);
     boolean checkUserExists(String email);
+
+    boolean checkUsernameExists(String username);
 }
