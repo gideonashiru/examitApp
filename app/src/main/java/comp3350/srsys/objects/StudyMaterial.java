@@ -2,6 +2,7 @@ package comp3350.srsys.objects;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.lang.Object;
 
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
@@ -17,7 +18,7 @@ public class StudyMaterial
 {
     private String SID;
     private String owner;
-    private int Material_Type;
+    private int materialType;
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
@@ -26,14 +27,14 @@ public class StudyMaterial
     {
         SID = null;
         owner = null;
-        Material_Type = 0;
+        materialType = 0;
     }
 
     public StudyMaterial(String nSID , String creator , int type)
     {
         SID = nSID;
         owner = creator;
-        Material_Type = type;
+        materialType = type;
     }
     public void addTag(String tagname)
     {
@@ -59,7 +60,7 @@ public class StudyMaterial
         return owner;
     }
     public int getType(){
-        return Material_Type;
+        return materialType;
     }
 
     //Kunhao's part below
@@ -130,6 +131,19 @@ public class StudyMaterial
         }
 
         return result;
+    }
+
+    public String tagInOne(){
+
+        StringBuilder result = new StringBuilder();
+        for(String tag : this.Tags){
+            result.append(tag);
+            result.append(", ");
+        }
+        if(result.length() != 0){
+            result.setLength(result.length() - 2);
+        }
+        return result.toString();
     }
 
 
