@@ -29,6 +29,15 @@
                 android:value="comp3350.srsys.presentation.HomePageActivity" />
         </activity>
 
+        <activity
+            android:name=".presentation.LoginActivity"
+            android:label="@string/title_activity_login">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.srsys.presentation.HomePageActivity" />
+        </activity>
+
+
         <!-- HomeActivity: The page to navigate to after a successful sign-up -->
         <activity
             android:name=".presentation.HomeActivity"

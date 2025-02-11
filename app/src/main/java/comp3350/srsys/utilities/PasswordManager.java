@@ -21,7 +21,7 @@ public class PasswordManager {
         }
     }
 
-    // Verifies if the entered password matches the stored hash - for User login Iteration 2
+    // Verifies if the entered password matches the stored hash - for User login
     public static boolean verifyPassword(String enteredPassword, String storedHashedPassword) {
         return hashPassword(enteredPassword).equals(storedHashedPassword);
     }

@@ -33,13 +33,14 @@ public class HomePageActivity extends Activity {
             }
         });
 
-        // Set click listener for the Login button
         buttonLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // For now, display a Toast message indicating that login is not implemented
-                Toast.makeText(HomePageActivity.this, "Login not implemented", Toast.LENGTH_SHORT).show();
+                // Navigate to LoginActivity when Login button is clicked
+                Intent intent = new Intent(HomePageActivity.this, LoginActivity.class);
+                startActivity(intent);
             }
         });
+
     }
 }

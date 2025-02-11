@@ -15,9 +15,6 @@ public class UserSignUpTest {
     public void setUp() {
         // Instantiate the stub persistence
         persistenceStub = new UserPersistenceStub();
-        // Optionally, if your stub uses a static list, clear it here:
-        // ((UserPersistenceStub)persistenceStub).reset();  // if you add such a method
-        // Inject the stub into UserSignUp
         userSignUp = new UserSignUp(persistenceStub);
     }
 
