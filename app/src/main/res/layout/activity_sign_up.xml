@@ -57,6 +57,17 @@
         android:background="@android:drawable/editbox_background"
         android:layout_marginBottom="15dp"/>
 
+    <!-- Confirm Password Input -->
+    <EditText
+        android:id="@+id/editTextConfirmPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Confirm Password"
+        android:inputType="textPassword"
+        android:padding="10dp"
+        android:background="@android:drawable/editbox_background"
+        android:layout_marginBottom="15dp"/>
+
     <!-- User Type Selection -->
     <RadioGroup
         android:id="@+id/radioGroupUserType"
