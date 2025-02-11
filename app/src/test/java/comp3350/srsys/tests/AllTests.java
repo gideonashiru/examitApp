@@ -6,9 +6,7 @@ import junit.framework.TestSuite;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
-import comp3350.srsys.tests.objects.CourseTest;
-import comp3350.srsys.tests.objects.SCTest;
-import comp3350.srsys.tests.objects.StudentTest;
+import comp3350.srsys.tests.objects.*;
 import comp3350.srsys.tests.business.CalculateGPATest;
 
 @RunWith(Suite.class)
@@ -16,7 +14,8 @@ import comp3350.srsys.tests.business.CalculateGPATest;
         StudentTest.class,
         CourseTest.class,
         SCTest.class,
-        CalculateGPATest.class
+        CalculateGPATest.class,
+        TagTest.class
 })
 public class AllTests
 {
