@@ -1,10 +1,8 @@
-package comp3350.srsys.Study_Material;
+package comp3350.srsys.objects;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.lang.Object;
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
 //For each object, an xml defines the UI layout, an activity class controls the display flow with the xml.
@@ -15,33 +13,33 @@ import java.util.Set;
 //I wonder if we can check sample builtin xmls in android studio, I don't see the option
 
 
-public class study_material
+public class StudyMaterial
 {
     private String SID;
     private String owner;
-    private int Material_Type;
+    private int materialType;
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
 
-    public study_material()
+    public StudyMaterial()
     {
         SID = null;
         owner = null;
-        Material_Type = 0;
+        materialType = 0;
     }
 
-    public study_material(String nSID , String creator , int type)
+    public StudyMaterial(String nSID , String creator , int type)
     {
         SID = nSID;
         owner = creator;
-        Material_Type = type;
+        materialType = type;
     }
-    public void Add_Tag(String tagname)
+    public void addTag(String tagname)
     {
         Tags.add(tagname);
     }
-    public ArrayList<String> Get_Tags(){
+    public ArrayList<String> getTags(){
         return Tags;
     }
 
@@ -54,14 +52,14 @@ public class study_material
         return Tags.get(index);
     }
 
-    public String Get_ID(){
+    public String getID(){
         return SID;
     }
-    public String Get_owner(){
+    public String getOwner(){
         return owner;
     }
-    public int Get_Type(){
-        return Material_Type;
+    public int getType(){
+        return materialType;
     }
 
     //Kunhao's part below
@@ -132,6 +130,19 @@ public class study_material
         }
 
         return result;
+    }
+
+    public String tagInOne(){
+
+        StringBuilder result = new StringBuilder();
+        for(String tag : this.Tags){
+            result.append(tag);
+            result.append(", ");
+        }
+        if(result.length() != 0){
+            result.setLength(result.length() - 2);
+        }
+        return result.toString();
     }
 
 
