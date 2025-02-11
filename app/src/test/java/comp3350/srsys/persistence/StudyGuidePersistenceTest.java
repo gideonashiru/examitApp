@@ -30,6 +30,11 @@ public class StudyGuidePersistenceTest {
 
     @Test
     public void testUpdateStudyGuide() {
-
+        StudyGuide oldGuide = persistence.getAllStudyGuides().get(1);
+        System.out.println("before update:" + oldGuide.getTitle() + ", " + oldGuide.getContent());
+        final StudyGuide updatedGuide = new StudyGuide("Updated Guide", "# Updated Content");
+        persistence.updateStudyGuide(oldGuide, updatedGuide);
+        System.out.println("after update: " + persistence.getAllStudyGuides().get(1).getTitle() + ", " + persistence.getAllStudyGuides().get(1).getContent());
+        assertEquals(updatedGuide, persistence.getAllStudyGuides().get(1));
     }
 } 

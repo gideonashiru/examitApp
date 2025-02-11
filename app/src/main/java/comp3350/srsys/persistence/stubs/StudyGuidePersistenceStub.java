@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import comp3350.srsys.objects.StudyGuide;
 import comp3350.srsys.persistence.StudyGuidePersistence;
 
-public class StudyGuidePersistenceStub extends StudyGuidePersistence {
-    private List<StudyGuide> studyGuides;
+public class StudyGuidePersistenceStub implements StudyGuidePersistence {
+    public List<StudyGuide> studyGuides;
 
     public StudyGuidePersistenceStub() {
         this.studyGuides = new ArrayList<>();
@@ -29,14 +29,14 @@ public class StudyGuidePersistenceStub extends StudyGuidePersistence {
     }
 
     @Override
-    public StudyGuide updateStudyGuide(StudyGuide guide) {
+    public StudyGuide updateStudyGuide(StudyGuide oldGuide, StudyGuide newGuide) {
         int index;
 
-        index = studyGuides.indexOf(guide);
+        index = studyGuides.indexOf(oldGuide);
         if (index >= 0) {
-            studyGuides.set(index, guide);
+            studyGuides.set(index, newGuide);
         }
-        return guide;
+        return studyGuides.get(index);
     }
 
     @Override
