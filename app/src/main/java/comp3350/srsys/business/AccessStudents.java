@@ -17,7 +17,7 @@ public class AccessStudents
 
 	public AccessStudents()
 	{
-		studentPersistence = Services.getStudentPersistence();
+
 		students = null;
 		student = null;
 		currentStudent = 0;

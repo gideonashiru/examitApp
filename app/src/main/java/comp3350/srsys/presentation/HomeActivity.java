@@ -40,8 +40,10 @@ public class HomeActivity extends Activity {
     }
 
     public void buttonStudentsOnClick(View v) {
-        Intent studentsIntent = new Intent(HomeActivity.this, StudentsActivity.class);
+        Intent studentsIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
         HomeActivity.this.startActivity(studentsIntent);
+//        Intent studentsIntent = new Intent(HomeActivity.this, StudentsActivity.class);
+//        HomeActivity.this.startActivity(studentsIntent);
     }
 
     public void buttonCoursesOnClick(View v) {

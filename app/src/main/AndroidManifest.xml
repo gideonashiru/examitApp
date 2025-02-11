@@ -16,6 +16,24 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".presentation.FlashCardActivity"
+            android:label="Examit: Flashcards">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.FlashCardActivity"/>
+        </activity>
+
+        <activity
+            android:name=".presentation.CreateFlashCardActivity"
+            android:label="Examit: Flashcards">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".presentation.CreateFlashCardActivity"/>
+        </activity>
+
+
         <activity
             android:name=".presentation.StudentsActivity"
             android:label="@string/title_activity_students" >
