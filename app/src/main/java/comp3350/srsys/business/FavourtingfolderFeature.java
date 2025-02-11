@@ -29,7 +29,8 @@ public class FavourtingfolderFeature {
     }
     //get the study material in a folder in list ,  return index list if success , else null
     // materialIDs.get(i).equals(DBinstance.getID()) , if the Study Material is removed , than the SID store in the folder will be removed
-    public List<Integer> getMaterialsInFolderIndex(String folderName) {
+    //cannot call form others class since it only return a index list
+    private List<Integer> getMaterialsInFolderIndex(String folderName) {
         List<String> materialIDs = ListOffolder.returnfolderStudyMaterials(folderName);
         List<Integer> returnList = new ArrayList<Integer>();
         if (StudyMaterialDB != null){
@@ -63,6 +64,7 @@ public class FavourtingfolderFeature {
     }
     //filter in the folder , with tags ArrayList<String> Tags , return index list if correct , or return null if faise
     //return study material that have the tags that that the user is searching
+    // witll use the method form the study material fitter class
     public List<StudyMaterial> getMaterialsInFolderWithTags(String folderName ,ArrayList<String> TargetTags ) {
         List<Integer> FolderSMInindexList = getMaterialsInFolderIndex(folderName);
         List<StudyMaterial> FolderStudyMaterials = IndexToStudyMaterialinDB(FolderSMInindexList) ;
@@ -82,7 +84,7 @@ public class FavourtingfolderFeature {
         return IndexToStudyMaterialinDB(returnList);
     }
     //use index list to get data list from the data base , and return a StudyMaterial list from the database
-    public List<StudyMaterial>IndexToStudyMaterialinDB(List<Integer> indexList){
+    private List<StudyMaterial>IndexToStudyMaterialinDB(List<Integer> indexList){
         List <StudyMaterial> returnStudyMaterial = new ArrayList<StudyMaterial>();
         if(StudyMaterialDB!=null){
             for(int i=0;i< indexList.size();i++){
