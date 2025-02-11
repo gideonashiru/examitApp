@@ -8,11 +8,12 @@
 package comp3350.srsys.objects;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
 public class favourtingFolder {
     //foldername , list of the study material ID . the reason of only storing SID is because if someone delete the study material in db , the study material in favouring show also be deleted
-    protected HashMap<String, List<String>> favourtingStudyMaterialsFolder;
+    protected LinkedHashMap<String, List<String>> favourtingStudyMaterialsFolder;
     protected String CurrentUserName;
     protected String CurrentUserID;
 
@@ -25,7 +26,7 @@ public class favourtingFolder {
     //default , there must be a favourited folder
     public favourtingFolder()
     {
-        favourtingStudyMaterialsFolder = new HashMap<>();
+        favourtingStudyMaterialsFolder = new LinkedHashMap<>();
         createfolder("favourited");
         CurrentUserName = null;
         CurrentUserID = null;
@@ -75,17 +76,38 @@ public class favourtingFolder {
 
     //get folder , if there is a folder with the name , return , else return null
     public  List<String> returnfolderStudyMaterials(String foldername) {
-        if (!favourtingStudyMaterialsFolder.containsKey(foldername)) {
+        if (favourtingStudyMaterialsFolder.containsKey(foldername)) {
             return favourtingStudyMaterialsFolder.get(foldername);
+        }
+        System.out.print("No such folder");
+        return null;
+    }
+    public  String returnfolderStudyMaterialSID(String foldername , int index) {
+        if (favourtingStudyMaterialsFolder.containsKey(foldername)) {
+            List<String> TheContent = favourtingStudyMaterialsFolder.get(foldername);
+            if(index<TheContent.size()){
+                return TheContent.get(index);
+            }
+            else{
+                System.out.print("target not found");
+            }
+
+
         }
         System.out.print("No such folder");
         return null;
     }
     //return the default folder , which is favourited
     public  List<String> returnfolderStudyMaterials() {
-        if (!favourtingStudyMaterialsFolder.containsKey("favourited")) {
+        if (favourtingStudyMaterialsFolder.containsKey("favourited")) {
             return favourtingStudyMaterialsFolder.get("favourited");
         }
         return null;
+    }
+    public  String returnfolderName(int index) {
+            List <String> FoldersName = new ArrayList<>(favourtingStudyMaterialsFolder.keySet());
+            return FoldersName.get(index);
+
+
     }
 }
