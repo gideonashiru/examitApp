@@ -1,5 +1,39 @@
 # examit - Architecture Overview
 
+## Diagram
+graph TD
+    %% Presentation Layer
+    subgraph Presentation
+        LA[LoginActivity]
+        SA[SignUpActivity]
+        HA[HomeActivity]
+        HPA[HomePageActivity]
+        FCA[FlashCardActivity]
+    end
+
+    %% Business Logic Layer
+    subgraph Business
+        UL[UserLogin]
+        US[UserSignUp]
+        S[Services]
+        FCS[FlashCardSet]
+    end
+
+    %% Persistence Layer
+    subgraph Persistence
+        UP[UserPersistence]
+        FCP[FlashCardPersistence]
+    end
+
+    %% Relationships
+    LA --> UL
+    SA --> US
+    FCA --> FCS
+    UL --> S
+    US --> S
+    S --> UP
+    FCS --> FCP
+
 ## Three-Layer Architecture
 The project follows a **three-layer architecture** consisting of:
 1. **Presentation Layer (UI)**
