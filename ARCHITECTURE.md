@@ -34,10 +34,8 @@ This layer processes the data and applies business rules.
 `comp3350.Examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
-- `PasswordManager.java` → Hashes and verifies passwords.
 
-Utilities
-- `PasswordManager.java` → Implements SHA-256 password hashing.
+
 
 ---
 
