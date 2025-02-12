@@ -35,7 +35,6 @@ This layer processes the data and applies business rules.
 `comp3350.examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
-- `Services.java` → synchronize all the activity and handle concurrency.
 - `FlashCardSet.java` → handle flashcards set organization .
 
 
@@ -48,7 +47,14 @@ The **persistence layer** is responsible for storing and retrieving data.
 ###  Files in Persistence Layer
  `comp3350.examit.persistence`
 - `UserPersistence.java` → Interface for user storage.
+- `StudyMaterialPersistence.java` → Interface for Study Material storage.
+- `StudyGuidePersistence.java` → Interface for StudyGuide storage.
+- `FlashCardPersistence.java` → Interface for FlashCard storage.
 
  `comp3350.examit.persistence.stubs`
 - `UserPersistenceStub.java` → A temporary in-memory database (stub).
+- `StudyMaterialPersistenceStub.java` → A temporary Study Material database(stub).
+- `StudyGuidePersistenceStub.java` → A temporary StudyGuide database(stub).
+- `FlashCardPersistenceStub.java` → A temporary FlashCard database(stub).
+
 
