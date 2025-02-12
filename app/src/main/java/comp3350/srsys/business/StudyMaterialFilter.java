@@ -1,4 +1,4 @@
-package app.src.main.java.comp3350.srsys.business;
+package comp3350.srsys.business;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Filter;
@@ -47,6 +47,32 @@ public class StudyMaterialFilter {
             System.out.print("wrong type");
             return null;
         }
+        return returnList;
+    }
+    //filter that consider both factor
+    public List<StudyMaterial> filterByTypeAndTag(int type, List<String> tags) {
+        List<StudyMaterial> typeFiltered = FilterByType(type);
+        List<StudyMaterial> returnList = new ArrayList<>();
+        if(type>0 && type <=4){
+            if(!tags.isEmpty()){
+                for(int i=0;i<typeFiltered.size();i++){
+                    if(typeFiltered.get(i).getTags().containsAll(tags)){
+                        returnList.add(typeFiltered.get(i));
+                    }
+                }
+
+            }
+            else{
+                System.out.println("tags cannot be empty");
+
+            }
+        }
+        else{
+            System.out.print("invlaid type");
+        }
+
+
+
         return returnList;
     }
 
