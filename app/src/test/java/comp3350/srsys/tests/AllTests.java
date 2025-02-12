@@ -6,16 +6,19 @@ import junit.framework.TestSuite;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
+import comp3350.srsys.tests.business.*;
 import comp3350.srsys.tests.objects.*;
-import comp3350.srsys.tests.business.CalculateGPATest;
+import comp3350.srsys.tests.business.*;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-        StudentTest.class,
-        CourseTest.class,
-        SCTest.class,
-        CalculateGPATest.class,
-        StudyMaterialTest.class
+        StudyMaterialTest.class,
+        UserTest.class,
+        StudyGuideTest.class,
+        FlashCardTest.class,
+        UserLoginTest.class,
+        UserSignUpTest.class,
+        FlashCardSetTest.class
 })
 public class AllTests
 {
