@@ -1,6 +1,7 @@
 # examit - Architecture Overview
 
 ## Diagram
+```mermaid
 graph TD
     %% Presentation Layer
     subgraph Presentation
@@ -33,6 +34,7 @@ graph TD
     US --> S
     S --> UP
     FCS --> FCP
+```
 
 ## Three-Layer Architecture
 The project follows a **three-layer architecture** consisting of:
