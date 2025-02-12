@@ -36,7 +36,7 @@ This layer processes the data and applies business rules.
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
 - `Services.java` → synchronize all the activity and handle concurrency.
-- `FlashCardSet.java` → handle flashcards organization.
+- `FlashCardSet.java` → handle flashcards set organization .
 
 
 
