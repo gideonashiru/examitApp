@@ -1,5 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="comp3350.srsys">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -10,7 +9,7 @@
 
         <!-- Launcher Activity: HomePageActivity -->
         <activity
-            android:name=".presentation.HomePageActivity"
+            android:name="comp3350.examit.presentation.HomePageActivity"
             android:label="@string/title_activity_home_page"
             android:exported="true">
             <intent-filter>
@@ -21,83 +20,48 @@
 
         <!-- SignUpActivity: The page where the user enters credentials -->
         <activity
-            android:name=".presentation.SignUpActivity"
+            android:name="comp3350.examit.presentation.SignUpActivity"
             android:label="@string/title_activity_sign_up">
             <!-- Specify the parent activity for up-navigation -->
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.HomePageActivity" />
+                android:value="comp3350.examit.presentation.HomePageActivity" />
         </activity>
 
         <activity
-            android:name=".presentation.LoginActivity"
+            android:name="comp3350.examit.presentation.LoginActivity"
             android:label="@string/title_activity_login">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.HomePageActivity" />
+                android:value="comp3350.examit.presentation.HomePageActivity" />
         </activity>
 
 
         <!-- HomeActivity: The page to navigate to after a successful sign-up -->
         <activity
-            android:name=".presentation.HomeActivity"
+            android:name="comp3350.examit.presentation.HomeActivity"
             android:label="@string/app_name">
             <!-- Specify the parent activity for up-navigation -->
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.SignUpActivity" />
+                android:value="comp3350.examit.presentation.SignUpActivity" />
         </activity>
 
         <!-- Other activities remain unchanged -->
         <activity
-            android:name=".presentation.StudentsActivity"
-            android:label="@string/title_activity_students" >
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.HomeActivity" />
-        </activity>
-        <activity
-            android:name="comp3350.srsys.presentation.StudentCoursesActivity"
-            android:label="@string/title_activity_student_courses" >
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.StudentsActivity" />
-        </activity>
-        <activity
-            android:name="comp3350.srsys.presentation.CoursesActivity"
-            android:label="@string/title_activity_courses" >
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.HomeActivity" />
-        </activity>
-        <activity
-            android:name="comp3350.srsys.presentation.CourseStudentsActivity"
-            android:label="@string/title_activity_course_students" >
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.CoursesActivity" />
-        </activity>
-        <activity
-            android:name="comp3350.srsys.presentation.MaterialListActivity"
-            android:label="@string/title_activity_courses" >
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.srsys.presentation.HomeActivity" />
-        </activity>
-        <activity
-            android:name=".presentation.FlashCardActivity"
+            android:name="comp3350.examit.presentation.FlashCardActivity"
             android:label="Examit: Flashcards">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".presentation.FlashCardActivity"/>
+                android:value="comp3350.examit.presentation.FlashCardActivity"/>
         </activity>
 
         <activity
-            android:name=".presentation.CreateFlashCardActivity"
+            android:name="comp3350.examit.presentation.CreateFlashCardActivity"
             android:label="Examit: Flashcards">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".presentation.CreateFlashCardActivity"/>
+                android:value="comp3350.examit.presentation.CreateFlashCardActivity"/>
         </activity>
     </application>
 
