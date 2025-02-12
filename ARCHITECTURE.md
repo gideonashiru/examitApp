@@ -3,6 +3,21 @@
 ## Diagram
 ```mermaid
 graph TD
+    %% Domain Specific Objects
+    subgraph DSO
+        UO[User]
+        SO[Student]
+        TO[Teacher]
+        SMO[StudyMaterial]
+        SGO[StudyGuide]
+        FCO[FlashCard]
+        
+        UO --> SO
+        UO --> TO
+        SMO --> FCO
+        SMO --> SGO
+    end
+
     %% Presentation Layer
     subgraph Presentation
         LA[LoginActivity]
@@ -27,7 +42,10 @@ graph TD
     end
 
     %% Relationships
-    LA --> UL
+    %% Presentation
+    LA --> HPA
+    SA --> HPA
+    
     SA --> US
     FCA --> FCS
     UL --> S
@@ -88,3 +106,11 @@ The **persistence layer** is responsible for storing and retrieving data.
  `comp3350.examit.persistence.stubs`
 - `UserPersistenceStub.java` → A temporary in-memory database (stub).
 
+## Domain Specific Object (DSO)
+- `User` -> An abstract class which holds information and content related to the User
+- `Student` -> A subclass of User
+- `Teacher` -> A subclass of User
+
+- `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
+- `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
+- `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides
