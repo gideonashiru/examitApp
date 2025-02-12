@@ -1,4 +1,4 @@
-# Examit - Architecture Overview
+# examit - Architecture Overview
 
 ## Three-Layer Architecture
 The project follows a **three-layer architecture** consisting of:
@@ -15,7 +15,7 @@ The project follows a **three-layer architecture** consisting of:
 The **presentation layer** consists of **activities and XML layouts** that allow users to interact with the system.
 
 ### Files in Presentation Layer
-`comp3350.Examit.presentation`
+`comp3350.examit.presentation`
 - `HomePageActivity.java` → First screen with SignUp and Login buttons.
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
@@ -31,7 +31,7 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 This layer processes the data and applies business rules.
 
 ###  Files in Business Layer
-`comp3350.Examit.business`
+`comp3350.examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
 
@@ -43,9 +43,9 @@ This layer processes the data and applies business rules.
 The **persistence layer** is responsible for storing and retrieving data.
 
 ###  Files in Persistence Layer
- `comp3350.Examit.persistence`
+ `comp3350.examit.persistence`
 - `UserPersistence.java` → Interface for user storage.
 
- `comp3350.Examit.persistence.stubs`
+ `comp3350.examit.persistence.stubs`
 - `UserPersistenceStub.java` → A temporary in-memory database (stub).
 
