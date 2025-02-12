@@ -11,7 +11,7 @@
         android:id="@+id/fcTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Flash Cards Sets"
+        android:text="Your Flashcard Sets"
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_gravity="center_horizontal"/>
@@ -24,10 +24,8 @@
         android:layout_marginTop="16dp"
         android:background="@android:color/holo_blue_dark"
         android:text="Create Flashcard"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:onClick="buttonCreateFlashCard"/>
+        android:onClick="buttonCreateFlashCard"
+        android:enabled="false"/>
 
     <!-- List of Flashcard sets-->
     <ListView
@@ -35,7 +33,8 @@
         android:layout_width="match_parent"
         android:layout_height="512dp"
         android:layout_marginTop="16dp"
-        android:choiceMode="singleChoice" />
+        android:choiceMode="singleChoice"
+        android:enabled="false"/>
 
     <!-- view Flashcard Button -->
     <Button
@@ -45,7 +44,5 @@
         android:layout_marginTop="16dp"
         android:background="@android:color/holo_blue_dark"
         android:text="open selected Flashcard Set"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:enabled="false"/>
 </LinearLayout>

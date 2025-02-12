@@ -26,4 +26,8 @@
     <string name="warning">Warning</string>
     <string name="sign_up">Sign Up</string>
     <string name="login">Login</string>
+    <string name="flashcards">flashcards</string>
+    <string name="mock_tests">Mock tests</string>
+    <string name="study_guides">study guides</string>
+    <string name="examit">Examit</string>
 </resources>
