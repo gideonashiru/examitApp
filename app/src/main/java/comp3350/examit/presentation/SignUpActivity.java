@@ -79,7 +79,7 @@ public class SignUpActivity extends Activity {
 
         // If registration is successful, navigate to HomeActivity
         if (result.contains("signed up successfully")) {
-            Intent intent = new Intent(SignUpActivity.this, HomeActivity.class);
+            Intent intent = new Intent(SignUpActivity.this, LoginActivity.class);
             startActivity(intent);
             finish();  // Optionally finish SignUpActivity so the user can't go back to it
         }
