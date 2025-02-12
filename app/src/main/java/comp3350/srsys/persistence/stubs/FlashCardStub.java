@@ -20,8 +20,8 @@ public class FlashCardStub implements FlashCardPersistence {
 
         //5 temporary flashcards sets
         FlashCardSet deckOne = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
-        FlashCardSet deckTwo = new FlashCardSet("Chemistry midterm");
-        FlashCardSet deckThree = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
+        FlashCardSet deckTwo = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
+        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm");
         FlashCardSet deckFour = new FlashCardSet("Comp sci");
 
         deckOne.addFlashcard(new FlashCard("What is the capital of France?", "Paris"));
@@ -51,7 +51,6 @@ public class FlashCardStub implements FlashCardPersistence {
         flashcardSets.add(deckTwo);
         flashcardSets.add(deckThree);
         flashcardSets.add(deckFour);
-
 
     }
 

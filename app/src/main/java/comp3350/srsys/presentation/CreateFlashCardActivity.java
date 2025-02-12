@@ -78,7 +78,7 @@ public class CreateFlashCardActivity extends Activity {
         int selectedPosition = flashcardSetList.getCheckedItemPosition();
 
         if (question.isEmpty() || answer.isEmpty() || selectedPosition == ListView.INVALID_POSITION) {
-            Toast.makeText(this, "Make sure the Question and Answer prompts are properly filled.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Make sure the Question and Answer prompts are not empty and that you've chosen a card set to add to.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -89,12 +89,6 @@ public class CreateFlashCardActivity extends Activity {
         flashcards.insertFlashcard(newFlashcard, selectedSet);
         Toast.makeText(this, "Flashcard added to " + selectedSet.getDeckName(), Toast.LENGTH_SHORT).show();
 
-        // Return data to the previous activity if needed
-//        Intent resultIntent = new Intent();
-//        resultIntent.putExtra("question", question);
-//        resultIntent.putExtra("answer", answer);
-//        resultIntent.putExtra("setName", selectedSet);
-//        setResult(RESULT_OK, resultIntent);
         finish();
     }
 }

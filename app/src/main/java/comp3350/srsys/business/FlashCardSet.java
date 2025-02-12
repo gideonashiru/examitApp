@@ -33,7 +33,6 @@ public class FlashCardSet {
         }
     }
 
-
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);
     }
