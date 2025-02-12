@@ -4,10 +4,10 @@ import android.content.Context;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 
-import comp3350.srsys.Study_Material.study_material;
+import comp3350.srsys.objects.StudyMaterial;
 import io.noties.markwon.Markwon;
 
-public class StudyGuide extends study_material {
+public class StudyGuide extends StudyMaterial {
     private final String title;
     private final String content;
 
