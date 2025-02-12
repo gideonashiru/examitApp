@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import comp3350.examit.objects.Constants;
+import comp3350.examit.utilities.Constants;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.persistence.FlashCardPersistence;

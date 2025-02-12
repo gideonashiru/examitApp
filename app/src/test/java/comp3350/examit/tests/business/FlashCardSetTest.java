@@ -4,7 +4,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import comp3350.examit.business.FlashCardSet;
-import comp3350.examit.objects.Constants;
+import comp3350.examit.utilities.Constants;
 import comp3350.examit.objects.FlashCard;
 
 public class FlashCardSetTest {

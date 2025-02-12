@@ -22,15 +22,13 @@ public class StudyMaterial
 
 
 
-    public StudyMaterial()
-    {
+    public StudyMaterial() {
         SID = null;
         owner = null;
         materialType = 0;
     }
 
-    public StudyMaterial(String nSID , String creator , int type)
-    {
+    public StudyMaterial(String nSID , String creator , int type)  {
         SID = nSID;
         owner = creator;
         materialType = type;
@@ -68,7 +66,7 @@ public class StudyMaterial
     //Using remove() assumes that we are not having duplicates, which addTags() ensures.
     //Probably a set object would be better but more trouble?
 
-    public int addTags(List<String> tags){
+    public int addTags(List<String> tags) {
 
         int successCount = 0;
         int totalCount = tags.size();
@@ -84,7 +82,7 @@ public class StudyMaterial
         return successCount;
     }
 
-    public int removeTags(List<String> tags){
+    public int removeTags(List<String> tags) {
 
         int successCount = 0;
         int totalCount = tags.size();
@@ -101,7 +99,7 @@ public class StudyMaterial
     }
 
     //Replace tags with a new list
-    public int modifyTags(List<String> tags){
+    public int modifyTags(List<String> tags) {
 
         Tags = new ArrayList<String>();
         int successCount = 0;
@@ -116,7 +114,7 @@ public class StudyMaterial
 
     //Check for all tags in the input list, return true if everything matches, false otherwise
     //I try to only return at the end so it looks kinda weird
-    public boolean checkTags(List<String> tags){
+    public boolean checkTags(List<String> tags) {
 
         int totalCount = tags.size();
         boolean result = true;
@@ -132,7 +130,7 @@ public class StudyMaterial
         return result;
     }
 
-    public String tagInOne(){
+    public String tagInOne() {
 
         StringBuilder result = new StringBuilder();
         for(String tag : this.Tags){

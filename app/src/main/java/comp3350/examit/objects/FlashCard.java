@@ -3,7 +3,7 @@ package comp3350.examit.objects;
 
 import androidx.annotation.NonNull;
 
-public class FlashCard  {
+public class FlashCard extends StudyMaterial {
 
     private String question;
     private String answer;
