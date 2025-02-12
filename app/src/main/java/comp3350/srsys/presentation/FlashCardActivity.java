@@ -57,17 +57,14 @@ public class FlashCardActivity extends Activity {
 
 
         } catch (final Exception e) {
-            Messages.fatalError(this, e.getMessage());
+            Toast.makeText(this, "Error regarding 'Flashcard' sets" , Toast.LENGTH_SHORT).show();
         }
-
-//        Button btnCreateFlashCard = findViewById(R.id.btnCreateFlashcard);
-//        btnCreateFlashCard.setOnClickListener(v ->buttonCreateFlashCard());
     }
 
 
 
     public void buttonCreateFlashCard(View view){
-       // FlashCard flashCard
+        // FlashCard flashCard
         Intent intent = new Intent(this, CreateFlashCardActivity.class);
         startActivity(intent);
 
@@ -75,6 +72,3 @@ public class FlashCardActivity extends Activity {
     }
 
 }
-
-
-

@@ -57,7 +57,7 @@ public class CreateFlashCardActivity extends Activity {
             return view;
         }
 
-    };
+        };
         flashcardSetList.setAdapter(flashCardSetArrayAdapter);
         flashcardSetList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
