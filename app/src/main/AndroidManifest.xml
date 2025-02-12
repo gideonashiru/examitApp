@@ -55,14 +55,6 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.FlashCardActivity"/>
         </activity>
-
-        <activity
-            android:name="comp3350.examit.presentation.CreateFlashCardActivity"
-            android:label="Examit: Flashcards">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.examit.presentation.CreateFlashCardActivity"/>
-        </activity>
     </application>
 
 </manifest>
