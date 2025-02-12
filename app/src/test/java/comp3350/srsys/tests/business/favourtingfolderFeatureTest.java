@@ -19,21 +19,26 @@ public class favourtingfolderFeatureTest {
         List<StudyMaterial> DBdata = DataBase.getList();
         //emptyfolder
         favourtingFolder folders1 = new favourtingFolder();
+        // create more folder
         folders1.createfolder("Second_favourited");
+        //input data into folder
         folders1.FavourtingStudyMaterial("favourited" , DBdata.get(0).getID());
-        folders1.FavourtingStudyMaterial("Second_favourited" , DBdata.get(0).getID());
         folders1.FavourtingStudyMaterial("favourited" , DBdata.get(1).getID());
         folders1.FavourtingStudyMaterial("favourited" , DBdata.get(2).getID());
+        // start folderFeature process
         FavourtingfolderFeature folderFeature = new FavourtingfolderFeature(folders1);
+        //link to DB
         folderFeature.setStudyMaterialDataBase(DBdata);
-        //build the folder
-        //set DB for folder search
+        //create tags
         ArrayList<String> tags = new ArrayList<String>();
         tags.add("Physics");
         tags.add("Modern Physics");
+        //search with tags
         assertTrue("Quantum".equals(folderFeature.getMaterialsInFolderWithTags("favourited",tags).get(0).getID()));
         assertTrue("Relativity".equals(folderFeature.getMaterialsInFolderWithTags("favourited",tags).get(1).getID()));
+        //search with type
         assertTrue("Quantum".equals(folderFeature.getMaterialsInFolderWithType("favourited",1).get(0).getID()));
+        //search with tags and type
         assertTrue("Relativity".equals(folderFeature.getMaterialsInFolderWithTypeAndTags("favourited",tags,2).get(0).getID()));
 
     }
