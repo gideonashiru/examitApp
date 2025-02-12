@@ -5,7 +5,7 @@ import org.junit.Test;
 
 import comp3350.srsys.objects.StudyMaterial;
 import comp3350.srsys.objects.Teacher;
-import comp3350.srsys.objects.StudentTwo;
+import comp3350.srsys.objects.Student;
 import comp3350.srsys.objects.User;
 
 public class UserTest {
@@ -22,7 +22,7 @@ public class UserTest {
 
     @Test
     public void testStudentGetUserType() {
-        User user = new StudentTwo("Rayan", "Rayan@example.com", "hashedPassword");
+        User user = new Student("Rayan", "Rayan@example.com", "hashedPassword");
         // Check that getUserType() returns "Student"
         assertEquals("Student", user.getUserType());
         // Verify that a userId was generated
@@ -41,7 +41,7 @@ public class UserTest {
     @Test
     public void testStudyMaterialsForUsers() {
         // Create a concrete user instance using StudentTwo
-        StudentTwo user1 = new StudentTwo("Ronald", "Ronald@example.com", "password123");
+        Student user1 = new Student("Ronald", "Ronald@example.com", "password123");
 
         // Verify that the studyMaterials list is initialized (should not be null)
         assertNotNull("Study materials list should be initialized", user1.getStudyMaterials());

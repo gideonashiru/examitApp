@@ -1,6 +1,6 @@
 package comp3350.srsys.business;
 
-import comp3350.srsys.objects.StudentTwo;
+import comp3350.srsys.objects.Student;
 import comp3350.srsys.objects.Teacher;
 import comp3350.srsys.objects.User;
 import comp3350.srsys.persistence.UserPersistence;
@@ -40,7 +40,7 @@ public class UserSignUp {
         String hashedPassword = PasswordManager.hashPassword(password);
         User newUser;
         if (userType.equalsIgnoreCase("Student")) {
-            newUser = new StudentTwo(username, email, hashedPassword);
+            newUser = new Student(username, email, hashedPassword);
         } else if (userType.equalsIgnoreCase("Teacher")) {
             newUser = new Teacher(username, email, hashedPassword);
         } else {

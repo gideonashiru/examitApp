@@ -1,48 +1,46 @@
 package comp3350.srsys.application;
 
-import comp3350.srsys.persistence.CoursePersistence;
-import comp3350.srsys.persistence.SCPersistence;
-import comp3350.srsys.persistence.StudentPersistence;
+import comp3350.srsys.persistence.FlashCardPersistence;
+import comp3350.srsys.persistence.StudyMaterialPersistence;
+import comp3350.srsys.persistence.StudyGuidePersistence;
 import comp3350.srsys.persistence.UserPersistence;
-import comp3350.srsys.persistence.stubs.CoursePersistenceStub;
-import comp3350.srsys.persistence.stubs.SCPersistenceStub;
-import comp3350.srsys.persistence.stubs.StudentPersistenceStub;
+import comp3350.srsys.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.srsys.persistence.stubs.StudyMaterialPersistenceStub;
+import comp3350.srsys.persistence.stubs.StudyGuidePersistenceStub;
 import comp3350.srsys.persistence.stubs.UserPersistenceStub;
 
 public class Services
 {
-	private static StudentPersistence studentPersistence = null;
-	private static CoursePersistence coursePersistence = null;
-	private static SCPersistence scPersistence = null;
-
+    private static FlashCardPersistence flashCardPersistence = null;
+	private static StudyGuidePersistence studyGuidePersistence = null;
+	private static StudyMaterialPersistence studyMaterialPersistence = null;
     private static UserPersistence userPersistence = null;
 
-	public static synchronized StudentPersistence getStudentPersistence()
+    public static synchronized FlashCardPersistence getCoursePersistence()
     {
-		if (studentPersistence == null)
-		{
-		    studentPersistence = new StudentPersistenceStub();
+        if (flashCardPersistence == null)
+        {
+            flashCardPersistence = new FlashCardPersistenceStub();
         }
 
-        return studentPersistence;
+        return flashCardPersistence;
+    }
+	public static synchronized StudyGuidePersistence getStudentPersistence()
+    {
+		if (studyGuidePersistence == null)
+		{
+		    studyGuidePersistence = new StudyGuidePersistenceStub();
+        }
+
+        return studyGuidePersistence;
 	}
 
-    public static synchronized CoursePersistence getCoursePersistence()
-    {
-        if (coursePersistence == null)
-        {
-            coursePersistence = new CoursePersistenceStub();
+	public static synchronized StudyMaterialPersistence getScPersistence() {
+        if (studyMaterialPersistence == null) {
+            studyMaterialPersistence = new StudyMaterialPersistenceStub();
         }
 
-        return coursePersistence;
-    }
-
-	public static synchronized SCPersistence getScPersistence() {
-        if (scPersistence == null) {
-            scPersistence = new SCPersistenceStub();
-        }
-
-        return scPersistence;
+        return studyMaterialPersistence;
     }
     public static UserPersistence getUserPersistence() {
         if (userPersistence == null) {

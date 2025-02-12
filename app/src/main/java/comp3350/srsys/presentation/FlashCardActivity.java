@@ -15,7 +15,7 @@ import java.util.List;
 import comp3350.srsys.R;
 import comp3350.srsys.business.FlashCardSet;
 import comp3350.srsys.persistence.FlashCardPersistence;
-import comp3350.srsys.persistence.stubs.FlashCardStub;
+import comp3350.srsys.persistence.stubs.FlashCardPersistenceStub;
 
 public class FlashCardActivity extends Activity {
 
@@ -28,7 +28,7 @@ public class FlashCardActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_flashcards);
 
-        flashcards = new FlashCardStub();
+        flashcards = new FlashCardPersistenceStub();
 
         try {
             listCardSets = flashcards.getFlashCardsSets();

@@ -1,15 +1,14 @@
 package comp3350.srsys.persistence.stubs;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import comp3350.srsys.objects.StudyMaterial;
 import comp3350.srsys.persistence.StudyMaterialPersistence;
 
-public class StudyMaterialStub implements StudyMaterialPersistence {
+public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
     private ArrayList<StudyMaterial> studyMaterials;
 
-    public StudyMaterialStub() {
+    public StudyMaterialPersistenceStub() {
         studyMaterials = new ArrayList<>();
         StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
         StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);

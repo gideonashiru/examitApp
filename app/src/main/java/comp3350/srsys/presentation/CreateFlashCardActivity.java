@@ -17,7 +17,7 @@ import comp3350.srsys.R;
 import comp3350.srsys.business.FlashCardSet;
 import comp3350.srsys.objects.FlashCard;
 import comp3350.srsys.persistence.FlashCardPersistence;
-import comp3350.srsys.persistence.stubs.FlashCardStub;
+import comp3350.srsys.persistence.stubs.FlashCardPersistenceStub;
 
 public class CreateFlashCardActivity extends Activity {
 
@@ -41,7 +41,7 @@ public class CreateFlashCardActivity extends Activity {
         btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
 
         // Gets the list of card sets
-        flashcards = new FlashCardStub();
+        flashcards = new FlashCardPersistenceStub();
 
         flashcardSets =  flashcards.getFlashCardsSets();
 

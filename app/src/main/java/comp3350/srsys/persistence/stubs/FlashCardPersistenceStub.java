@@ -9,13 +9,13 @@ import comp3350.srsys.objects.FlashCard;
 import comp3350.srsys.business.FlashCardSet;
 import comp3350.srsys.persistence.FlashCardPersistence;
 
-public class FlashCardStub implements FlashCardPersistence {
+public class FlashCardPersistenceStub implements FlashCardPersistence {
 
     private static List<FlashCardSet> flashcardSets;
 
 
 
-    public FlashCardStub(){
+    public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets

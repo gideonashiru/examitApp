@@ -7,7 +7,7 @@ import org.junit.Test;
 import comp3350.srsys.business.UserLogin;
 import comp3350.srsys.persistence.UserPersistence;
 import comp3350.srsys.persistence.stubs.UserPersistenceStub;
-import comp3350.srsys.objects.StudentTwo;
+import comp3350.srsys.objects.Student;
 import comp3350.srsys.objects.Teacher;
 import comp3350.srsys.utilities.PasswordManager;
 
@@ -22,7 +22,7 @@ public class UserLoginTest {
         userLogin = new UserLogin(userDatabase);
 
         // Prepopulate stub with test users (store hashed passwords)
-        userDatabase.addUser(new StudentTwo("Alice", "alice@example.com", PasswordManager.hashPassword("password123")));
+        userDatabase.addUser(new Student("Alice", "alice@example.com", PasswordManager.hashPassword("password123")));
         userDatabase.addUser(new Teacher("Bob", "bob@example.com", PasswordManager.hashPassword("securePass")));
     }
 
