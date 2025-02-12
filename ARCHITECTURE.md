@@ -7,7 +7,8 @@ The project follows a **three-layer architecture** consisting of:
 3. **Persistence Layer (Data Storage)**
 
 ---
-
+## Helper Class**
+- `Services.java` → handle task concurrency issue.
 
 
 
@@ -36,6 +37,7 @@ This layer processes the data and applies business rules.
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
 - `FlashCardSet.java` → handle flashcards set organization .
+
 
 
 
