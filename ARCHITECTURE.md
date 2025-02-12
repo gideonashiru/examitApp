@@ -17,6 +17,7 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 ### Files in Presentation Layer
 `comp3350.examit.presentation`
 - `HomePageActivity.java` → First screen with SignUp and Login buttons.
+- `HomeActivity.java` → First screen after Login, show type of study material.
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
@@ -34,6 +35,8 @@ This layer processes the data and applies business rules.
 `comp3350.examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
+- `Services.java` → synchronize all the activity and handle concurrency.
+- `FlashCardSet.java` → handle flashcards organization.
 
 
 
