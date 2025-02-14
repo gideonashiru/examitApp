@@ -1,7 +1,7 @@
 # Retrospective
 
 # Team Iteration Review
-
+- This document consists of our group iteration Retrospective
 
 Overall, the group agreed that our communication and ability to work individually while still getting work done was consistent and solid during this iteration. We had chosen Discord as our primary form for communicating outside of classes, but that was also coupled with in-person meetings on campus where we tackled any issues together. Our team satisfaction is in a positive state, and so our approach to team communication will most likely not change too much from what we already have going on, with the exception of definitely having all of our members present during the **"generating user stories and dev tasks"** phase. In the previous iteration, we were always a member short during those meetings, and while it wasn't a huge problem, it just meant unanswered questions for those who weren’t there, and so we want to eliminate that during the next iteration.
 
