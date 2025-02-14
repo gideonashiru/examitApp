@@ -2,7 +2,6 @@
 
 # Team Iteration Review
 
-## Overall Team Reflection
 
 Overall, the group agreed that our communication and ability to work individually while still getting work done was consistent and solid during this iteration. We had chosen Discord as our primary form for communicating outside of classes, but that was also coupled with in-person meetings on campus where we tackled any issues together. Our team satisfaction is in a positive state, and so our approach to team communication will most likely not change too much from what we already have going on, with the exception of definitely having all of our members present during the **"generating user stories and dev tasks"** phase. In the previous iteration, we were always a member short during those meetings, and while it wasn't a huge problem, it just meant unanswered questions for those who weren’t there, and so we want to eliminate that during the next iteration.
 
@@ -22,5 +21,4 @@ Overall, the group agreed that our communication and ability to work individuall
 - **Kunhao:** For group work, we were working on different branches and files, so we didn’t have to resolve conflicts in our code. I think our **Git strategy** is great, and we shall continue using it. Team communication was awesome and smooth, questions were asked and answered. As a result, we had nice coordination between branches, which made merging a lot easier.
 - **Aydin:** We were all able to work individually and keep our coding style consistent without much oversight. Although I do believe we will need to work more together, or at least update each other on certain interfaces as they're being implemented in the future.
 
-**End of Review**
 
