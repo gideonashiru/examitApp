@@ -1,12 +1,47 @@
 package comp3350.examit.application;
 
+import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.StudyMaterialPersistence;
+import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
+import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
 public class Services
 {
+    private static FlashCardPersistence flashCardPersistence = null;
+	private static StudyGuidePersistence studyGuidePersistence = null;
+	private static StudyMaterialPersistence studyMaterialPersistence = null;
     private static UserPersistence userPersistence = null;
 
+    public static synchronized FlashCardPersistence getCoursePersistence()
+    {
+        if (flashCardPersistence == null)
+        {
+            flashCardPersistence = new FlashCardPersistenceStub();
+        }
+
+        return flashCardPersistence;
+    }
+	public static synchronized StudyGuidePersistence getStudentPersistence()
+    {
+		if (studyGuidePersistence == null)
+		{
+		    studyGuidePersistence = new StudyGuidePersistenceStub();
+        }
+
+        return studyGuidePersistence;
+	}
+
+	public static synchronized StudyMaterialPersistence getScPersistence() {
+        if (studyMaterialPersistence == null) {
+            studyMaterialPersistence = new StudyMaterialPersistenceStub();
+        }
+
+        return studyMaterialPersistence;
+    }
     public static UserPersistence getUserPersistence() {
         if (userPersistence == null) {
             userPersistence = new UserPersistenceStub();  // Create instance only once

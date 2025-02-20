@@ -60,4 +60,15 @@ public class FlashCardActivity extends Activity {
             Toast.makeText(this, "Error regarding 'Flashcard' sets" , Toast.LENGTH_SHORT).show();
         }
     }
+
+
+
+    public void buttonCreateFlashCard(View view){
+        // FlashCard flashCard
+        Intent intent = new Intent(this, CreateFlashCardActivity.class);
+        startActivity(intent);
+
+
+    }
+
 }
