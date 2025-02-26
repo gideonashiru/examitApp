@@ -1,10 +1,9 @@
 package comp3350.examit.objects;
 
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
-public class folder {
+public class Folder {
 
 
 
@@ -19,7 +18,7 @@ public class folder {
 
 
 
-    public folder(String FIleName)
+    public Folder(String FIleName)
     {
         favourtingStudyMaterialsFolder = new LinkedHashMap<>();
         createfolder(FIleName);
