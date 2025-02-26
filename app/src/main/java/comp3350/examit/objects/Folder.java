@@ -97,6 +97,12 @@ public class Folder {
 
 
     }
+    public  int returnfolderLength() {
+
+        return favourtingStudyMaterialsFolder.size();
+
+
+    }
 
 
 }
