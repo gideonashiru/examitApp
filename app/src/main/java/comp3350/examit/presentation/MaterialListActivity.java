@@ -1,11 +1,15 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -19,7 +23,7 @@ import comp3350.examit.objects.StudyMaterial;
 public class MaterialListActivity extends Activity {
     private List<StudyMaterial> materialList;
     private ArrayAdapter<StudyMaterial> itemArrayAdapter;
-
+    private int selectedItemPosition = -1;
 
 
 
@@ -59,7 +63,35 @@ public class MaterialListActivity extends Activity {
 
             final ListView listView = (ListView)findViewById(R.id.listStudyMaterial);
             listView.setAdapter(itemArrayAdapter);
+            listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override
+                public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
+                    if (position == selectedItemPosition) {
+                        //Intent intent = new Intent(MaterialListActivity.this, something.class);
+                        //MaterialListActivity.this.startActivity(intent);
+
+                        //Test...
+                        TextView itemView = view.findViewById(R.id.textView1);
+                        String title = itemView.getText().toString();
+                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
+                        alertDialog.setTitle("Test!");
+                        alertDialog.setMessage(title);
+                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
+                                new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        dialog.dismiss();
+                                    }
+                                });
+                        alertDialog.show();
+                    } else {
+                        listView.setItemChecked(position, true);
+                        selectedItemPosition = position;
+                        selectItemAtPosition(position);
+                    }
+
+                }
+            });
 
 
         }
@@ -68,6 +100,13 @@ public class MaterialListActivity extends Activity {
             Messages.fatalError(this, e.getMessage());
         }
     }
+
+    public void selectItemAtPosition(int position) {
+        StudyMaterial selected = itemArrayAdapter.getItem(position);
+
+    }
+
+
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -86,10 +125,9 @@ public class MaterialListActivity extends Activity {
         return super.onOptionsItemSelected(item);
     }
 
-    public void selectCourseAtPosition(int position) {
-        StudyMaterial selected = itemArrayAdapter.getItem(position);
 
-    }
+
+
 
 
 }

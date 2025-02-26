@@ -27,6 +27,13 @@
         android:text="@string/login"
         android:layout_marginTop="20dp" />
 
+    <Button
+        android:id="@+id/buttonListTest"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/listfortest"
+        android:layout_marginTop="20dp" />
+
 </LinearLayout>
 
 </RelativeLayout>
