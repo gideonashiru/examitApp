@@ -12,6 +12,8 @@ public class HomePageActivity extends Activity {
     private Button buttonSignUp;
     private Button buttonLogin;
 
+    private Button buttonListTest;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +24,7 @@ public class HomePageActivity extends Activity {
         // Initialize the buttons from the layout
         buttonSignUp = (Button) findViewById(R.id.buttonSignUp);
         buttonLogin = (Button) findViewById(R.id.buttonLogin);
+        buttonListTest = (Button) findViewById(R.id.buttonListTest);
 
         // Set click listener for the Sign Up button
         buttonSignUp.setOnClickListener(new View.OnClickListener() {
@@ -38,6 +41,14 @@ public class HomePageActivity extends Activity {
             public void onClick(View view) {
                 // Navigate to LoginActivity when Login button is clicked
                 Intent intent = new Intent(HomePageActivity.this, LoginActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        buttonListTest.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(HomePageActivity.this, MaterialListActivity.class);
                 startActivity(intent);
             }
         });

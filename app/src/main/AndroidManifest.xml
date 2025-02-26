@@ -63,6 +63,14 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.CreateFlashCardActivity"/>
         </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.MaterialListActivity"
+            android:label="Examit: Item list">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomePageActivity"/>
+        </activity>
     </application>
 
 </manifest>
