@@ -53,7 +53,7 @@ public class FolderMaterialDisplay {
                     }
                 }
                 else{
-                    System.out.print("folder is empty");
+                    System.out.print("folder is empty or dont exsist");
                 }
             }
             else{
@@ -83,6 +83,25 @@ public class FolderMaterialDisplay {
             }
             return IndexToStudyMaterialinDB(returnList);
         }
+        //only have 1 tag for searching
+    public List<StudyMaterial> getMaterialsInFolderWithTag(String folderName ,ArrayList<String> TargetTag ) {
+        List<Integer> FolderSMInindexList = getMaterialsInFolderIndex(folderName);
+        List<StudyMaterial> FolderStudyMaterials = IndexToStudyMaterialinDB(FolderSMInindexList) ;
+        List<Integer> returnList = new ArrayList<Integer>();
+        if (TargetTag != null){
+
+            for (int j = 0; j < FolderStudyMaterials.size(); j++) {
+                if (FolderStudyMaterials.get(j).getTags().containsAll(TargetTag)) {
+                    returnList.add(j);
+                }
+            }
+        }
+        else{
+            System.out.print("Tags cannot be null");
+            return null;
+        }
+        return IndexToStudyMaterialinDB(returnList);
+    }
         public List<StudyMaterial> getMaterialsInFolderWithType(String folderName ,int type ) {
             List<Integer> FolderSMInindexList = getMaterialsInFolderIndex(folderName);
             List<StudyMaterial> FolderStudyMaterials = IndexToStudyMaterialinDB(FolderSMInindexList) ;
