@@ -3,7 +3,7 @@ package comp3350.examit.tests.business;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.Constants;
 import comp3350.examit.objects.FlashCard;
 

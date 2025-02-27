@@ -1,12 +1,9 @@
-package comp3350.examit.business;
+package comp3350.examit.objects;
 
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import comp3350.examit.objects.Constants;
-import comp3350.examit.objects.FlashCard;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
@@ -22,13 +19,12 @@ public class FlashCardSet {
     public FlashCardSet(String name) {
 
         this.flashCardDeck = new ArrayList<>();
-
         // If the user does not assign the deck a name
         // It will be assigned a generic name [Deck #1,2,...]
-        if(name.equals(Constants.NO_CARDSET_NAME_GIVEN)){
-            this.deckName = "Deck #"+ deckNumber;
+        if (name.equals(Constants.NO_CARDSET_NAME_GIVEN)) {
+            this.deckName = "Deck #" + deckNumber;
             deckNumber++;
-        }else{
+        } else {
             this.deckName = name;
         }
     }
@@ -45,7 +41,9 @@ public class FlashCardSet {
         return this.deckName;
     }
 
-    public List<FlashCard> getFlashCardsSets(){
+    public void editDeckName(String name) {  this.deckName = name; }
+
+    public List<FlashCard> getFlashCardsSets() {
         return Collections.unmodifiableList(this.flashCardDeck);
     }
 
