@@ -18,10 +18,9 @@ public class Folder {
 
 
 
-    public Folder(String FIleName)
+    public Folder()
     {
         Folders = new LinkedHashMap<>();
-        createfolder(FIleName);
         CurrentUserName = null;
         CurrentUserID = null;
     }
@@ -97,7 +96,7 @@ public class Folder {
 
 
     }
-    public  int returnfolderLength() {
+    public  int returnfoldersLength() {
 
         return Folders.size();
 

@@ -12,7 +12,12 @@ public class DBTotalTags {
     private List<StudyMaterial> StudyMaterialDB;
     public DBTotalTags() {
         TagsList = new ArrayList<String>();
-        StudyMaterialDB = new ArrayList<StudyMaterial>();
+        StudyMaterialDB = null;
+    }
+    //constructor with DB version
+    public DBTotalTags(List<StudyMaterial>  DB) {
+        TagsList = new ArrayList<String>();
+        StudyMaterialDB = DB;
     }
 
 
@@ -24,7 +29,7 @@ public class DBTotalTags {
 
 
     public ArrayList<String> TagsInDB (){
-        if(!StudyMaterialDB.isEmpty()){
+        if(!StudyMaterialDB.isEmpty()|| StudyMaterialDB!=null){
             for(int i=0;i<StudyMaterialDB.size();i++){
                 ArrayList<String>  currentSMTags = StudyMaterialDB.get(i).getTags();
                 for(int j=0;j<currentSMTags.size();j++){
