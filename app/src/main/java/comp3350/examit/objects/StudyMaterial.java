@@ -20,8 +20,6 @@ public class StudyMaterial
     private int materialType;
     private ArrayList<String> Tags = new ArrayList<String>();
 
-
-
     public StudyMaterial()
     {
         SID = null;
