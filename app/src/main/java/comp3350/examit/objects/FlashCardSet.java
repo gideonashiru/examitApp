@@ -8,7 +8,7 @@ import java.util.List;
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
 
-public class FlashCardSet {
+public class FlashCardSet extends StudyMaterial{
 
 
     private final List<FlashCard> flashCardDeck;
