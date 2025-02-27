@@ -24,6 +24,8 @@ public class FolderMaterialDisplay {
         public void setStudyMaterialDataBase(List<StudyMaterial>  DB){
             this.StudyMaterialDB = DB;
         }
+
+
         //get the study material in a folder in list ,  return index list if success , else null
         // materialIDs.get(i).equals(DBinstance.getID()) , if the Study Material is removed , than the SID store in the folder will be removed
         //cannot call form others class since it only return a index list
