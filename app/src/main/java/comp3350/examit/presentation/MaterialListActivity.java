@@ -19,6 +19,7 @@ import android.widget.TextView;
 import java.util.List;
 
 import comp3350.examit.R;
+import comp3350.examit.objects.MaterialListAdapter;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.objects.StudyMaterial;
 
@@ -46,7 +47,7 @@ public class MaterialListActivity extends Activity {
             //materialList.add(testItem1);
             //materialList.add(testItem2);
             //materialList.add(testItem3);
-            itemArrayAdapter = new ArrayAdapter<StudyMaterial>(this, R.layout.material_item, R.id.textView1, materialList)
+            itemArrayAdapter = new MaterialListAdapter(this, R.layout.material_item, R.id.textView1, materialList)
             {
                 @Override
                 public View getView(int position, View convertView, ViewGroup parent) {
@@ -100,12 +101,12 @@ public class MaterialListActivity extends Activity {
             search.addTextChangedListener(new TextWatcher() {
                 @Override
                 public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                    MaterialListActivity.this.itemArrayAdapter.getFilter().filter(s);
+
                 }
 
                 @Override
                 public void onTextChanged(CharSequence s, int start, int before, int count) {
-
+                    MaterialListActivity.this.itemArrayAdapter.getFilter().filter(s);
                 }
 
                 @Override
