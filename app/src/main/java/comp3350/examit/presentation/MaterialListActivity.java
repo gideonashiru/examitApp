@@ -5,12 +5,15 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import java.util.List;
@@ -62,6 +65,7 @@ public class MaterialListActivity extends Activity {
             };
 
             final ListView listView = (ListView)findViewById(R.id.listStudyMaterial);
+            final EditText search = findViewById(R.id.listsearch);
             listView.setAdapter(itemArrayAdapter);
             listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
@@ -89,6 +93,23 @@ public class MaterialListActivity extends Activity {
                         selectedItemPosition = position;
                         selectItemAtPosition(position);
                     }
+
+                }
+            });
+
+            search.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    MaterialListActivity.this.itemArrayAdapter.getFilter().filter(s);
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
 
                 }
             });

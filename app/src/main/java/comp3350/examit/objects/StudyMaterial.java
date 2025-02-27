@@ -145,5 +145,18 @@ public class StudyMaterial
         return result.toString();
     }
 
+    @Override
+    public String toString(){
+        StringBuilder result = new StringBuilder();
+        for(String tag : this.Tags){
+            result.append(tag);
+            result.append(" ");
+        }
+        if(result.length() != 0){
+            result.setLength(result.length() - 1);
+        }
+        return result.toString();
+    }
+
 
 }
