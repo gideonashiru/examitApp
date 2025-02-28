@@ -13,8 +13,6 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
 
     private static List<FlashCardSet> flashcardSets;
 
-
-
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
 
