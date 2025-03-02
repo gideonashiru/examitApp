@@ -81,11 +81,11 @@ public class UserPersistenceHSQLDB implements UserPersistence {
     }
 
     @Override
-    public User getUserByEmail(String email) {
+    public User getUserByEmail(String userId) {
         try (final Connection conn = connection();
-             final PreparedStatement pst = conn.prepareStatement("SELECT * FROM users WHERE email = ?")) {
+             final PreparedStatement pst = conn.prepareStatement("SELECT * FROM users WHERE userId = ?")) {
 
-            pst.setString(1, email);
+            pst.setString(1, userId);
             try (ResultSet rs = pst.executeQuery()) {
                 if (rs.next()) {
                     return fromResultSet(rs);

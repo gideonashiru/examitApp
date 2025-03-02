@@ -15,10 +15,12 @@ import java.util.List;
 
 public class StudyMaterial
 {
+
     private String SID;
     private String owner;
     private int materialType;
     private ArrayList<String> Tags = new ArrayList<String>();
+
 
     public StudyMaterial()
     {
