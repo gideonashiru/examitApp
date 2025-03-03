@@ -72,7 +72,17 @@ public class UserPersistenceHSQLDB implements UserPersistence {
                     }
                 }
             }
-            // (Similarly, add logic for students if you wish to insert into a separate students table.)
+            if ("Student".equals(user.getUserType())) {
+                String sqlStudent = "INSERT INTO students (userId) VALUES (?)";
+                try (PreparedStatement pstStudent = conn.prepareStatement(sqlStudent)) {
+                    pstStudent.setString(1, user.getUserId());
+                    int affectedRows = pstStudent.executeUpdate();
+                    if (affectedRows == 0) {
+                        return false;
+                    }
+                }
+            }
+
             return true;
         } catch (final SQLException e) {
             e.printStackTrace();
