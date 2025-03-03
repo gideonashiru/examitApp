@@ -12,13 +12,12 @@ import java.util.List;
 //Some use android.r.id which is builtin xml, you need to google them to see the layout and items available, sample project uses simple_list_item_activated_2 which consists of 2 text fields
 //I wonder if we can check sample builtin xmls in android studio, I don't see the option
 
-
 public class StudyMaterial
 {
 
     private String SID;
     private String owner;
-    private int materialType;
+    private int materialType; // 1-flashcard 2-studyguide 3-mockTestz
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
@@ -28,6 +27,7 @@ public class StudyMaterial
         owner = null;
         materialType = 0;
     }
+
 
     public StudyMaterial(String nSID , String creator , int type)
     {
@@ -55,11 +55,24 @@ public class StudyMaterial
     public String getID(){
         return SID;
     }
-    public String getOwner(){
+    public void setID(String SID) {
+        this.SID = SID;
+    }
+    // Getter and setter for owner
+    public String getOwner() {
         return owner;
     }
-    public int getType(){
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+    // Getter and setter for materialType
+    public int getType() {
         return materialType;
+    }
+
+    public void setType(int materialType) {
+        this.materialType = materialType;
     }
 
     //Kunhao's part below
@@ -67,7 +80,6 @@ public class StudyMaterial
     //Return how many tags were successfully changed for test purposes
     //Using remove() assumes that we are not having duplicates, which addTags() ensures.
     //Probably a set object would be better but more trouble?
-
     public int addTags(List<String> tags){
 
         int successCount = 0;
@@ -143,6 +155,17 @@ public class StudyMaterial
             result.setLength(result.length() - 2);
         }
         return result.toString();
+    }
+
+    // toString() method for debugging and display
+    @Override
+    public String toString() {
+        return "StudyMaterial{" +
+                "SID='" + SID + '\'' +
+                ", owner='" + owner + '\'' +
+                ", materialType=" + materialType +
+                ", tags=" + tagInOne() +
+                '}';
     }
 
 
