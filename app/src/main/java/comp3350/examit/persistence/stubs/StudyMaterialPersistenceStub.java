@@ -65,4 +65,19 @@ public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
     public ArrayList<StudyMaterial> getList() {
         return studyMaterials;
     }
+
+    @Override
+    public boolean insertStudyMaterial(StudyMaterial material) {
+        return false;
+    }
+
+    @Override
+    public boolean updateStudyMaterial(StudyMaterial material) {
+        return false;
+    }
+
+    @Override
+    public boolean deleteStudyMaterial(StudyMaterial material) {
+        return false;
+    }
 }

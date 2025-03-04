@@ -23,7 +23,6 @@ public class FlashCard  {
         return answer;
     }
 
-
     // setters
     public void EditQuestion(String question) {
         this.question = question;
