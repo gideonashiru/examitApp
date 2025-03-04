@@ -49,6 +49,5 @@ public class FlashCardSet extends StudyMaterial {
         return Collections.unmodifiableList(this.flashCardDeck);
     }
 
-
 }
 

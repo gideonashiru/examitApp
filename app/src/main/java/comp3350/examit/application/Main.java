@@ -1,4 +1,10 @@
 package comp3350.examit.application;
+// Import statements for the classes you need
+import java.util.List;
+
+import comp3350.examit.objects.StudyGuide;
+import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
 
 public class Main {
 
