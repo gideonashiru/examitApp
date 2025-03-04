@@ -94,18 +94,16 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
                 android:text="00:00"
-                android:textSize="18sp"
-                android:textColor="#000000" />
+                android:textColor="#000000"
+                android:textSize="18sp" />
 
             <!-- ViewPager2 to display items one at a time -->
-<!--            <androidx.viewpager2.widget.ViewPager2-->
-<!--                android:id="@+id/mockTestPager"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="469dp"-->
-<!--                android:layout_below="@id/testTimer"-->
-<!--                android:layout_marginTop="16dp"-->
-<!--                android:layout_weight="1"-->
-<!--                tools:ignore="MissingClass" />-->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mockTestRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="16dp"
+                android:layout_weight="1" />
 
             <!-- TextView for "Write answer here" hint -->
             <EditText
@@ -115,8 +113,8 @@
                 android:layout_marginTop="16dp"
                 android:background="#F0F0F0"
                 android:gravity="center"
-                android:padding="8dp"
                 android:hint="Write answer here..."
+                android:padding="8dp"
                 android:textColor="#546E7A" />
 
             <!-- Submit Answer Button -->
@@ -126,11 +124,9 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/writeAnswer"
                 android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
                 android:text="Submit Answer"
-                android:textColor="@android:color/white"
-                android:backgroundTint="#A9713F"/>
-
-            <!-- Next Arrow Button -->
+                android:textColor="@android:color/white" />
 
             <!-- Close Test Button -->
             <Button
@@ -139,9 +135,9 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
                 android:layout_marginBottom="16dp"
+                android:backgroundTint="#A9713F"
                 android:text="Close Test"
-                android:textColor="@android:color/white"
-                android:backgroundTint="#A9713F" />
+                android:textColor="@android:color/white" />
 
 
         </RelativeLayout>
