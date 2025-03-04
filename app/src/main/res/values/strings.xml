@@ -20,4 +20,6 @@
     <string name="mock_tests">Mock tests</string>
     <string name="study_guides">study guides</string>
     <string name="examit">Examit</string>
+    <string name="mocktests">Mocktests</string>
+    <string name="select_test_you_want_to_take">Select test you want to take:</string>
 </resources>

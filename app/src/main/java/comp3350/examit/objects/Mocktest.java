@@ -8,8 +8,10 @@ public class Mocktest extends StudyMaterial {
     private List<TestQuestion> questionsAndAnswersList;
     private String testName;
 
-    public Mocktest( List<TestQuestion> questionsAndAnswers){
+    public Mocktest( List<TestQuestion> questionsAndAnswers, String testName){
+
         this.questionsAndAnswersList = questionsAndAnswers;
+        this.testName=testName;
     }
     public Mocktest(){
         this.questionsAndAnswersList = new ArrayList<>();

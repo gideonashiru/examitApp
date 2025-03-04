@@ -18,7 +18,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         List<TestQuestion> x = new ArrayList<>();
         x.add(new TestQuestion("test","naw"));
 
-        Mocktest one = new Mocktest(x);
+        Mocktest one = new Mocktest(x, "first test");
 
 
         this.mocktestList.add(one);

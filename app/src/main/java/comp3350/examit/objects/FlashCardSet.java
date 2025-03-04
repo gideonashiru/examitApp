@@ -8,10 +8,10 @@ import java.util.List;
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
 
-public class FlashCardSet extends StudyMaterial{
+public class FlashCardSet extends StudyMaterial {
 
 
-    private final List <FlashCard> flashCardDeck;
+    private final List<FlashCard> flashCardDeck;
     private String deckName;
     private static int deckNumber = 1;
 
@@ -19,16 +19,11 @@ public class FlashCardSet extends StudyMaterial{
     public FlashCardSet(String name) {
 
         //force users to name deck
-
+        super();
         this.flashCardDeck = new ArrayList<>();
-        // If the user does not assign the deck a name
-        // It will be assigned a generic name [Deck #1,2,...]
-        if (name.equals(Constants.NO_CARDSET_NAME_GIVEN)) {
-            this.deckName = "Deck #" + deckNumber;
-            deckNumber++;
-        } else {
-            this.deckName = name;
-        }
+
+        this.deckNumber = deckNumber;
+        deckNumber++;
     }
 
     public void addFlashcard(FlashCard flashcard) {
@@ -43,7 +38,9 @@ public class FlashCardSet extends StudyMaterial{
         return this.deckName;
     }
 
-    public void editDeckName(String name) {  this.deckName = name; }
+    public void editDeckName(String name) {
+        this.deckName = name;
+    }
 
     public List<FlashCard> getFlashCardsSets() {
         return Collections.unmodifiableList(this.flashCardDeck);

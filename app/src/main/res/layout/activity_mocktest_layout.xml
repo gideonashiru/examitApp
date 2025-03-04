@@ -1,56 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
-        android:id="@+id/testsTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mocktests"
-        android:textColor="#3F2F1F"
-        android:background="#C8AC7C"
-        android:padding="10dp"
-        android:layout_margin="10dp"
-        android:shadowDx="2"
-        android:shadowDy="2"
-        android:shadowRadius="4"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Select test you want to take:"
-        android:textStyle="bold"
-        android:layout_marginTop="16dp"/>
-
-    <ListView
-        android:id="@+id/mocktests"
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
         android:layout_width="match_parent"
-        android:layout_height="448dp"
-        android:layout_marginTop="16dp" />
+        android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/btnTakeMocktest"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Take Selected Mocktest"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="#A9713F"
-        android:textColor="@android:color/white"/>
+        <!-- First Layout -->
+        <LinearLayout
+            android:id="@+id/seeAlltests"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <Button
-        android:id="@+id/btnCreateMocktest"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="#A9713F"
-        android:minHeight="48dp"
-        android:text="Create New Mocktest"
-        android:textColor="@android:color/white"
-        tools:ignore="TouchTargetSizeCheck" />
+            <TextView
+                android:id="@+id/testsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="#C8AC7C"
+                android:padding="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="@string/mocktests"
+                android:textColor="#3F2F1F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/select_test_you_want_to_take"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/mocktests"
+                android:layout_width="match_parent"
+                android:layout_height="448dp"
+                android:layout_marginTop="16dp" />
+
+            <Button
+                android:id="@+id/btnTakeMocktest"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:text="Take Selected Mocktest"
+                android:textColor="@android:color/white" />
+
+            <Button
+                android:id="@+id/btnCreateMocktest"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:text="Create New Mocktest"
+                android:textColor="@android:color/white" />
+
+
+        </LinearLayout>
+
+        <!-- Second Layout with to take test -->
+        <RelativeLayout
+            android:id="@+id/takeAtest"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/testName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="#C8AC7C"
+                android:padding="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="@string/test name"
+                android:textColor="#3F2F1F" />
+            <!-- Time Counter at the top right -->
+            <TextView
+                android:id="@+id/testTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:text="00:00"
+                android:textSize="18sp"
+                android:textColor="#000000" />
+
+            <!-- ViewPager2 to display items one at a time -->
+<!--            <androidx.viewpager2.widget.ViewPager2-->
+<!--                android:id="@+id/mockTestPager"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="469dp"-->
+<!--                android:layout_below="@id/testTimer"-->
+<!--                android:layout_marginTop="16dp"-->
+<!--                android:layout_weight="1"-->
+<!--                tools:ignore="MissingClass" />-->
+
+            <!-- TextView for "Write answer here" hint -->
+            <EditText
+                android:id="@+id/writeAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_below="@id/mockTestPager"
+                android:layout_marginTop="16dp"
+                android:background="#F0F0F0"
+                android:gravity="center"
+                android:padding="8dp"
+                android:hint="Write answer here..."
+                android:textColor="#546E7A" />
+
+            <!-- Submit Answer Button -->
+            <Button
+                android:id="@+id/btnSubmitAnswer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/writeAnswer"
+                android:layout_marginTop="16dp"
+                android:text="Submit Answer"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#A9713F"/>
+
+            <!-- Next Arrow Button -->
+
+            <!-- Close Test Button -->
+            <Button
+                android:id="@+id/btnCloseTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="16dp"
+                android:text="Close Test"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#A9713F" />
+
+
+        </RelativeLayout>
+
+    </ViewFlipper>
 
 </LinearLayout>
 

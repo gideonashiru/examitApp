@@ -33,7 +33,7 @@ public class FlashCardActivity extends Activity {
     private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
     private Button createFlashcard, viewCardSet;
-    private ViewFlipper flipHomeandViewFc;
+    private ViewFlipper flipview;
     private LinearLayout homeLayout, viewCardLayout;
 
     @Override
@@ -44,7 +44,7 @@ public class FlashCardActivity extends Activity {
         //gets user flashcards
         flashcards = Services.getFlashCardPersistence();
 
-        flipHomeandViewFc = findViewById(viewFlipper);
+        flipview = findViewById(viewFlipper);
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
 
@@ -103,7 +103,6 @@ public class FlashCardActivity extends Activity {
     }
 
     public void createFlashCard() {
-
         Intent intent = new Intent(this, CreateFlashCardActivity.class);
         startActivity(intent);
     }

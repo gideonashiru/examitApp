@@ -1,17 +1,23 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
-
+import android.widget.Toast;
+import android.widget.ViewFlipper;
 import androidx.annotation.NonNull;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
@@ -25,7 +31,11 @@ public class MocktestActivity extends Activity {
     private MocktestPersistence mocktestsStub;
     private List<Mocktest> testQuestionList;
     private ArrayAdapter<Mocktest> testArrayAdapter;
+    private ViewFlipper flipview;
+    private LinearLayout testHomelayout;
+    private RelativeLayout takeTestLayout;
 
+   // @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -36,6 +46,14 @@ public class MocktestActivity extends Activity {
         btnTaketest = findViewById(R.id.btnTakeMocktest);
         btnCreatetest = findViewById(R.id.btnCreateMocktest);
         testsList = findViewById(R.id.mocktests);
+
+        flipview = findViewById(R.id.viewFlipper);
+        testHomelayout = findViewById(R.id.seeAlltests);
+        takeTestLayout = findViewById(R.id.takeAtest);
+
+        //set layout
+        testHomelayout.setVisibility(View.VISIBLE);
+        takeTestLayout.setVisibility(View.GONE);
 
         //get user mocktests
         mocktestsStub = Services.getMocktestPersistence();
@@ -57,17 +75,68 @@ public class MocktestActivity extends Activity {
         testsList.setAdapter(testArrayAdapter);
         testsList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
-    btnTaketest.setOnClickListener(v -> takeTest());
+        AtomicReference<Mocktest> test = new AtomicReference<>();
+
+        //User chooses a flashcard set they want to either add to or look at it's contents
+        testsList.setOnItemClickListener((parent, view, position, id) -> {
+
+            test.set(testQuestionList.get(position));
+            Toast.makeText(this, "Selected: " + test.get().getTestName() , Toast.LENGTH_SHORT).show();
+
+        });
+
+    btnTaketest.setOnClickListener(v -> takeTest(test.get()));
     btnCreatetest.setOnClickListener(v -> createTest());
-
-
-
     }
 
-    private void takeTest(){
+    private void takeTest(Mocktest test){
+
+        TextView testname = findViewById(R.id.testName);
+        TextView testTimer= findViewById(R.id.testTimer);
+        //listview?
+        EditText userAnswer = findViewById(R.id.writeAnswer);
+        Button submit = findViewById(R.id.btnSubmitAnswer);
+        Button closeTest = findViewById(R.id.btnCloseTest);
+
+
+
+        if(test != null) {
+            testHomelayout.setVisibility(View.GONE);
+            takeTestLayout.setVisibility(View.VISIBLE);
+
+            //display the questions and traverse though them
+
+
+        }else
+        {    Toast.makeText(this, "Choose the test you want to take."  , Toast.LENGTH_SHORT).show();}
+
+
+
+        //when buttons get clicked
+//        submit.setOnClickListener(view -> );
+//        closeTest.setOnClickListener(view -> );
 
     }
     private void createTest(){
+        Intent intent = new Intent(this, CreateTestActivity.class);
+        startActivity(intent);
+    }
 
+    @Override
+    public void onBackPressed() {
+
+        if (takeTestLayout.getVisibility() == View.VISIBLE) {
+            testHomelayout.setVisibility(View.VISIBLE);
+            takeTestLayout.setVisibility(View.GONE);
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        testQuestionList = mocktestsStub.getMocktestList();
+        testArrayAdapter.notifyDataSetChanged();
     }
 }
