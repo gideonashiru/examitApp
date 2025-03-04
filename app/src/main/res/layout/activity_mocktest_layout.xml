@@ -82,7 +82,7 @@
                 android:shadowDx="2"
                 android:shadowDy="2"
                 android:shadowRadius="4"
-                android:text="@string/test name"
+                android:text="test name"
                 android:textColor="#3F2F1F" />
             <!-- Time Counter at the top right -->
             <TextView
@@ -112,7 +112,6 @@
                 android:id="@+id/writeAnswer"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:layout_below="@id/mockTestPager"
                 android:layout_marginTop="16dp"
                 android:background="#F0F0F0"
                 android:gravity="center"
