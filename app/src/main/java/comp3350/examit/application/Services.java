@@ -45,6 +45,7 @@ public class Services
     }
     public static UserPersistence getUserPersistence() {
         if (userPersistence == null) {
+
             userPersistence = new UserPersistenceHSQLDB(Main.getDBPathName());  // Create instance only once
         }
         return userPersistence;
