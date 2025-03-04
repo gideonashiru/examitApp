@@ -118,7 +118,7 @@ public class MocktestActivity extends Activity {
 
     }
     private void createTest(){
-        Intent intent = new Intent(this, CreateTestActivity.class);
+        Intent intent = new Intent(this, CreateMocktestActivity.class);
         startActivity(intent);
     }
 
