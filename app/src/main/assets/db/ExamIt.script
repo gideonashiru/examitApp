@@ -16,8 +16,8 @@ GRANT DBA TO SA
 SET WRITE_DELAY 20
 SET FILES SCALE 32
 SET SCHEMA PUBLIC
-INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174000', 'Alice', 'alice@example.com', 'hashedPwd1', 'Student')
-INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174001', 'Bob', 'bob@example.com', 'hashedPwd2', 'Teacher')
+INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174000', 'Alice', 'alice@example.com', '7a61c1e621acf517fefd69cfed471b1381e2398fe2337cdc145d1e8db37e3281', 'Student')
+INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174001', 'Bob', 'bob@example.com', 'c7ce470488f26fcf23b4e1ff1e584f9a6b9501a66ba8f965d9f325444d2c4516', 'Teacher')
 INSERT INTO studyMaterial(owner, materialType) VALUES('123e4567-e89b-12d3-a456-426614174000', 2)
 INSERT INTO studyGuides(materialId, title, content) VALUES(1, 'Introduction to Biology', 'This is a study guide on Biology basics.')
 INSERT INTO studyMaterial(owner, materialType) VALUES('123e4567-e89b-12d3-a456-426614174001', 2)
