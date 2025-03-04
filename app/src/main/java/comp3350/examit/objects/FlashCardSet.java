@@ -11,12 +11,14 @@ import java.util.List;
 public class FlashCardSet extends StudyMaterial{
 
 
-    private final List<FlashCard> flashCardDeck;
+    private final List <FlashCard> flashCardDeck;
     private String deckName;
     private static int deckNumber = 1;
 
 
     public FlashCardSet(String name) {
+
+        //force users to name deck
 
         this.flashCardDeck = new ArrayList<>();
         // If the user does not assign the deck a name

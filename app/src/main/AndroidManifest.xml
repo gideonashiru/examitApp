@@ -8,8 +8,17 @@
         android:theme="@style/AppTheme">
 
         <!-- Launcher Activity: HomePageActivity -->
+<!--        <activity-->
+<!--            android:name="comp3350.examit.presentation.HomePageActivity"-->
+<!--            android:label="@string/title_activity_home_page"-->
+<!--            android:exported="true">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.MAIN" />-->
+<!--                <category android:name="android.intent.category.LAUNCHER" />-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
         <activity
-            android:name="comp3350.examit.presentation.HomePageActivity"
+            android:name="comp3350.examit.presentation.HomeActivity"
             android:label="@string/title_activity_home_page"
             android:exported="true">
             <intent-filter>
@@ -36,16 +45,16 @@
                 android:value="comp3350.examit.presentation.HomePageActivity" />
         </activity>
 
-
+<!--REMEMBER TO UNCOMMENT-->
         <!-- HomeActivity: The page to navigate to after a successful sign-up -->
-        <activity
-            android:name="comp3350.examit.presentation.HomeActivity"
-            android:label="@string/app_name">
-            <!-- Specify the parent activity for up-navigation -->
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.examit.presentation.SignUpActivity" />
-        </activity>
+<!--        <activity-->
+<!--            android:name="comp3350.examit.presentation.HomeActivity"-->
+<!--            android:label="@string/app_name">-->
+<!--            &lt;!&ndash; Specify the parent activity for up-navigation &ndash;&gt;-->
+<!--            <meta-data-->
+<!--                android:name="android.support.PARENT_ACTIVITY"-->
+<!--                android:value="comp3350.examit.presentation.SignUpActivity" />-->
+<!--        </activity>-->
 
         <!-- Other activities remain unchanged -->
         <activity
@@ -63,6 +72,16 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.CreateFlashCardActivity"/>
         </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.MocktestActivity"
+            android:label="Examit: Mocktest">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.MocktestActivity"/>
+        </activity>
+
+
     </application>
 
 </manifest>

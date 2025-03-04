@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:text="@string/flashcards"
             android:id="@+id/buttonStudents"
-            android:onClick="buttonFlashCardsOnClick" />
+            android:onClick="buttonFlashCardsOnClick"/>
 
         <Button
             android:layout_width="fill_parent"
@@ -43,8 +43,8 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:text="@string/mock_tests"
-            android:enabled="false"
-            android:id="@+id/buttonMocktest" />
+            android:id="@+id/buttonMocktest"
+            android:onClick="buttonMocktestsOnClick"/>
     </LinearLayout>
 
 </RelativeLayout>

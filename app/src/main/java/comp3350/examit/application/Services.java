@@ -1,10 +1,12 @@
 package comp3350.examit.application;
 
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.examit.persistence.stubs.MocktestPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 import comp3350.examit.persistence.stubs.UserPersistenceStub;
@@ -15,8 +17,9 @@ public class Services
 	private static StudyGuidePersistence studyGuidePersistence = null;
 	private static StudyMaterialPersistence studyMaterialPersistence = null;
     private static UserPersistence userPersistence = null;
+    private static MocktestPersistence mocktestPersistence = null;
 
-    public static synchronized FlashCardPersistence getCoursePersistence()
+    public static synchronized FlashCardPersistence getFlashCardPersistence()
     {
         if (flashCardPersistence == null)
         {
@@ -25,7 +28,7 @@ public class Services
 
         return flashCardPersistence;
     }
-	public static synchronized StudyGuidePersistence getStudentPersistence()
+	public static synchronized StudyGuidePersistence getStudyGuidePersistence()
     {
 		if (studyGuidePersistence == null)
 		{
@@ -42,6 +45,15 @@ public class Services
 
         return studyMaterialPersistence;
     }
+
+    public static synchronized MocktestPersistence getMocktestPersistence(){
+
+        if(mocktestPersistence == null){
+            mocktestPersistence = new MocktestPersistenceStub();
+        }
+        return mocktestPersistence;
+    }
+
     public static UserPersistence getUserPersistence() {
         if (userPersistence == null) {
             userPersistence = new UserPersistenceStub();  // Create instance only once

@@ -11,8 +11,7 @@
         android:id="@+id/editQuestion"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:hint="Enter Question"
-        android:enabled="false"/>
+        android:hint="Enter Question" />
 
     <!-- Answer Input -->
     <EditText
@@ -20,32 +19,30 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:hint="Enter Answer"
-        android:layout_marginTop="8dp"
-        android:enabled="false"/>
+        android:layout_marginTop="8dp"/>
 
     <!-- Flashcard Set Selection -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select Flashcard Set to Add to:"
+        android:text="Select Flashcard Set to add a new flashcard to:"
         android:textStyle="bold"
         android:layout_marginTop="16dp"/>
 
     <ListView
         android:id="@+id/listFlashcardSets"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:choiceMode="singleChoice"
-        android:layout_marginTop="8dp"/>
+        android:layout_height="390dp"
+        android:layout_marginTop="8dp"
+        android:choiceMode="singleChoice" />
 
     <!-- Button to create a new set -->
     <Button
         android:id="@+id/btnCreateSet"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Create New Flashcard Set"
+        android:text="Create new flashcard set"
         android:layout_marginTop="8dp"
-        android:enabled="false"
         android:background="@android:color/holo_blue_dark"/>
 
     <!-- Button to Save Flashcard -->
@@ -53,8 +50,7 @@
         android:id="@+id/btnSaveFlashcard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Save Flashcard"
         android:layout_marginTop="16dp"
-        android:enabled="false"
-        android:background="@android:color/holo_blue_dark"/>
+        android:background="@android:color/holo_blue_dark"
+        android:text="Save Flashcard" />
 </LinearLayout>

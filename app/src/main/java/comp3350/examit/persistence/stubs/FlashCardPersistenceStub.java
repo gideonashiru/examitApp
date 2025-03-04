@@ -11,16 +11,15 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
 
-    private static List<FlashCardSet> flashcardSets;
+    private List<FlashCardSet> flashcardSets;
 
 
-
-    public FlashCardPersistenceStub(){
+    public FlashCardPersistenceStub() {
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
-        FlashCardSet deckTwo = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
+        FlashCardSet deckOne = new FlashCardSet("Math");
+        FlashCardSet deckTwo = new FlashCardSet("Physics exam");
         FlashCardSet deckThree = new FlashCardSet("Chemistry midterm");
         FlashCardSet deckFour = new FlashCardSet("Comp sci");
 
@@ -54,18 +53,36 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
 
     }
 
-    public List<FlashCardSet> getFlashCardsSets(){
+    public List<FlashCardSet> getFlashCardsSets() {
         return Collections.unmodifiableList(this.flashcardSets);
     }
 
-
-    public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
+//        public ArrayList<FlashCardSet> getFlashCardsSet() {
+//        return (ArrayList<FlashCardSet>) Collections.unmodifiableList(this.flashcardSets);
+//    }
+    public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet) {
         cardSet.addFlashcard(card);
-
-    }
-    public void  insertCardSet(final FlashCardSet cardSet){
-        flashcardSets.add(cardSet);
     }
 
+    public void insertCardSet(final FlashCardSet cardSet) {
+        flashcardSets.add(cardSet); // Try adding an element
+    }
+
+    //Checks if the input name, is a name of an already created Flashcard set
+    public boolean isSetNameValid(String name) {
+
+        boolean result = true;
+        int index = 0;
+
+        while (index < flashcardSets.size()) {
+            if (flashcardSets.get(index).getDeckName().equals(name)) {
+                result = false;
+                index = flashcardSets.size() + 1;
+            }
+            index++;
+        }
+
+        return result;
+    }
 
 }

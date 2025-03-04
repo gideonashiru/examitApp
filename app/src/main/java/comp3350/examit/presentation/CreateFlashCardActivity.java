@@ -1,6 +1,8 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,10 +18,10 @@ import androidx.annotation.NonNull;
 import java.util.List;
 
 import comp3350.examit.R;
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
-import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 
 public class CreateFlashCardActivity extends Activity {
 
@@ -43,11 +45,10 @@ public class CreateFlashCardActivity extends Activity {
         btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
 
         // Gets the list of card sets
-        flashcards = new FlashCardPersistenceStub();
-
+        flashcards = Services.getFlashCardPersistence();
         flashcardSets = flashcards.getFlashCardsSets();
 
-        // Set up the list adapter
+        // Set up the list adapter and displays all the card sets the user has
         flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, flashcardSets) {
             @NonNull
             @Override
@@ -60,20 +61,66 @@ public class CreateFlashCardActivity extends Activity {
 
                 return view;
             }
-
         };
+
+        //Actual display here
         flashcardSetList.setAdapter(flashCardSetArrayAdapter);
         flashcardSetList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
         // Handle new set creation
         btnCreateFlashcardSet.setOnClickListener(v -> {
-            // Simulating adding a new set
-            flashcardSets.add(new FlashCardSet("need to change"));
-            flashCardSetArrayAdapter.notifyDataSetChanged();
+            createFlashcardSet();
+            //flashCardSetArrayAdapter.notifyDataSetChanged();
         });
-
         // Handle saving flashcard
         btnSaveFlashcard.setOnClickListener(v -> saveFlashcard());
+    }
+
+    private void createFlashcardSet() {
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Please, enter a name for the flashcard set you want to make");
+
+        final EditText input = new EditText(this);
+        builder.setView(input);
+
+        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String newCardsetName = input.getText().toString().trim();
+
+                if (!newCardsetName.isEmpty()) {
+
+                    if (flashcards.isSetNameValid(newCardsetName)) {
+
+                        flashcards.insertCardSet(new FlashCardSet(newCardsetName));
+                        flashcardSets = flashcards.getFlashCardsSets();
+                        flashCardSetArrayAdapter.notifyDataSetChanged();
+
+                        Toast.makeText(CreateFlashCardActivity.this, "Your flashcard '" + newCardsetName + "' is created!", Toast.LENGTH_LONG).show();
+
+                    } else {
+                        Toast.makeText(CreateFlashCardActivity.this, "You already have a flashcard named '" + newCardsetName + "', please choose another name!", Toast.LENGTH_LONG).show();
+                    }
+
+                } else {
+                    Toast.makeText(CreateFlashCardActivity.this, "No input provided.", Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.cancel();
+            }
+        });
+
+        builder.show();
+
+
+//        flashcardSets = flashcards.getFlashCardsSets();
+//        flashCardSetArrayAdapter.notifyDataSetChanged();
     }
 
     private void saveFlashcard() {
@@ -91,7 +138,11 @@ public class CreateFlashCardActivity extends Activity {
         // Simulate saving the flashcard (Ideally, this should be saved in database or persistence layer)
         FlashCard newFlashcard = new FlashCard(question, answer);
         flashcards.insertFlashcard(newFlashcard, selectedSet);
-        Toast.makeText(this, "Flashcard added to " + selectedSet.getDeckName(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "New flashcard added to " + selectedSet.getDeckName(), Toast.LENGTH_SHORT).show();
+
+        //clear edit views
+        questionInput.setText("");
+        answerInput.setText("");
 
 //        Return data to the previous activity if needed
 //        Intent resultIntent = new Intent();
@@ -99,6 +150,23 @@ public class CreateFlashCardActivity extends Activity {
 //        resultIntent.putExtra("answer", answer);
 //        resultIntent.putExtra("setName", selectedSet);
 //        setResult(RESULT_OK, resultIntent);
-        finish();
+//        finish();
+
+        //HOW TO COLLECT THE RESULT/INTENT
+//        @Override
+//        protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+//            super.onActivityResult(requestCode, resultCode, data);
+//
+//            if (requestCode == YOUR_REQUEST_CODE && resultCode == RESULT_OK) {
+//                String question = data.getStringExtra("question");
+//                String answer = data.getStringExtra("answer");
+//                String setName = data.getStringExtra("setName");
+//
+//                // Now you can use these values!
+//            }
+//        }
+
     }
+
+
 }
