@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
-import comp3350.examit.objects.FlashCardSet;
+import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;

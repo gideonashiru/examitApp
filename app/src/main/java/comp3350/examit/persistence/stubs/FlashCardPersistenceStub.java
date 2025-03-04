@@ -6,7 +6,7 @@ import java.util.List;
 
 import comp3350.examit.objects.Constants;
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.FlashCardSet;
+import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
