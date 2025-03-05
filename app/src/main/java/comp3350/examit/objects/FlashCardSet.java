@@ -21,7 +21,7 @@ public class FlashCardSet extends StudyMaterial {
         //force users to name deck
         super();
         this.flashCardDeck = new ArrayList<>();
-
+        this.deckName = name;
         this.deckNumber = deckNumber;
         deckNumber++;
     }

@@ -40,6 +40,22 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
     @Override
     public boolean isTestNameValid(String name) {
-        return false;
-    }
+
+
+            boolean result = true;
+            int index = 0;
+
+            while (index < mocktestList.size()) {
+                if (mocktestList.get(index).getTestName().equals(name)) {
+                    result = false;
+                    index = mocktestList.size() + 1;
+                }
+                index++;
+            }
+
+            return result;
+        }
+
+
+
 }
