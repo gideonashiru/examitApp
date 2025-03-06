@@ -32,6 +32,17 @@ public class Mocktest extends StudyMaterial {
         return this.testName;
     }
 
+    public int gradeQuestions(List<TestQuestion> test){
+        int score  =0;
+
+        for (int i = 0; i < test.size(); i++) {
+            if(test.get(i).checkAnswer())
+            {score++;}
+
+            test.get(i).resetUserAnswer();
+        }
+        return score;
+    }
     public List<TestQuestion> getMocktests() {
         return Collections.unmodifiableList(this.testQuestionList);
     }

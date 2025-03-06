@@ -166,7 +166,6 @@ public class MocktestActivity extends Activity {
 
             //WHEN SUBMIT IS CLICKED
             submit.setOnClickListener(v -> {
-
                int grade =  test.gradeQuestions(questions);
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -181,9 +180,6 @@ public class MocktestActivity extends Activity {
 
             });
         }
-
-
-
     }
 
     private void createTest() {
