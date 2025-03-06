@@ -23,7 +23,8 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         int materialId = rs.getInt("materialId");
         String owner = rs.getString("owner");
         int materialType = rs.getInt("materialType");
-        return new StudyMaterial(String.valueOf(materialId), owner, materialType);
+        String title = rs.getString("title");
+        return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
     }
 
     @Override

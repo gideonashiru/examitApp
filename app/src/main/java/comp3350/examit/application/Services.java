@@ -4,6 +4,7 @@ import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
@@ -38,7 +39,7 @@ public class Services
 
 	public static synchronized StudyMaterialPersistence getScPersistence() {
         if (studyMaterialPersistence == null) {
-            studyMaterialPersistence = new StudyMaterialPersistenceStub();
+            studyMaterialPersistence = new StudyMaterialPersistenceHSQLDB(Main.getDBPathName());
         }
 
         return studyMaterialPersistence;

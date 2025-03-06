@@ -158,8 +158,9 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         int materialId = rs.getInt("materialId");
         String owner = rs.getString("owner");
         int materialType = rs.getInt("materialType");
+        String title = rs.getString("title");
 
         // Convert materialId to String using String.valueOf(...)
-        return new StudyMaterial(String.valueOf(materialId), owner, materialType);
+        return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
     }
 }

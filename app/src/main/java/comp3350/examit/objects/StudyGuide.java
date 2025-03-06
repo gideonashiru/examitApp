@@ -21,7 +21,7 @@ public class StudyGuide extends StudyMaterial {
     // We pass null for SID initially, or any placeholder, since the DB will generate it.
     // We also set materialType = 2 for a StudyGuide in your schema.
     public StudyGuide(String owner, String title, String content) {
-        super(null, owner, 2);   // super(SID, owner, materialType)
+        super(null, owner, title, 2);   // super(SID, owner, materialType)
         this.guideId = -1;       // Not yet assigned by DB
         this.title = title;
         this.content = content;
@@ -29,7 +29,7 @@ public class StudyGuide extends StudyMaterial {
 
     // Overloaded constructor if you want to set everything at once (optional):
     public StudyGuide(String SID, String owner, int guideId, String title, String content) {
-        super(SID, owner, 2);
+        super(SID, owner, title,2);
         this.guideId = guideId;
         this.title = title;
         this.content = content;

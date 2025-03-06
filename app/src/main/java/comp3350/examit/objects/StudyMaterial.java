@@ -16,6 +16,8 @@ public class StudyMaterial
 {
 
     private String SID;
+
+    private String title;
     private String owner;
     private int materialType; // 1-flashcard 2-studyguide 3-mockTestz
     private ArrayList<String> Tags = new ArrayList<String>();
@@ -25,14 +27,16 @@ public class StudyMaterial
     {
         SID = null;
         owner = null;
+        title = null;
         materialType = 0;
     }
 
 
-    public StudyMaterial(String nSID , String creator , int type)
+    public StudyMaterial(String nSID , String creator , String title, int type)
     {
         SID = nSID;
         owner = creator;
+        this.title = title;
         materialType = type;
     }
     public void addTag(String tagname)
@@ -62,6 +66,8 @@ public class StudyMaterial
     public String getOwner() {
         return owner;
     }
+
+    public String getTitle() { return title;}
 
     public void setOwner(String owner) {
         this.owner = owner;
@@ -160,12 +166,25 @@ public class StudyMaterial
     // toString() method for debugging and display
     @Override
     public String toString() {
-        return "StudyMaterial{" +
-                "SID='" + SID + '\'' +
-                ", owner='" + owner + '\'' +
-                ", materialType=" + materialType +
-                ", tags=" + tagInOne() +
-                '}';
+//        return "StudyMaterial{" +
+//                "SID='" + SID + '\'' +
+//                ", owner='" + owner + '\'' +
+//                ", materialType=" + materialType +
+//                ", tags=" + tagInOne() +
+//                '}';
+        StringBuilder result = new StringBuilder();
+        result.append(this.title);
+        result.append(" ");
+        result.append(this.owner);
+        result.append(" ");
+        if(materialType == 1){
+            result.append("flashcard ");
+        } else if (materialType == 2) {
+            result.append("studyguide ");
+        } else {
+            result.append("mock ");
+        }
+        return result.toString();
     }
 
 

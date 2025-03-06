@@ -10,11 +10,11 @@ public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
 
     public StudyMaterialPersistenceStub() {
         studyMaterials = new ArrayList<>();
-        StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
-        StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);
-        StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
-        StudyMaterial testItem4 = new StudyMaterial("Calculus", "Newton", 3);
-        StudyMaterial testItem5 = new StudyMaterial("Incompleteness", "Godel", 1);
+        StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", "1", 1);
+        StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein","1", 2);
+        StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", "1",3);
+        StudyMaterial testItem4 = new StudyMaterial("Calculus", "Newton", "1",3);
+        StudyMaterial testItem5 = new StudyMaterial("Incompleteness", "Godel", "1",1);
 
         studyMaterials.add(testItem1);
         studyMaterials.add(testItem2);

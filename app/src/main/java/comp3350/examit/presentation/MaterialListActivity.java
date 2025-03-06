@@ -20,14 +20,18 @@ import java.util.List;
 
 import comp3350.examit.R;
 import comp3350.examit.objects.MaterialListAdapter;
+import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.objects.StudyMaterial;
+import comp3350.examit.application.Services;
 
 
 public class MaterialListActivity extends Activity {
     private List<StudyMaterial> materialList;
     private ArrayAdapter<StudyMaterial> itemArrayAdapter;
     private int selectedItemPosition = -1;
+
+    private StudyMaterialPersistence studyMaterialDB;
 
 
 
@@ -42,8 +46,8 @@ public class MaterialListActivity extends Activity {
         //StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
         try
         {
-            StudyMaterialPersistenceStub stubList = new StudyMaterialPersistenceStub();
-            materialList = stubList.getList();
+            studyMaterialDB = Services.getScPersistence();
+            materialList = studyMaterialDB.getList();
             //materialList.add(testItem1);
             //materialList.add(testItem2);
             //materialList.add(testItem3);
@@ -57,7 +61,7 @@ public class MaterialListActivity extends Activity {
                     TextView text2 = (TextView) view.findViewById(R.id.textView2);
                     TextView text3 = (TextView) view.findViewById(R.id.textView3);
 
-                    text1.setText(materialList.get(position).getID());
+                    text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
                     text3.setText(materialList.get(position).tagInOne());
 
