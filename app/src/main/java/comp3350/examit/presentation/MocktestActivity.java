@@ -100,8 +100,6 @@ public class MocktestActivity extends Activity {
         TextView testName = findViewById(R.id.testName);
         Button submit = findViewById(R.id.btnSubmitTest);
 
-
-
         if (test != null) {
 
             testHomelayout.setVisibility(View.GONE);
@@ -166,18 +164,17 @@ public class MocktestActivity extends Activity {
 
             //WHEN SUBMIT IS CLICKED
             submit.setOnClickListener(v -> {
-               int grade =  test.gradeQuestions(questions);
 
+                testHomelayout.setVisibility(View.VISIBLE);
+                takeTestLayout.setVisibility(View.GONE);
+
+                int grade =  test.gradeQuestions(questions);
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setTitle("Test result")
                         .setMessage("Your got "+grade+" out of "+questions.size() +" correct.")
                         .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
                         .setCancelable(false)
                         .show();
-
-                testHomelayout.setVisibility(View.VISIBLE);
-                takeTestLayout.setVisibility(View.GONE);
-
             });
         }
     }
