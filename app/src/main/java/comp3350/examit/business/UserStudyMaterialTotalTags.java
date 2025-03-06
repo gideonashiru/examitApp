@@ -14,7 +14,7 @@ public class UserStudyMaterialTotalTags {
 
 
     public UserStudyMaterialTotalTags(User Currentuser) {
-        TagsList = new ArrayList<String>();
+        TagsList = new ArrayList<>();
         user = Currentuser;
         UserStudyMaterial = user.getStudyMaterials();
 

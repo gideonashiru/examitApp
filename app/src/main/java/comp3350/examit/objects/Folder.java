@@ -9,7 +9,7 @@ public class Folder {
 
 
     //foldername , list of the study material ID . the reason of only storing SID is because if someone delete the study material in db , the study material in favouring show also be deleted
-    protected LinkedHashMap<String, List<String>> Folders;
+    protected LinkedHashMap<String, List<StudyMaterial>> Folders;
     protected String CurrentUserName;
     protected String CurrentUserID;
 
@@ -25,11 +25,11 @@ public class Folder {
         CurrentUserID = null;
     }
     //add study material into the folder
-    public void FavourtingStudyMaterial(String filename , String materialSID) {
+    public void FavourtingStudyMaterial(String filename , StudyMaterial materialSID) {
         // have the folder
         if (Folders.containsKey(filename)){
             if(Folders.get(filename)!=null){
-                List<String> folderList = Folders.get(filename);
+                List<StudyMaterial> folderList = Folders.get(filename);
                 if(materialSID !=null){
                     assert folderList != null;
                     folderList.add(materialSID);
@@ -45,7 +45,7 @@ public class Folder {
     public void UnfavourtingStudyMaterial(String filename ,  String materialSID) {
         if (Folders.containsKey(filename)){
 
-            List<String> folderList = Folders.get(filename);
+            List<StudyMaterial> folderList = Folders.get(filename);
             if(materialSID !=null){
                 assert folderList != null;
                 folderList.remove(materialSID);
@@ -63,12 +63,12 @@ public class Folder {
     // add folder
     public void createfolder(String foldername ) {
         if (!Folders.containsKey(foldername)) {
-            Folders.put(foldername, new ArrayList<String>());
+            Folders.put(foldername, new ArrayList<StudyMaterial>());
         }
     }
 
     //get folder , if there is a folder with the name , return , else return null
-    public  List<String> returnfolderStudyMaterials(String foldername) {
+    public  List<StudyMaterial> returnfolderStudyMaterials(String foldername) {
         if (Folders.containsKey(foldername)) {
             return Folders.get(foldername);
         }
@@ -77,9 +77,9 @@ public class Folder {
     }
     public  String returnfolderStudyMaterialSID(String foldername , int index) {
         if (Folders.containsKey(foldername)) {
-            List<String> TheContent = Folders.get(foldername);
+            List<StudyMaterial> TheContent = Folders.get(foldername);
             if(index<TheContent.size()){
-                return TheContent.get(index);
+                return TheContent.get(index).getID();
             }
             else{
                 System.out.print("target not found");

@@ -28,17 +28,17 @@ public class MakeFolderByTags {
             ListOffolder.createfolder(ListOfTags.get(i));
         }
     }
-    //get the SID of the study material that the user create into different tag folders
+    //get the study material that the user create into different tag folders
     public void inputFoldersStudyMaterial(){
         //currently all the folders are empty
         for(int i=0;i< ListOffolder.returnfoldersLength();i++){
            String currentFolderTag = ListOffolder.returnfolderName(i);
-           //go to the the study material user had create , add the Study material SID one by one into these folders
+           //go to the the study material user had create , add the Study material one by one into these folders
             for(int j=0;j<UserStudyMaterial.size();j++){
                 StudyMaterial currentStudyMaterial = UserStudyMaterial.get(j);
                 ArrayList<String> currentStudyMaterialTags = currentStudyMaterial.getTags();
                 if(currentStudyMaterialTags.contains(currentFolderTag)){
-                    ListOffolder.FavourtingStudyMaterial(currentFolderTag,currentStudyMaterial.getID());
+                    ListOffolder.FavourtingStudyMaterial(currentFolderTag,currentStudyMaterial);
                 }
             }
         }
