@@ -16,35 +16,40 @@
         android:text="@string/examit"/>
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="444dp"
         android:layout_alignWithParentIfMissing="false"
-        android:layout_centerVertical="true"
-        android:layout_centerHorizontal="true">
+        android:layout_centerInParent="true"
+        android:orientation="vertical">
 
         <Button
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/flashcards"
             android:id="@+id/buttonStudents"
-            android:onClick="buttonFlashCardsOnClick" />
-
-        <Button
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:text="@string/study_guides"
+            android:onClick="buttonFlashCardsOnClick"
+            android:text="@string/flashcards" />
+
+        <Button
             android:id="@+id/buttonStudyGuides"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="60dp"
             android:layout_marginBottom="60dp"
-            android:enabled="false"/>
+            android:enabled="false"
+            android:text="@string/study_guides" />
 
         <Button
+            android:id="@+id/buttonMocktest"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:text="@string/mock_tests"
             android:enabled="false"
-            android:id="@+id/buttonMocktest" />
+            android:text="@string/mock_tests" />
+
+        <Button
+            android:id="@+id/buttonFolder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/Folder" />
     </LinearLayout>
 
 </RelativeLayout>
