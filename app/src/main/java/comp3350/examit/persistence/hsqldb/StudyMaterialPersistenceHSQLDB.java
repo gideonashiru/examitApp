@@ -21,7 +21,20 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
     // Here i convert the auto-generated int materialId to a String (to match the StudyMaterial constructor).
     private StudyMaterial studyMaterialFromResultSet(final ResultSet rs) throws SQLException {
         int materialId = rs.getInt("materialId");
-        String owner = rs.getString("owner");
+        String ownerId = rs.getString("owner");
+        String owner = "";
+        String sql = "SELECT username FROM users WHERE userId = ?";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, ownerId);
+            try(ResultSet userQuery = pst.executeQuery()){
+                if(userQuery.next()){
+                    owner = userQuery.getString("username");
+                }
+            }
+            }
+
+
         int materialType = rs.getInt("materialType");
         String title = rs.getString("title");
         return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
