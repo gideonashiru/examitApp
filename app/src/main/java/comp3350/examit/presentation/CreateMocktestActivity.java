@@ -138,13 +138,7 @@ public class CreateMocktestActivity extends Activity {
             });
 
 
-            btnTestfromSet.setOnClickListener(view -> {
-                List<FlashCard> cardList = cardSet.get().getFlashCardsSets();
-                for (int i = 0; i < cardList.size(); i++) {
-                    mocktest.addFlashcardtoTest(cardList.get(i));
-                }
-            });
-
+            btnTestfromSet.setOnClickListener(view ->  turnSetToTest(cardSet.get()));
             btnOpenFlashcardSet.setOnClickListener(v -> openCardSet(cardSet.get()));
 
         } catch (final Exception e) {
@@ -160,6 +154,20 @@ public class CreateMocktestActivity extends Activity {
         cardSetArrayAdapter.notifyDataSetChanged();
     }
 
+    public void turnSetToTest(FlashCardSet cardSet){
+        if(cardSet != null) {
+
+            List<FlashCard> cardList = cardSet.getFlashCardsSets();
+
+            for (int i = 0; i < cardList.size(); i++) {
+                mocktest.addFlashcardtoTest(cardList.get(i));
+            }
+        }else
+            Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
+
+
+        onBackPressed();
+    }
     public void openCardSet(FlashCardSet cardSet) {
 
         viewSetsLayout.setVisibility(View.GONE);
@@ -220,7 +228,7 @@ public class CreateMocktestActivity extends Activity {
 
 
         } else
-            Toast.makeText(this, "Select a flash card set to open ", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Select a flash card set to open.", Toast.LENGTH_SHORT).show();
 
     }
 

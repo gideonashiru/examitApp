@@ -14,14 +14,19 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ViewFlipper;
+
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
+import comp3350.examit.business.QuestionAdapter;
 import comp3350.examit.objects.Mocktest;
+import comp3350.examit.objects.TestQuestion;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MocktestActivity extends Activity {
@@ -35,7 +40,7 @@ public class MocktestActivity extends Activity {
     private LinearLayout testHomelayout;
     private RelativeLayout takeTestLayout;
 
-   // @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -81,35 +86,53 @@ public class MocktestActivity extends Activity {
         testsList.setOnItemClickListener((parent, view, position, id) -> {
 
             test.set(testQuestionList.get(position));
-            Toast.makeText(this, "Selected: " + test.get().getTestName() , Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Selected: " + test.get().getTestName(), Toast.LENGTH_SHORT).show();
 
         });
 
-    btnTaketest.setOnClickListener(v -> takeTest(test.get()));
-    btnCreatetest.setOnClickListener(v -> createTest());
+
+        btnTaketest.setOnClickListener(v -> takeTest(test.get()));
+        btnCreatetest.setOnClickListener(v -> createTest());
     }
 
-    private void takeTest(Mocktest test){
+    private void takeTest(Mocktest test) {
 
         TextView testname = findViewById(R.id.testName);
-        TextView testTimer= findViewById(R.id.testTimer);
+        TextView testTimer = findViewById(R.id.testTimer);
         //listview?
         EditText userAnswer = findViewById(R.id.writeAnswer);
         Button submit = findViewById(R.id.btnSubmitAnswer);
         Button closeTest = findViewById(R.id.btnCloseTest);
 
 
-
-        if(test != null) {
+        if (test != null) {
             testHomelayout.setVisibility(View.GONE);
             takeTestLayout.setVisibility(View.VISIBLE);
 
+            for (int i = 0; i < test.getMocktests().size(); i++) {
+                System.out.println(test.getMocktests().get(i).getQuestion());
+            }
+
+
+            testname.setText(test.getTestName());
+
             //display the questions and traverse though them
+            //Setting up the RecyclerView
+            RecyclerView recyclerView = findViewById(R.id.mockTestRecyclerView);
+//            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
 
 
-        }else
-        {    Toast.makeText(this, "Choose the test you want to take."  , Toast.LENGTH_SHORT).show();}
+            List<TestQuestion> questions = test.getMocktests();
+            System.out.println("error?");
+            QuestionAdapter adapter = new QuestionAdapter(questions);
+            System.out.println(" or here error?");
+            recyclerView.setAdapter(adapter);
+            System.out.println("error? or here");
 
+        } else {
+            Toast.makeText(this, "Choose the test you want to take.", Toast.LENGTH_SHORT).show();
+        }
 
 
         //when buttons get clicked
@@ -117,7 +140,8 @@ public class MocktestActivity extends Activity {
 //        closeTest.setOnClickListener(view -> );
 
     }
-    private void createTest(){
+
+    private void createTest() {
         Intent intent = new Intent(this, CreateMocktestActivity.class);
         startActivity(intent);
     }
@@ -134,7 +158,7 @@ public class MocktestActivity extends Activity {
     }
 
     @Override
-    protected void onResume(){
+    protected void onResume() {
         super.onResume();
         testQuestionList = mocktestsStub.getMocktestList();
         testArrayAdapter.notifyDataSetChanged();

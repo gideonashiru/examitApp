@@ -21,4 +21,7 @@ public class TestQuestion {
         return this.userAnswer.equals(answerInput);
     }
 
+    public String getQuestion(){return this.question;}
+
+
 }

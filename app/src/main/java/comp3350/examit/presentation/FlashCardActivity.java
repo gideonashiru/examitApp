@@ -3,12 +3,15 @@ package comp3350.examit.presentation;
 import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -29,12 +32,13 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardActivity extends Activity {
 
-    private List<FlashCardSet> flashCardSets;
+    private List<FlashCardSet> listOfCardSets;
     private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
-    private Button createFlashcard, viewCardSet;
+    private Button createFlashcard, viewCardSet, deleteCardSet, btndeleteFlashcard, btnEditFlashcard,btndeckName ;
     private ViewFlipper flipview;
     private LinearLayout homeLayout, viewCardLayout;
+    private ArrayAdapter<FlashCard> cardSetAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,10 +59,13 @@ public class FlashCardActivity extends Activity {
         //Initialize elements
         createFlashcard = findViewById(R.id.btnCreateFlashcard);
         viewCardSet = findViewById(R.id.btnViewFlashcard);
+        deleteCardSet = findViewById(R.id.deleteSet);
+        btndeleteFlashcard = findViewById(R.id.deleteCard);
+        btnEditFlashcard = findViewById(R.id.editCard);
 
         try {
-            flashCardSets = flashcards.getFlashCardsSets();
-            flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, flashCardSets) {
+            listOfCardSets = flashcards.getFlashCardsSets();
+            flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCardSets) {
                 @NonNull
                 @Override
                 public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -66,7 +73,7 @@ public class FlashCardActivity extends Activity {
 
                     //fc = flashcard
                     TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
-                    fcSetName.setText(flashCardSets.get(position).getDeckName());
+                    fcSetName.setText(listOfCardSets.get(position).getDeckName());
 
                     return view;
                 }
@@ -82,13 +89,16 @@ public class FlashCardActivity extends Activity {
             //User chooses a flashcard set they want to either add to or look at it's contents
             listView.setOnItemClickListener((parent, view, position, id) -> {
 
-                cardSet.set(flashCardSets.get(position));
+                cardSet.set(listOfCardSets.get(position));
                 Toast.makeText(this, "Selected: " + cardSet.get().getDeckName(), Toast.LENGTH_SHORT).show();
 
             });
 
+            //buttons click
             createFlashcard.setOnClickListener(v -> createFlashCard());
             viewCardSet.setOnClickListener(view -> viewFlashcards(cardSet.get()));
+            deleteCardSet.setOnClickListener(v -> deleteCardSet(cardSet.get()));
+
 
         } catch (final Exception e) {
             Toast.makeText(this, "Error regarding 'Flashcard' sets", Toast.LENGTH_SHORT).show();
@@ -96,9 +106,9 @@ public class FlashCardActivity extends Activity {
     }
 
     @Override
-    protected void onResume(){
+    protected void onResume() {
         super.onResume();
-        flashCardSets = flashcards.getFlashCardsSets();
+        listOfCardSets = flashcards.getFlashCardsSets();
         flashCardSetArrayAdapter.notifyDataSetChanged();
     }
 
@@ -107,18 +117,48 @@ public class FlashCardActivity extends Activity {
         startActivity(intent);
     }
 
+    public void deleteCardSet(FlashCardSet cardSet) {
+
+        if (cardSet != null) {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Are you sure you want to delete '" + cardSet.getDeckName() + "' flashcard set?");
+
+            builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    flashcards.removeCardSet(cardSet);
+                    listOfCardSets = flashcards.getFlashCardsSets();
+                    flashCardSetArrayAdapter.notifyDataSetChanged();
+                }
+            });
+
+            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.cancel();
+                }
+            });
+            builder.show();
+        } else {
+            Toast.makeText(this, "Select a flash card set to delete.", Toast.LENGTH_SHORT).show();
+        }
+
+
+    }
+
     public void viewFlashcards(FlashCardSet cardSet) {
 
-        if(cardSet != null) {
+        if (cardSet != null) {
             homeLayout.setVisibility(View.GONE);
             viewCardLayout.setVisibility(View.VISIBLE);
 
-            ArrayAdapter<FlashCard> cardSetAdapter;
             List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
 
             //displays the name of the cardSet
-            TextView deckName = findViewById(R.id.cardTitle);
-            deckName.setText(cardSet.getDeckName());
+            btndeckName = findViewById(R.id.cardTitle);
+            btndeckName.setText(cardSet.getDeckName());
+            btndeckName.setOnClickListener(view -> changeDeckName(cardSet));
 
             //displays the cards contents in  cardSet in a list
             cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCards) {
@@ -128,17 +168,20 @@ public class FlashCardActivity extends Activity {
                     View view = super.getView(position, convertView, parent);
 
                     TextView cardQuestion = view.findViewById(android.R.id.text1);
+                    cardQuestion.setBackgroundResource(R.drawable.listitem);
                     cardQuestion.setText(listOfCards.get(position).getQuestion());
 
                     return view;
                 }
             };
 
-            ListView flashcards = findViewById(R.id.flashcards);
-            flashcards.setAdapter(cardSetAdapter);
+            ListView flashcardsListview = findViewById(R.id.flashcards);
+            flashcardsListview.setAdapter(cardSetAdapter);
+            flashcardsListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
+            AtomicReference<FlashCard> flashCard = new AtomicReference<>();
             //FLIPS THE CARD BETWEEN SHOWING QUESTION AND ANSWERS WHEN THE CARD IS CLICKED
-            flashcards.setOnItemClickListener((parent, view, position, id) -> {
+            flashcardsListview.setOnItemClickListener((parent, view, position, id) -> {
                 TextView text = view.findViewById(android.R.id.text1);
 
                 if (text.getText().toString().equals(listOfCards.get(position).getAnswer())) {
@@ -146,9 +189,138 @@ public class FlashCardActivity extends Activity {
                 } else if (text.getText().toString().equals(listOfCards.get(position).getQuestion())) {
                     text.setText(listOfCards.get(position).getAnswer());
                 }
+
+                flashCard.set(listOfCards.get(position));
             });
-        }else
-            Toast.makeText(this, "Select a flash card set to open ", Toast.LENGTH_SHORT).show();
+
+            //CAN ALSO DELETE CARDS WHILE FLIPPING THEM
+            btndeleteFlashcard.setOnClickListener(v -> deleteFlashcard(flashCard.get(), cardSet));
+            btnEditFlashcard.setOnClickListener(v -> editFlashcard(flashCard.get(), cardSet));
+
+        } else Toast.makeText(this, "Select a flash card set to open ", Toast.LENGTH_SHORT).show();
+    }
+
+    private void changeDeckName(FlashCardSet cardSet) {
+
+        if (cardSet != null) {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Are you sure you want to rename this card set?");
+
+
+            final EditText deckName = new EditText(this);
+            deckName.setHint("Write new deck name here");
+            builder.setView(deckName);
+            builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    if (!deckName.getText().toString().isEmpty()) {
+                        cardSet.editDeckName(deckName.getText().toString());
+//                        viewFlashcards();
+                        btndeckName.setText(cardSet.getDeckName());
+                        cardSetAdapter.notifyDataSetChanged();
+                        flashCardSetArrayAdapter.notifyDataSetChanged();
+                    }
+                }
+            });
+
+            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.cancel();
+                }
+            });
+            builder.show();
+        }
+
+    }
+
+
+    public void editFlashcard(FlashCard card, FlashCardSet cardSet) {
+        if (card != null) {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Are you sure you want to edit this card?");
+
+            // Create a LinearLayout to hold both EditTexts
+            LinearLayout layout = new LinearLayout(this);
+            layout.setOrientation(LinearLayout.VERTICAL);
+
+            // Create EditTexts for question and answer input
+            final EditText inputQuestion = new EditText(this);
+            final EditText inputAnswer = new EditText(this);
+
+            // Set hints for the EditTexts
+            inputQuestion.setHint("Write question here");
+            inputAnswer.setHint("Write answer here");
+
+            // Add both EditTexts to the layout
+            layout.addView(inputQuestion);
+            layout.addView(inputAnswer);
+
+            // Set the layout as the dialog view
+            builder.setView(layout);
+
+            builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+
+                    // Check if both inputs are not empty
+                    if (!inputAnswer.getText().toString().isEmpty() && !inputQuestion.getText().toString().isEmpty()) {
+
+                        // Edit the card with new inputs
+                        card.EditQuestion(inputQuestion.getText().toString(), inputAnswer.getText().toString());
+
+                        // Notify the adapter of data change
+                        cardSetAdapter.notifyDataSetChanged();
+                    } else {
+                        // Show a toast if inputs are empty
+                        Toast.makeText(FlashCardActivity.this, "Please enter both question and answer", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.cancel();  // Dismiss the dialog
+                }
+            });
+
+            builder.show();  // Show the dialog
+
+        } else {
+            // Show a toast if no card is selected
+            Toast.makeText(this, "Select a flash card to Edit.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+    public void deleteFlashcard(FlashCard card, FlashCardSet cardSet) {
+
+        if (card != null) {
+
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Are you sure you want to delete this card?");
+
+            builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    cardSet.removeFlashcard(card);
+                    cardSetAdapter.notifyDataSetChanged();
+                }
+            });
+
+            builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    dialog.cancel();
+                }
+            });
+            builder.show();
+        } else {
+            Toast.makeText(this, "Select a flash card to delete.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override

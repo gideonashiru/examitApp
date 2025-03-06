@@ -6,4 +6,6 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="teal_700">#00796B</color>
+    <color name="selectedColor">#A9713F</color>
+    <color name="defaultColor">#FFFFFF</color>  <!-- White color for default state -->
 </resources>

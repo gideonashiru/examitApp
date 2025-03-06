@@ -38,7 +38,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:backgroundTint="#A9713F"
+                android:background="#A9713F"
                 android:text="Add selected flashcard set"/>
 
             <!-- List of Flashcard sets-->

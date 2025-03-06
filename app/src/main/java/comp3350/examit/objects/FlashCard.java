@@ -25,8 +25,9 @@ public class FlashCard {
 
 
     // setters
-    public void EditQuestion(String question) {
+    public void EditQuestion(String question, String answer) {
         this.question = question;
+        this.answer = answer;
     }
 
     public void setAnswer(String answer) {

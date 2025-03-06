@@ -60,7 +60,9 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet) {
         cardSet.addFlashcard(card);
     }
-
+    public void removeCardSet(final FlashCardSet cardSet){
+        this.flashcardSets.remove(cardSet);
+    }
     public void insertCardSet(final FlashCardSet cardSet) {
         flashcardSets.add(cardSet); // Try adding an element
     }

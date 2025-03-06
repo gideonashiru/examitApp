@@ -108,14 +108,13 @@ public class CreateFlashCardActivity extends Activity {
                 }
             }
         });
-
         builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
             }
-        });
 
+        });
         builder.show();
 
 
@@ -143,29 +142,6 @@ public class CreateFlashCardActivity extends Activity {
         //clear edit views
         questionInput.setText("");
         answerInput.setText("");
-
-//        Return data to the previous activity if needed
-//        Intent resultIntent = new Intent();
-//        resultIntent.putExtra("question", question);
-//        resultIntent.putExtra("answer", answer);
-//        resultIntent.putExtra("setName", selectedSet);
-//        setResult(RESULT_OK, resultIntent);
-//        finish();
-
-        //HOW TO COLLECT THE RESULT/INTENT
-//        @Override
-//        protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-//            super.onActivityResult(requestCode, resultCode, data);
-//
-//            if (requestCode == YOUR_REQUEST_CODE && resultCode == RESULT_OK) {
-//                String question = data.getStringExtra("question");
-//                String answer = data.getStringExtra("answer");
-//                String setName = data.getStringExtra("setName");
-//
-//                // Now you can use these values!
-//            }
-//        }
-
     }
 
 
