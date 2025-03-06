@@ -11,7 +11,7 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
 
-    private static List<FlashCardSet> flashcardSets;
+    private List<FlashCardSet> flashcardSets;
 
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
@@ -80,7 +80,11 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         }
 
         return result;
-        }
+    }
+
+    public void removeCardSet(FlashCardSet cardSet) {
+        this.flashcardSets.remove(cardSet);
+    }
 
     @Override
     public ArrayList<FlashCard> getList(int setId) {
@@ -101,5 +105,7 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     public boolean deleteFlashCard(int flashcardId) {
         return false;
     }
+
+
 
 }

@@ -116,6 +116,16 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
         }
     }
 
+    @Override
+    public boolean isSetNameValid(String name) {
+        return false;
+    }
+
+    @Override
+    public void removeCardSet(FlashCardSet cardSet) {
+
+    }
+
     // --- Methods below complete the interface.
 
     // Inserts a flashcard given a FlashCard object and the flashcard set.
