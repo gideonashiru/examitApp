@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- First Layout -->
+        <LinearLayout
+            android:id="@+id/seeAlltests"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/testsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="#C8AC7C"
+                android:padding="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="@string/mocktests"
+                android:textColor="#3F2F1F" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/select_test_you_want_to_take"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/mocktests"
+                android:layout_width="match_parent"
+                android:layout_height="430dp"
+                android:layout_marginTop="16dp" />
+
+            <Button
+                android:id="@+id/btnTakeMocktest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:text="Take Selected Mocktest"
+                android:textColor="@android:color/white" />
+
+            <Button
+                android:id="@+id/btnCreateMocktest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:minHeight="48dp"
+                android:text="Create New Mocktest"
+                android:textColor="@android:color/white"
+                tools:ignore="TouchTargetSizeCheck" />
+
+
+        </LinearLayout>
+
+        <!-- Second Layout with to take test -->
+        <LinearLayout
+            android:id="@+id/takeAtest"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/testName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:background="#C8AC7C"
+                android:padding="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="test name"
+                android:textColor="#3F2F1F"
+                android:textSize="18sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Click on each individual question and input your answer:"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+            <ListView
+                android:id="@+id/tests"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/btnSubmitTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#A9713F"
+                android:text="Submit Test"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+
+    </ViewFlipper>
+
+</LinearLayout>
+

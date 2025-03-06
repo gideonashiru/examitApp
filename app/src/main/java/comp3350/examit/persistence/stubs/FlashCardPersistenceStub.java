@@ -65,6 +65,23 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets.add(cardSet);
     }
 
+    //Checks if the input name, is a name of an already created Flashcard set
+    public boolean isSetNameValid(String name) {
+
+        boolean result = true;
+        int index = 0;
+
+        while (index < flashcardSets.size()) {
+            if (flashcardSets.get(index).getDeckName().equals(name)) {
+                result = false;
+                index = flashcardSets.size() + 1;
+            }
+            index++;
+        }
+
+        return result;
+        }
+
     @Override
     public ArrayList<FlashCard> getList(int setId) {
         return null;
@@ -84,6 +101,5 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     public boolean deleteFlashCard(int flashcardId) {
         return false;
     }
-
 
 }

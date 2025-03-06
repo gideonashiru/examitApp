@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/chooseSetLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <!-- Layout 1 content -->
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/flashcardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your flashcard Sets"
+                android:textSize="20sp"
+                android:layout_gravity="center_horizontal"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Choose a set of flashcards to immediately add to mocktest:"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnTurnFcSettoTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="#A9713F"
+                android:text="Add selected flashcard set"/>
+
+            <!-- List of Flashcard sets-->
+            <ListView
+                android:id="@+id/listflashcardsetsforTest"
+                android:layout_width="match_parent"
+                android:layout_height="435dp"
+                android:layout_marginTop="16dp"
+                android:choiceMode="singleChoice" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Open a set of flashcards to choose indivdual flashcards from:"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnOpenFlashcardSet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:text="open selected flashcard Set"
+                android:onClick="viewFlashcards"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/viewflashcardLayout"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <!-- Layout 2 content -->
+
+            <TextView
+                android:id="@+id/cardSetName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Deck ' '"
+                android:background="#C8AC7C"
+                android:padding="10dp"
+                android:layout_margin="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Choose the flashcard(s) you want to add to the mock test:"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/flashcardsInSet"
+                android:layout_width="match_parent"
+                android:layout_height="512dp"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Click button below to add the selected flashcards to the mocktest:"
+                android:textStyle="bold" />
+            <Button
+                android:id="@+id/addCardsToMocktest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="#A9713F"
+                android:text="Add selected flashcards"
+                android:onClick="viewFlashcards"/>
+
+        </LinearLayout>
+
+    </ViewFlipper>
+
+</LinearLayout>
+
+

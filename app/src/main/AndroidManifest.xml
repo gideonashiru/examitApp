@@ -71,6 +71,24 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.HomePageActivity"/>
         </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.MocktestActivity"
+            android:label="Examit: Mocktest">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.MocktestActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.CreateMocktestActivity"
+            android:label="Examit: Mocktest">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.CreateMocktestActivity"/>
+        </activity>
+
+
     </application>
 
 </manifest>

@@ -19,7 +19,7 @@ public class FlashCardTest {
         assertEquals("How much wood could a woodchuck chuck?", card.getQuestion());
         assertEquals("a lot", card.getAnswer());
 
-        card.EditQuestion("Are the lakers making NBA finals");
+        card.EditQuestion("Are the lakers making NBA finals", "yes");
         assertEquals("Are the lakers making NBA finals", card.getQuestion());
 
         card.setAnswer("Yes");

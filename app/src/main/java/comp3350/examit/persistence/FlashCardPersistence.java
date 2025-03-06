@@ -17,4 +17,6 @@ public interface FlashCardPersistence {
     boolean insertFlashCard(FlashCard flashCard, int setId);
     boolean updateFlashCard(FlashCard flashCard, int flashcardId);
     boolean deleteFlashCard(int flashcardId);
+    public boolean isSetNameValid(String name);
+    public void removeCardSet(final FlashCardSet cardSet);
 }

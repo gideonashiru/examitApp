@@ -3,7 +3,7 @@ package comp3350.examit.objects;
 
 import androidx.annotation.NonNull;
 
-public class FlashCard  {
+public class FlashCard {
 
     private String question;
     private String answer;
@@ -12,7 +12,7 @@ public class FlashCard  {
     public FlashCard(String question, String answer) {
         this.question = question;
         this.answer = answer;
-        }
+    }
 
     // getters
     public String getQuestion() {
@@ -24,8 +24,9 @@ public class FlashCard  {
     }
 
     // setters
-    public void EditQuestion(String question) {
+    public void EditQuestion(String question, String answer) {
         this.question = question;
+        this.answer = answer;
     }
 
     public void setAnswer(String answer) {
@@ -36,7 +37,6 @@ public class FlashCard  {
     public String toString() {
         return "Flashcard [question= " + question + ", answer = " + answer + "]";
     }
-
 
 
 }
