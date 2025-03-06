@@ -12,7 +12,7 @@ public abstract class User {
 
     // New field: a list to store the study materials that the user owns
     protected List<StudyMaterial> studyMaterials;
-    // a list to store favourtingstudyMaterials
+    // a list to store studyMaterials
 
     public User(String username, String email, String password) {
         this.userId = UUID.randomUUID().toString(); // Generates unique ID

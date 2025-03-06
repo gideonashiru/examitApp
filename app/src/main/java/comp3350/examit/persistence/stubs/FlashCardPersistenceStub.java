@@ -13,8 +13,6 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
 
     private static List<FlashCardSet> flashcardSets;
 
-
-
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
 
@@ -65,6 +63,26 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
     public void  insertCardSet(final FlashCardSet cardSet){
         flashcardSets.add(cardSet);
+    }
+
+    @Override
+    public ArrayList<FlashCard> getList(int setId) {
+        return null;
+    }
+
+    @Override
+    public boolean insertFlashCard(FlashCard flashCard, int setId) {
+        return false;
+    }
+
+    @Override
+    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
+        return false;
+    }
+
+    @Override
+    public boolean deleteFlashCard(int flashcardId) {
+        return false;
     }
 
 

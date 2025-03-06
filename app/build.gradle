@@ -24,4 +24,5 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
     implementation 'androidx.appcompat:appcompat:1.0.0'
     implementation 'io.noties.markwon:core:4.6.2'
+    implementation group: 'org.hsqldb', name: 'hsqldb', version: '2.4.1'
 }
