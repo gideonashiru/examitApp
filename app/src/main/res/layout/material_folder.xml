@@ -17,6 +17,32 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="16dp">
+
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Folders"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"/>
+
+            <ListView
+                android:id="@+id/listOfFolders"
+                android:layout_width="match_parent"
+                android:layout_height="601dp"
+                android:layout_marginTop="16dp"
+                android:choiceMode="singleChoice" />
+
+            <Button
+                android:id="@+id/button"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="OpenFolder"
+                android:background="@android:color/holo_blue_dark"
+                android:onClick="viewStudyMaterial"/>/>
+
+
         </LinearLayout>
 
 
@@ -26,6 +52,19 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/textView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TextView" />
+
+            <ListView
+                android:id="@+id/viewFolderStudyMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="16dp"
+                android:choiceMode="singleChoice" />
         </LinearLayout>
 
 
