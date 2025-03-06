@@ -182,6 +182,7 @@ public class FlashCardActivity extends Activity {
             AtomicReference<FlashCard> flashCard = new AtomicReference<>();
             //FLIPS THE CARD BETWEEN SHOWING QUESTION AND ANSWERS WHEN THE CARD IS CLICKED
             flashcardsListview.setOnItemClickListener((parent, view, position, id) -> {
+
                 TextView text = view.findViewById(android.R.id.text1);
 
                 if (text.getText().toString().equals(listOfCards.get(position).getAnswer())) {

@@ -117,9 +117,6 @@ public class CreateFlashCardActivity extends Activity {
         });
         builder.show();
 
-
-//        flashcardSets = flashcards.getFlashCardsSets();
-//        flashCardSetArrayAdapter.notifyDataSetChanged();
     }
 
     private void saveFlashcard() {

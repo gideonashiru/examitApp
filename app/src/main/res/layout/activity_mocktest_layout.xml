@@ -69,11 +69,12 @@
         </LinearLayout>
 
         <!-- Second Layout with to take test -->
-        <RelativeLayout
-
+        <LinearLayout
             android:id="@+id/takeAtest"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:id="@+id/testName"
@@ -86,73 +87,36 @@
                 android:shadowDy="2"
                 android:shadowRadius="4"
                 android:text="test name"
-                android:textColor="#3F2F1F" />
-
-            <!-- Time Counter at the top right -->
-            <TextView
-                android:id="@+id/testTimer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                android:text="00:00"
-                android:textColor="#000000"
+                android:textColor="#3F2F1F"
                 android:textSize="18sp" />
 
-            <!-- RecyclerView taking up most of the space -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/mockTestRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_below="@id/testName"
-                android:layout_above="@id/writeAnswer"
-                android:layout_marginTop="16dp"
-                android:backgroundTint="@color/teal_700"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Click on each individual question and input your answer:"
+                android:textStyle="bold"
+                android:textSize="16sp" />
 
-            <!-- EditText right above the buttons -->
-            <EditText
-                android:id="@+id/writeAnswer"
+            <ListView
+                android:id="@+id/tests"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_above="@id/buttonContainer"
-                android:background="#F0F0F0"
-                android:gravity="center"
-                android:hint="Write answer here..."
-                android:padding="8dp"
-                android:textColor="#546E7A" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="8dp" />
 
-            <!-- Button container for side-by-side buttons -->
-            <LinearLayout
-                android:id="@+id/buttonContainer"
+            <Button
+                android:id="@+id/btnSubmitTest"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:layout_marginBottom="16dp">
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#A9713F"
+                android:text="Submit Test"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
 
-                <Button
-                    android:id="@+id/btnSubmitAnswer"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#A9713F"
-                    android:text="Submit Answer"
-                    android:textColor="@android:color/white" />
+        </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnCloseTest"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#A9713F"
-                    android:text="Close Test"
-                    android:textColor="@android:color/white" />
-            </LinearLayout>
-
-        </RelativeLayout>
 
     </ViewFlipper>
 

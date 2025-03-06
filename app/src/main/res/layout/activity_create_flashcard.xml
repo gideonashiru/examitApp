@@ -36,6 +36,13 @@
         android:layout_marginTop="8dp"
         android:choiceMode="singleChoice" />
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Save the flashcard you just made to a set above, or make a new set to add it to:"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"/>
+
     <!-- Button to create a new set -->
     <Button
         android:id="@+id/btnCreateSet"
@@ -43,7 +50,7 @@
         android:layout_height="wrap_content"
         android:text="Create new flashcard set"
         android:layout_marginTop="8dp"
-        android:background="@android:color/holo_blue_dark"/>
+        android:backgroundTint="#A9713F"/>
 
     <!-- Button to Save Flashcard -->
     <Button
@@ -51,6 +58,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:background="@android:color/holo_blue_dark"
-        android:text="Save Flashcard" />
+        android:backgroundTint="#A9713F"
+        android:minHeight="48dp"
+        android:text="Save Flashcard"
+        tools:ignore="TouchTargetSizeCheck" />
 </LinearLayout>

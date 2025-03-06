@@ -1,6 +1,8 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -16,15 +18,12 @@ import android.widget.Toast;
 import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
-import comp3350.examit.business.QuestionAdapter;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.TestQuestion;
 import comp3350.examit.persistence.MocktestPersistence;
@@ -37,8 +36,8 @@ public class MocktestActivity extends Activity {
     private List<Mocktest> testQuestionList;
     private ArrayAdapter<Mocktest> testArrayAdapter;
     private ViewFlipper flipview;
-    private LinearLayout testHomelayout;
-    private RelativeLayout takeTestLayout;
+    private LinearLayout testHomelayout,takeTestLayout;
+
 
 
     @Override
@@ -60,12 +59,13 @@ public class MocktestActivity extends Activity {
         testHomelayout.setVisibility(View.VISIBLE);
         takeTestLayout.setVisibility(View.GONE);
 
-        //get user mocktests
+        //get user mock tests
         mocktestsStub = Services.getMocktestPersistence();
         testQuestionList = mocktestsStub.getMocktestList();
 
-        //load the display for the lists of mocktests
+        //load the display for the lists of mock tests
         testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, testQuestionList) {
+            @NonNull
             @Override
             public View getView(int position, View convertView, @NonNull ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
@@ -97,15 +97,13 @@ public class MocktestActivity extends Activity {
 
     private void takeTest(Mocktest test) {
 
-        TextView testname = findViewById(R.id.testName);
-        TextView testTimer = findViewById(R.id.testTimer);
-        //listview?
-        EditText userAnswer = findViewById(R.id.writeAnswer);
-        Button submit = findViewById(R.id.btnSubmitAnswer);
-        Button closeTest = findViewById(R.id.btnCloseTest);
+        TextView testName = findViewById(R.id.testName);
+        Button submit = findViewById(R.id.btnSubmitTest);
+
 
 
         if (test != null) {
+
             testHomelayout.setVisibility(View.GONE);
             takeTestLayout.setVisibility(View.VISIBLE);
 
@@ -113,31 +111,78 @@ public class MocktestActivity extends Activity {
                 System.out.println(test.getMocktests().get(i).getQuestion());
             }
 
+            testName.setText(test.getTestName());
+            List<TestQuestion> questions = test.getMocktests();
 
-            testname.setText(test.getTestName());
 
             //display the questions and traverse though them
-            //Setting up the RecyclerView
-            RecyclerView recyclerView = findViewById(R.id.mockTestRecyclerView);
-//            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+            ArrayAdapter<TestQuestion>  testQuestionArrayAdapter = new ArrayAdapter<TestQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
+                @NonNull
+                @Override
+                public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                    View view = super.getView(position, convertView, parent);
 
+                    TextView cardQuestion = view.findViewById(android.R.id.text1);
+//                  cardQuestion.setBackgroundResource(R.drawable.listitem);
+                    cardQuestion.setText(questions.get(position).getQuestion());
+                    return view;
+                }
+            };
 
-            List<TestQuestion> questions = test.getMocktests();
-            System.out.println("error?");
-            QuestionAdapter adapter = new QuestionAdapter(questions);
-            System.out.println(" or here error?");
-            recyclerView.setAdapter(adapter);
-            System.out.println("error? or here");
+            ListView testListview = findViewById(R.id.tests);
+            testListview.setAdapter(testQuestionArrayAdapter);
+            testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
-        } else {
-            Toast.makeText(this, "Choose the test you want to take.", Toast.LENGTH_SHORT).show();
+            //ANSWERING EACH QUESTION WHEN CLICKED
+            testListview.setOnItemClickListener((parent, view, position, id) ->  {
+
+                //show question bold and ask for answer
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle( questions.get(position).getQuestion() +" ?");
+
+                final EditText inputAnswer  = new EditText(this);
+                inputAnswer.setHint("Write your answer here");
+
+                builder.setView(inputAnswer);
+                builder.setPositiveButton("Submit Answer", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        if(!inputAnswer.getText().toString().isEmpty()) {
+                            questions.get(position).setUserAnswer(inputAnswer.getText().toString());
+                        }
+                    }
+                });
+
+                builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+                builder.show();
+
+            });
+
+            //WHEN SUBMIT IS CLICKED
+            submit.setOnClickListener(v -> {
+
+               int grade =  test.gradeQuestions(questions);
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle("Test result")
+                        .setMessage("Your got "+grade+" out of "+questions.size() +" correct.")
+                        .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                        .setCancelable(false)
+                        .show();
+
+                testHomelayout.setVisibility(View.VISIBLE);
+                takeTestLayout.setVisibility(View.GONE);
+
+            });
         }
 
 
-        //when buttons get clicked
-//        submit.setOnClickListener(view -> );
-//        closeTest.setOnClickListener(view -> );
 
     }
 
