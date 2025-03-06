@@ -11,10 +11,9 @@
         android:id="@+id/listsearch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:ems="10"
-        android:inputType="text"
-        android:text="@string/searchbarcontent" />
+        android:inputType=""
+        android:hint="@string/searchbarcontent" />
 
     <ListView
         android:id="@+id/listStudyMaterial"
