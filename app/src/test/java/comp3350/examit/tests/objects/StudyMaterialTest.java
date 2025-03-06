@@ -12,10 +12,11 @@ public class StudyMaterialTest {
     public void testNormal(){
 
         System.out.println("\nTesting StudyMaterial class");
-        StudyMaterial testCase = new StudyMaterial("Test 1", "Kunhao", 1);
+        StudyMaterial testCase = new StudyMaterial("Test 1", "Kunhao","Test 1", 1);
         assert testCase.getID().equals("Test 1");
         assert testCase.getOwner().equals("Kunhao");
         assert testCase.getType() == 1;
+        assert testCase.getTitle().equals("Test 1");
         ArrayList<String> testTags = new ArrayList<>();
         ArrayList<String> emptyTags = new ArrayList<>();
         testTags.add("1");

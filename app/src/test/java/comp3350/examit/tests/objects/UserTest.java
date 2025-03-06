@@ -49,7 +49,7 @@ public class UserTest {
         assertEquals("Study materials list should be empty initially", 0, user1.getStudyMaterials().size());
 
         // Create a study material instance
-        StudyMaterial sm1 = new StudyMaterial("SM001", "Ronald", 1);
+        StudyMaterial sm1 = new StudyMaterial("SM001", "Ronald","SM001", 1);
 
         // Add the study material to the user
         user1.addStudyMaterial(sm1);
@@ -59,7 +59,7 @@ public class UserTest {
         // And that the study material we added is indeed in the list at index 0
         assertEquals("The added study material should be at index 0", sm1, user1.getStudyMaterials().get(0));
 
-        StudyMaterial sm2 = new StudyMaterial("SM001", "Ronald", 1);
+        StudyMaterial sm2 = new StudyMaterial("SM001", "Ronald", "SM001", 1);
 
         user1.addStudyMaterial(sm2);
 
