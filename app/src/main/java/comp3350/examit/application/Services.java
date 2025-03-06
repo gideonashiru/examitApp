@@ -4,6 +4,7 @@ import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
@@ -44,7 +45,8 @@ public class Services
     }
     public static UserPersistence getUserPersistence() {
         if (userPersistence == null) {
-            userPersistence = new UserPersistenceStub();  // Create instance only once
+
+            userPersistence = new UserPersistenceHSQLDB(Main.getDBPathName());  // Create instance only once
         }
         return userPersistence;
     }

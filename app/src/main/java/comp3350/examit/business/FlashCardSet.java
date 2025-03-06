@@ -7,12 +7,12 @@ import java.util.List;
 
 import comp3350.examit.objects.Constants;
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
 
-public class FlashCardSet {
-
+public class FlashCardSet extends StudyMaterial {
 
     private final List<FlashCard> flashCardDeck;
     private String deckName;
@@ -48,7 +48,6 @@ public class FlashCardSet {
     public List<FlashCard> getFlashCardsSets(){
         return Collections.unmodifiableList(this.flashCardDeck);
     }
-
 
 }
 
