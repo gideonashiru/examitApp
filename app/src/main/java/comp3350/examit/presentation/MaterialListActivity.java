@@ -24,6 +24,7 @@ import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 
 public class MaterialListActivity extends Activity {
@@ -119,6 +120,14 @@ public class MaterialListActivity extends Activity {
                 }
             });
 
+            FloatingActionButton fabCreateContent = findViewById(R.id.fabCreateContent);
+            fabCreateContent.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(MaterialListActivity.this, CreateContentActivity.class);
+                    startActivity(intent);
+                }
+            });
 
         }
         catch (final Exception e)
