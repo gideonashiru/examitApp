@@ -5,7 +5,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:theme="@style/AppThemeMaterial">
 
         <!-- Launcher Activity: HomePageActivity -->
         <activity
@@ -46,7 +46,14 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.SignUpActivity" />
         </activity>
-
+        <!--FOLDER ACTIVITY-->
+        <activity
+            android:name="comp3350.examit.presentation.FolderActivity"
+            android:label="@string/Folder">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomeActivity" />
+        </activity>
         <!-- Other activities remain unchanged -->
         <activity
             android:name="comp3350.examit.presentation.FlashCardActivity"
@@ -55,6 +62,54 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.FlashCardActivity"/>
         </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.CreateFlashCardActivity"
+            android:label="Examit: Flashcards">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.CreateFlashCardActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.MaterialListActivity"
+            android:label="Examit: Item list">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomePageActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.MocktestActivity"
+            android:label="Examit: Mocktest">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.MocktestActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.CreateMocktestActivity"
+            android:label="Examit: Mocktest">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.CreateMocktestActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.CreateContentActivity"
+            android:label="Create Content">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.MaterialListActivity"/>
+        </activity>
+        <activity
+            android:name="comp3350.examit.presentation.CreateStudyGuideActivity"
+            android:label="Examit: Study Guides">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.CreateStudyGuideActivity"/>
+        </activity>
+
     </application>
 
 </manifest>

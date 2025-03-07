@@ -11,11 +11,16 @@ graph TD
         SMO[StudyMaterial]
         SGO[StudyGuide]
         FCO[FlashCard]
+        MTO[Mocktest]
+        TQO[TestQuestion]
+        FO[Folder]
         
         UO --> SO
         UO --> TO
         SMO --> FCO
         SMO --> SGO
+        SMO --> MTO
+        MTO --> TQO
     end
 
     %% Presentation Layer
@@ -25,33 +30,73 @@ graph TD
         HA[HomeActivity]
         HPA[HomePageActivity]
         FCA[FlashCardActivity]
+        FA[FolderActivity]
+        MLA[MaterialListActivity]
+        MTA[MocktestActivity]
+        CCA[CreateContentActivity]
+        CFCA[CreateFlashCardActivity]
+        CMTA[CreateMocktestActivity]
     end
 
     %% Business Logic Layer
     subgraph Business
         UL[UserLogin]
         US[UserSignUp]
-        S[Services]
         FCS[FlashCardSet]
+        FMD[FolderMaterialDisplay]
+        MFBT[MakeFolderByTags]
+        USMTT[UserStudyMaterialTotalTags]
     end
 
     %% Persistence Layer
     subgraph Persistence
         UP[UserPersistence]
         FCP[FlashCardPersistence]
+        SGP[StudyGuidePersistence]
+        SMP[StudyMaterialPersistence]
+        MTP[MocktestPersistence]
+        
+        UPS[UserPersistenceStub]
+        FCPS[FlashCardPersistenceStub]
+        SGPS[StudyGuidePersistenceStub]
+        SMPS[StudyMaterialPersistenceStub]
+        MTPS[MocktestPersistenceStub]
+        
+        UP --> UPS
+        FCP --> FCPS
+        SGP --> SGPS
+        SMP --> SMPS
+        MTP --> MTPS
+    end
+
+    %% Application Layer
+    subgraph Application
+        SV[Services]
     end
 
     %% Relationships
     %% Presentation
     LA --> HPA
+    SA
     SA --> HPA
+    HPA --> HA
+    HA --> FCA
+    HA --> FA
+    HA --> MTA
     
-    SA --> US
-    FCA --> FCS
-    UL --> S
-    US --> S
-    S --> UP
+    CCA --> CFCA
+    CCA --> CMTA
+    
+    %% Business to Persistence
+    UL --> UP
+    US --> UP
     FCS --> FCP
+    MFBT --> SMP
+    
+    %% Application to Business
+    SV --> UL
+    SV --> US
+    SV --> FCS
 ```
 
 ## Three-Layer Architecture
@@ -75,6 +120,11 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
+- `FolderActivity.java` → Displays tags folders and selfmade study material according to the tags that the user assign.
+- `CreateFlashCardActivity.java` → Handles the creation of new flashcards and sets of it.
+- `MocktestActivity.java` → Displays mocktests after login, also handles process of taking a test.
+- `CreateMocktestActivity.java` → Handles the creation of new mocktest, from flashcards and its sets.
+
 
 
 
@@ -91,6 +141,10 @@ This layer processes the data and applies business rules.
 - `UserLogin.java` → Authenticates users based on credentials.
 - `Services.java` → synchronize all the activity and handle concurrency.
 - `FlashCardSet.java` → handle flashcards set organization .
+- `UserStudyMaterialTotalTags.java` → helper class , to find unique Tags
+- `MakeFolderByTags.java` → Create folders with list of tags , and insert the study materials into correspond tag folders 
+- `FolderMaterialDisplay.java` → helperclass  , Display the tag folders  
+
 
 
 
@@ -101,16 +155,28 @@ The **persistence layer** is responsible for storing and retrieving data.
 
 ###  Files in Persistence Layer
  `comp3350.examit.persistence`
-- `UserPersistence.java` → Interface for user storage.
+ 
+ This folder contains Java interfaces for data storages of all classes.
+
+ Example: `UserPersistence.java` → Interface for user storage.
 
  `comp3350.examit.persistence.stubs`
-- `UserPersistenceStub.java` → A temporary in-memory database (stub).
+
+ This folder contains implementations of interfaces using in-memory data.
+
+ Example: `UserPersistenceStub.java` → A temporary in-memory database (stub).
+
+ `comp3350.examit.persistence.hsqldb`
+
+ This This folder contains implementations of interfaces using HSQLDB in-memory database with a script.
+
+ Example: `UserPersistenceHSQLDB.java` → A list of methods for accessing HSQLDB to handle User objects.
 
 ## Domain Specific Object (DSO)
 - `User` -> An abstract class which holds information and content related to the User
 - `Student` -> A subclass of User
 - `Teacher` -> A subclass of User
-
+- `Folder` -> A class which stores a list of studyMaterial curruser have created 
 - `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
 - `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
 - `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides

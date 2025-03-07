@@ -1,5 +1,6 @@
 package comp3350.examit.business;
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.Student;
 import comp3350.examit.objects.Teacher;
 import comp3350.examit.objects.User;
@@ -24,6 +25,9 @@ public class UserSignUp {
         }
         if (password.length() < 6) {
             return "Password must be at least 6 characters long.";
+        }
+        if (!isValidUsername(username)) {
+            return "Username can only contain letters, numbers, and underscores.";
         }
 
         // Check if the username is already taken
@@ -54,5 +58,10 @@ public class UserSignUp {
     // Checks if an email is of the current format.
     private boolean isValidEmail(String email) {
         return email.contains("@") && email.contains(".");
+    }
+
+     // New Username Validation: Only letters, numbers, and underscores allowed
+    private boolean isValidUsername(String username) {
+        return username.matches("^[A-Za-z0-9_]+$");
     }
 }

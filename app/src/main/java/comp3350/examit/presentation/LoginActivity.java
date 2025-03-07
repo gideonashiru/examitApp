@@ -9,11 +9,16 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import comp3350.examit.R;
 import comp3350.examit.business.UserLogin;
 import comp3350.examit.application.Services;
+import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.application.UserSession;
+import comp3350.examit.objects.User;
 
-public class LoginActivity extends Activity {
+public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail, editTextPassword;
     private Button buttonLogin;
     private TextView textViewResult;
@@ -53,8 +58,12 @@ public class LoginActivity extends Activity {
         textViewResult.setText(result);
         Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
 
-        // If login is successful, navigate to HomeActivity
+        // If login is successful, store user and navigate to HomeActivity
         if (result.startsWith("Login successful")) {
+            // Get the user and store in session using the existing userLogin instance
+            User user = userLogin.getUserByEmail(email);
+            UserSession.getInstance().setCurrentUser(user);
+
             Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
             startActivity(intent);
             finish(); // Prevent user from going back to login page

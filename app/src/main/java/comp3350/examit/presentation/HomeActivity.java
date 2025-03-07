@@ -21,9 +21,24 @@ public class HomeActivity extends Activity {
     }
 
     public void buttonFlashCardsOnClick(View v) {
-        Intent studentsIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
-        HomeActivity.this.startActivity(studentsIntent);
+        Intent userIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
+        HomeActivity.this.startActivity(userIntent);
     }
+
+    public void buttonMocktestsOnClick(View v){
+        Intent userIntent = new Intent(HomeActivity.this, MocktestActivity.class);
+        HomeActivity.this.startActivity(userIntent);
+    }
+    public void buttonFolderOnClick(View v) {
+        Intent folderIntent = new Intent(HomeActivity.this, FolderActivity.class);
+        startActivity(folderIntent);
+    }
+
+    public void buttonMaterialListOnClick(View v) {
+        Intent userIntent = new Intent( HomeActivity.this, MaterialListActivity.class);
+        HomeActivity.this.startActivity(userIntent);
+    }
+
 
 
 }

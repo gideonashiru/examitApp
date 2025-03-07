@@ -12,25 +12,31 @@ import java.util.List;
 //Some use android.r.id which is builtin xml, you need to google them to see the layout and items available, sample project uses simple_list_item_activated_2 which consists of 2 text fields
 //I wonder if we can check sample builtin xmls in android studio, I don't see the option
 
-
 public class StudyMaterial
 {
+
     private String SID;
+
+    private String title;
     private String owner;
-    private int materialType;
+    private int materialType; // 1-flashcard 2-studyguide 3-mockTestz
     private ArrayList<String> Tags = new ArrayList<String>();
 
 
-
-    public StudyMaterial() {
+    public StudyMaterial()
+    {
         SID = null;
         owner = null;
+        title = null;
         materialType = 0;
     }
 
-    public StudyMaterial(String nSID , String creator , int type)  {
+
+    public StudyMaterial(String nSID , String creator , String title, int type)
+    {
         SID = nSID;
         owner = creator;
+        this.title = title;
         materialType = type;
     }
     public void addTag(String tagname)
@@ -53,11 +59,27 @@ public class StudyMaterial
     public String getID(){
         return SID;
     }
-    public String getOwner(){
+    public void setID(String SID) {
+        this.SID = SID;
+    }
+    // Getter and setter for owner
+    public String getOwner() {
         return owner;
     }
-    public int getType(){
+
+    public String getTitle() { return title;}
+    public void setTitle(String title) { this.title = title;}
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+    // Getter and setter for materialType
+    public int getType() {
         return materialType;
+    }
+
+    public void setType(int materialType) {
+        this.materialType = materialType;
     }
 
     //Kunhao's part below
@@ -65,8 +87,7 @@ public class StudyMaterial
     //Return how many tags were successfully changed for test purposes
     //Using remove() assumes that we are not having duplicates, which addTags() ensures.
     //Probably a set object would be better but more trouble?
-
-    public int addTags(List<String> tags) {
+    public int addTags(List<String> tags){
 
         int successCount = 0;
         int totalCount = tags.size();
@@ -82,7 +103,7 @@ public class StudyMaterial
         return successCount;
     }
 
-    public int removeTags(List<String> tags) {
+    public int removeTags(List<String> tags){
 
         int successCount = 0;
         int totalCount = tags.size();
@@ -99,7 +120,7 @@ public class StudyMaterial
     }
 
     //Replace tags with a new list
-    public int modifyTags(List<String> tags) {
+    public int modifyTags(List<String> tags){
 
         Tags = new ArrayList<String>();
         int successCount = 0;
@@ -114,7 +135,7 @@ public class StudyMaterial
 
     //Check for all tags in the input list, return true if everything matches, false otherwise
     //I try to only return at the end so it looks kinda weird
-    public boolean checkTags(List<String> tags) {
+    public boolean checkTags(List<String> tags){
 
         int totalCount = tags.size();
         boolean result = true;
@@ -130,7 +151,7 @@ public class StudyMaterial
         return result;
     }
 
-    public String tagInOne() {
+    public String tagInOne(){
 
         StringBuilder result = new StringBuilder();
         for(String tag : this.Tags){
@@ -139,6 +160,30 @@ public class StudyMaterial
         }
         if(result.length() != 0){
             result.setLength(result.length() - 2);
+        }
+        return result.toString();
+    }
+
+    // toString() method for debugging and display
+    @Override
+    public String toString() {
+//        return "StudyMaterial{" +
+//                "SID='" + SID + '\'' +
+//                ", owner='" + owner + '\'' +
+//                ", materialType=" + materialType +
+//                ", tags=" + tagInOne() +
+//                '}';
+        StringBuilder result = new StringBuilder();
+        result.append(this.title);
+        result.append(" ");
+        result.append(this.owner);
+        result.append(" ");
+        if(materialType == 1){
+            result.append("flashcard ");
+        } else if (materialType == 2) {
+            result.append("studyguide ");
+        } else {
+            result.append("mock ");
         }
         return result.toString();
     }

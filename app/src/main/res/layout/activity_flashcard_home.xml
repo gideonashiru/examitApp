@@ -1,0 +1,167 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/homeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <!-- Layout 1 content -->
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/fcTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Your Flashcard Sets"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <!-- Create Flashcard Button -->
+            <Button
+                android:id="@+id/btnCreateFlashcard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="?attr/colorPrimary"
+                android:text="Create New Flashcard" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Choose a flashcard set to open or delete:"
+                android:textStyle="bold" />
+
+            <!-- List of Flashcard sets-->
+            <ListView
+                android:id="@+id/listflashcardsets"
+                android:layout_width="match_parent"
+                android:layout_height="512dp"
+                android:layout_marginTop="16dp"
+                android:choiceMode="singleChoice" />
+
+            <!-- Space between list and bottom buttons -->
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Bottom Buttons Container -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <!-- View Flashcard Button -->
+                <Button
+                    android:id="@+id/btnViewFlashcard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:onClick="viewFlashcards"
+                    android:text="Open Flashcard Set" />
+
+                <!-- Delete Flashcard Set Button -->
+                <Button
+                    android:id="@+id/deleteSet"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:onClick="deleteFlashcardSet"
+                    android:text="Delete Flashcard Set" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/viewCardLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Layout 2 content -->
+
+            <Button
+                android:id="@+id/cardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:backgroundTint="?attr/colorSecondaryContainer"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                android:padding="10dp"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="Deck ' '" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
+                android:textStyle="bold" />
+
+            <ListView
+                android:id="@+id/flashcards"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/cardview_light_background"
+                android:layout_marginTop="16dp"
+                android:layout_weight="1" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Delete or Edit selected flashcard:"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/deleteCard"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:text="Delete Flashcard" />
+
+                <Button
+                    android:id="@+id/editCard"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:text="Edit Flashcard" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ViewFlipper>
+
+</LinearLayout>
+
+
