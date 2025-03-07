@@ -210,8 +210,7 @@ public class FolderActivity extends Activity {
         // 1-flashcardset 2-studyguide 3-mockTestz
 
         if(material.getType() ==1){
-            //materialTitle.setText("Title: " + ((flashcardset)material).getTitle());
-            //materialContent.setText("Content: " + material.toString());
+
             String B = "Title: " + ((FlashCardSet)material).getDeckName();
             materialTitle.setText(B);
             String showMessage = "";
@@ -232,14 +231,12 @@ public class FolderActivity extends Activity {
 
         }
         if(material.getType() ==2){
-            //materialTitle.setText("Title: " );
-            //materialContent.setText("Content: ");
+
             materialTitle.setText("Title: " + ((StudyGuide)material).getTitle());
             materialContent.setText("Content: \n" + ((StudyGuide)material).getContent());
         }
         else if(material.getType() ==3){
-            //materialTitle.setText("Title: " );
-           // materialContent.setText("Content: " + material.toString());
+
 
             materialTitle.setText("Title: " + ((Mocktest)material).getTestName());
             String showMessage = "";
@@ -276,7 +273,7 @@ public class FolderActivity extends Activity {
     protected void onDestroy() {
         super.onDestroy();
         if (FoldersNameList != null) {
-            FoldersNameList.clear(); // Clear the list when the activity ends
+            FoldersNameList.clear();
         }
     }
     @Override
