@@ -45,7 +45,7 @@ import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
 public class FolderActivity extends Activity {
     private Folder Folders;
-    private ArrayList<String> FoldersNameList ;
+    private ArrayList<String> FoldersNameList;
     private List<StudyMaterial> ownerSMlist;
     private StudyMaterialPersistenceStub SM;
     private User CurrUser;
@@ -53,96 +53,76 @@ public class FolderActivity extends Activity {
     private ViewFlipper flipHomeandViewFc;
     private ArrayAdapter<String> folderArrayAdapter;
     private LinearLayout homeLayout, viewFolderLayout;
-    //on create
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
-        //data setting
-        //the db
-        SM =  new StudyMaterialPersistenceStub();
-        // from the db get the user data and stuff it into use .get sm
-        //will change it
-        CurrUser = new Student("Planck","Planck@gmail.com","password112233");
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.material_folder);
+
+        // Database setup
+        SM = new StudyMaterialPersistenceStub();
+        CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
         List<StudyMaterial> DBSM = SM.getList();
-        for(int i=0;i< DBSM.size();i++){
-            // if the sm owner is the same as current owner
-            if(DBSM.get(i).getOwner().equals(CurrUser.getUsername())){
-                CurrUser.addStudyMaterial(DBSM.get(i));
+        for (StudyMaterial sm : DBSM) {
+            if (sm.getOwner().equals(CurrUser.getUsername())) {
+                CurrUser.addStudyMaterial(sm);
             }
         }
-        //folder Sting the fast way
+
+        // Folder setup
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = A.TagsInDB();
-        //make file for current user , and set up the folder
         MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();
         FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
         Folders = Show.returnFolders();
 
-        //xml valuable set
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.material_folder); // Reference to XML layout
-
+        // UI setup
         openFolder = findViewById(R.id.OpenFolder);
         homeLayout = findViewById(R.id.homeLayout);
         viewFolderLayout = findViewById(R.id.viewFolderLayout);
-        flipHomeandViewFc = findViewById(viewFlipper);
+        flipHomeandViewFc = findViewById(R.id.viewFlipper);
 
         homeLayout.setVisibility(View.VISIBLE);
         viewFolderLayout.setVisibility(View.GONE);
 
-
         try {
-            folderArrayAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, FoldersNameList) {
-                @NonNull
-                @Override
-                public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                    View view = super.getView(position, convertView, parent);
-
-                    //fc = flashcard
-                    TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
-                    fcSetName.setText(FoldersNameList.get(position));
-
-                    return view;
-                }
-
-            };
-
-            final ListView listView = (ListView) findViewById(R.id.listOfFolders);
+            folderArrayAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, FoldersNameList);
+            ListView listView = findViewById(R.id.listOfFolders);
             listView.setAdapter(folderArrayAdapter);
             listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
             AtomicReference<String> Thefolder = new AtomicReference<>();
 
-            //User chooses a folder they want to either add to or look at it's contents
             listView.setOnItemClickListener((parent, view, position, id) -> {
-
                 Thefolder.set(FoldersNameList.get(position));
                 Toast.makeText(this, "Selected: " + Thefolder.get(), Toast.LENGTH_SHORT).show();
-
             });
-            //button
-            openFolder.setOnClickListener(view -> viewStudyMaterial(Thefolder.get(),Folders.returnfolderStudyMaterials(Thefolder.get())));
 
-        } catch (final Exception e) {
-            Toast.makeText(this, "Error regarding 'Folder", Toast.LENGTH_SHORT).show();
+
+            openFolder.setOnClickListener(view -> {
+                if (Thefolder.get() != null) {
+                    viewStudyMaterial(Thefolder.get(), Folders.returnfolderStudyMaterials(Thefolder.get()));
+                } else {
+                    Toast.makeText(this, "Please select a folder first!", Toast.LENGTH_SHORT).show();
+                }
+            });
+
+        } catch (Exception e) {
+            Toast.makeText(this, "Error regarding 'Folder'", Toast.LENGTH_SHORT).show();
         }
     }
-    //viewStudyMaterial(list of studymaterial) , check fleshcard activity for more detail
-    public void viewStudyMaterial(String FolderName,List<StudyMaterial> listOfSM){
+
+    public void viewStudyMaterial(String FolderName, List<StudyMaterial> listOfSM) {
         homeLayout.setVisibility(View.GONE);
         viewFolderLayout.setVisibility(View.VISIBLE);
 
-
-
-        ArrayAdapter<StudyMaterial> FolderAdapter;
-        List<StudyMaterial> listOfStudyMaterial = listOfSM;
-
-        //displays the name of the folder
         TextView CurrentFolderName = findViewById(R.id.FolderName);
         CurrentFolderName.setText(FolderName);
 
-        //displays the folder contents , mock test , fleshcard set
-        FolderAdapter = new ArrayAdapter<StudyMaterial>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfStudyMaterial) {
+
+        ArrayAdapter<StudyMaterial> FolderAdapter = new ArrayAdapter<StudyMaterial>(this, android.R.layout.simple_list_item_2, listOfSM) {
             @NonNull
             @Override
             public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -150,33 +130,31 @@ public class FolderActivity extends Activity {
 
                 TextView SMtitle = view.findViewById(android.R.id.text1);
                 TextView subText = view.findViewById(android.R.id.text2);
-                // 1-flashcardset 2-studyguide 3-mockTestz
-                if(listOfStudyMaterial.get(position).getType() == 1){
-                    SMtitle.setText(listOfStudyMaterial.get(position).toString());
-                    subText.setText(listOfStudyMaterial.get(position).toString());
-                }
-                //studyguide
-                else if(listOfStudyMaterial.get(position).getType() ==2 ){
-                    SMtitle.setText(listOfStudyMaterial.get(position).toString());
-                    //getContent()
-                    subText.setText(((StudyGuide)listOfStudyMaterial.get(position)).getContent());
-                }
-                //mockTest
-                else if(listOfStudyMaterial.get(position).getType() ==3 ){
-                    SMtitle.setText(listOfStudyMaterial.get(position).toString());
-                    //subText.
-                }
 
+                StudyMaterial item = listOfSM.get(position);
+                SMtitle.setText(item.toString());
 
+                if (item instanceof FlashCardSet) {
+                    subText.setText("Flashcard Set");
+                } else if (item instanceof StudyGuide) {
+                    subText.setText(((StudyGuide) item).getContent());
+                } //else if (item instanceof MockTest) {
+                   // subText.setText("Mock Test: " + ((MockTest) item).getTotalQuestions() + " questions");
+                //}
+                else {
+                    subText.setText("Unknown Type");
+                }
                 return view;
             }
         };
 
 
-
+        ListView studyMaterialListView = findViewById(R.id.viewFolderStudyMaterial);
+        studyMaterialListView.setAdapter(FolderAdapter);
     }
-    public void onBackPressed() {
 
+    @Override
+    public void onBackPressed() {
         if (viewFolderLayout.getVisibility() == View.VISIBLE) {
             homeLayout.setVisibility(View.VISIBLE);
             viewFolderLayout.setVisibility(View.GONE);
@@ -184,5 +162,5 @@ public class FolderActivity extends Activity {
             super.onBackPressed();
         }
     }
-    //onBackPressed()?
 }
+

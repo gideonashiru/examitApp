@@ -46,7 +46,14 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.SignUpActivity" />
         </activity>
-
+        <!--FOLDER ACTIVITY-->
+        <activity
+            android:name="comp3350.examit.presentation.FolderActivity"
+            android:label="@string/Folder">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomeActivity" />
+        </activity>
         <!-- Other activities remain unchanged -->
         <activity
             android:name="comp3350.examit.presentation.FlashCardActivity"
