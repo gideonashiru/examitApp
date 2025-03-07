@@ -162,6 +162,8 @@ public class CreateMocktestActivity extends Activity {
             for (int i = 0; i < cardList.size(); i++) {
                 mocktest.addFlashcardtoTest(cardList.get(i));
             }
+            Toast.makeText(this, cardSet.getDeckName()+" flashcards added to mocktest "+mocktest.getTestName()+".", Toast.LENGTH_SHORT).show();
+
         }else
             Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
 
