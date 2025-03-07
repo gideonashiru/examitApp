@@ -34,6 +34,11 @@ public class HomeActivity extends Activity {
         startActivity(folderIntent);
     }
 
+    public void buttonMaterialListOnClick(View v) {
+        Intent userIntent = new Intent( HomeActivity.this, MaterialListActivity.class);
+        HomeActivity.this.startActivity(userIntent);
+    }
+
 
 
 }

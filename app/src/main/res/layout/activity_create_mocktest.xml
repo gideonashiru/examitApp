@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -23,8 +23,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Your flashcard Sets"
-                android:textSize="20sp"
-                android:layout_gravity="center_horizontal"/>
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -33,19 +35,20 @@
                 android:text="Choose a set of flashcards to immediately add to mocktest:"
                 android:textStyle="bold" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnTurnFcSettoTest"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="#A9713F"
-                android:text="Add selected flashcard set"/>
+                android:text="Add selected flashcard set"
+                style="@style/Widget.Material3.Button"/>
 
             <!-- List of Flashcard sets-->
             <ListView
                 android:id="@+id/listflashcardsetsforTest"
                 android:layout_width="match_parent"
-                android:layout_height="435dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:layout_marginTop="16dp"
                 android:choiceMode="singleChoice" />
 
@@ -56,36 +59,40 @@
                 android:text="Open a set of flashcards to choose indivdual flashcards from:"
                 android:textStyle="bold" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOpenFlashcardSet"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:backgroundTint="#A9713F"
-                android:text="open selected flashcard Set"
-                android:onClick="viewFlashcards"/>
+                android:text="Open selected flashcard Set"
+                android:onClick="viewFlashcards"
+                style="@style/Widget.Material3.Button.OutlinedButton"/>
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/viewflashcardLayout"
             android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
+            android:layout_height="match_parent"
+            android:padding="16dp">
 
             <!-- Layout 2 content -->
-
-            <TextView
-                android:id="@+id/cardSetName"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Deck ' '"
-                android:background="#C8AC7C"
-                android:padding="10dp"
-                android:layout_margin="10dp"
-                android:shadowDx="2"
-                android:shadowDy="2"
-                android:shadowRadius="4"/>
+                app:cardElevation="4dp"
+                app:cardCornerRadius="8dp"
+                android:layout_margin="10dp">
+
+                <TextView
+                    android:id="@+id/cardSetName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Deck ' '"
+                    android:padding="10dp"
+                    android:background="?attr/colorSecondaryContainer"
+                    android:textColor="?attr/colorOnSecondaryContainer"/>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -97,7 +104,8 @@
             <ListView
                 android:id="@+id/flashcardsInSet"
                 android:layout_width="match_parent"
-                android:layout_height="512dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:layout_marginTop="16dp"/>
 
             <TextView
@@ -106,19 +114,17 @@
                 android:layout_marginTop="16dp"
                 android:text="Click button below to add the selected flashcards to the mocktest:"
                 android:textStyle="bold" />
-            <Button
+                
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/addCardsToMocktest"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:backgroundTint="#A9713F"
                 android:text="Add selected flashcards"
-                android:onClick="viewFlashcards"/>
-
+                android:onClick="viewFlashcards"
+                style="@style/Widget.Material3.Button"/>
         </LinearLayout>
-
     </ViewFlipper>
-
 </LinearLayout>
 
 

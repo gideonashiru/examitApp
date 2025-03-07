@@ -11,9 +11,7 @@ import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.persistence.stubs.MocktestPersistenceStub;
-import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
-import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
 public class Services {
     private static FlashCardPersistence flashCardPersistence = null;

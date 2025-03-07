@@ -1,5 +1,102 @@
 # examit - Architecture Overview
 
+## Diagram
+```mermaid
+graph TD
+    %% Domain Specific Objects
+    subgraph DSO
+        UO[User]
+        SO[Student]
+        TO[Teacher]
+        SMO[StudyMaterial]
+        SGO[StudyGuide]
+        FCO[FlashCard]
+        MTO[Mocktest]
+        TQO[TestQuestion]
+        FO[Folder]
+        
+        UO --> SO
+        UO --> TO
+        SMO --> FCO
+        SMO --> SGO
+        SMO --> MTO
+        MTO --> TQO
+    end
+
+    %% Presentation Layer
+    subgraph Presentation
+        LA[LoginActivity]
+        SA[SignUpActivity]
+        HA[HomeActivity]
+        HPA[HomePageActivity]
+        FCA[FlashCardActivity]
+        FA[FolderActivity]
+        MLA[MaterialListActivity]
+        MTA[MocktestActivity]
+        CCA[CreateContentActivity]
+        CFCA[CreateFlashCardActivity]
+        CMTA[CreateMocktestActivity]
+        CSGA[CreateStudyGuideActivity]
+    end
+
+    %% Business Logic Layer
+    subgraph Business
+        S[Services]
+        UL[UserLogin]
+        US[UserSignUp]
+        FCS[FlashCardSet]
+        FMD[FolderMaterialDisplay]
+        MFBT[MakeFolderByTags]
+        USMTT[UserStudyMaterialTotalTags]
+    end
+
+    %% Persistence Layer
+    subgraph Persistence
+        UP[UserPersistence]
+        FCP[FlashCardPersistence]
+        SGP[StudyGuidePersistence]
+        SMP[StudyMaterialPersistence]
+        MTP[MocktestPersistence]
+        
+        UPS[UserPersistenceStub]
+        FCPS[FlashCardPersistenceStub]
+        SGPS[StudyGuidePersistenceStub]
+        SMPS[StudyMaterialPersistenceStub]
+        MTPS[MocktestPersistenceStub]
+        
+        UP --> UPS
+        FCP --> FCPS
+        SGP --> SGPS
+        SMP --> SMPS
+        MTP --> MTPS
+    end
+
+    %% Relationships
+    %% Presentation
+    LA --> HPA
+    SA
+    SA --> HPA
+    HPA --> HA
+    HA --> FCA
+    HA --> FA
+    HA --> MTA
+    
+    CCA --> CFCA
+    CCA --> CMTA
+    CCA --> CSGA
+    
+    %% Business to Persistence
+    S --> UP
+    S --> UP
+    S --> FCP
+    S --> SMP
+    
+    %% Application to Business
+    UL --> S
+    US --> S
+    FCS --> S
+```
+
 ## Three-Layer Architecture
 The project follows a **three-layer architecture** consisting of:
 1. **Presentation Layer (UI)**
@@ -21,27 +118,27 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
-- `CreateFlashCardActivity.java` → Handles the creation of new flashcards and sets of it.
-- `MocktestActivity.java` → Displays mocktests after login,also handles taking any test available.
-- `CreateMocktestActivity.java` → Handles the creation of new mocktest.
+- `FolderActivity.java` → Displays tags folders and selfmade study material according to the tags that the user assign.
+
 
 
 
 
 ---
 
-## Business Logic Layer
+## Business Logic Layer**
 This layer processes the data and applies business rules.
 
 ###  Files in Business Layer
 `comp3350.examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
+- `Services.java` → synchronize all the activity and handle concurrency.
 - `FlashCardSet.java` → handle flashcards set organization .
+- `UserStudyMaterialTotalTags.java` → helper class , to find unique Tags
+- `MakeFolderByTags.java` → Create folders with list of tags , and insert the study materials into correspond tag folders 
+- `FolderMaterialDisplay.java` → helperclass  , Display the tag folders  
 
-## Helper Class
-- `Services.java` → handle task concurrency issue.
-- `Main.java` → handles database instantiation.
 
 
 
@@ -52,24 +149,28 @@ The **persistence layer** is responsible for storing and retrieving data.
 
 ###  Files in Persistence Layer
  `comp3350.examit.persistence`
-- `UserPersistence.java` → Interface for user storage.
-- `StudyMaterialPersistence.java` → Interface for Study Material storage.
-- `StudyGuidePersistence.java` → Interface for StudyGuide storage.
-- `FlashCardPersistence.java` → Interface for FlashCard storage.
-- `MocktestPersistence.java` → Interface for Mocktests storage.
+ 
+ This folder contains Java interfaces for data storages of all classes.
 
+ Example: `UserPersistence.java` → Interface for user storage.
 
  `comp3350.examit.persistence.stubs`
-- `UserPersistenceStub.java` → A temporary in-memory database (stub).
-- `StudyMaterialPersistenceStub.java` → A temporary Study Material database(stub).
-- `StudyGuidePersistenceStub.java` → A temporary StudyGuide database(stub).
-- `FlashCardPersistenceStub.java` → A temporary FlashCard database(stub).
-- `MocktestPersistenceStub.java` → A temporary Mocktests database(stub).
 
-`comp3350.examit.persistence.hsqldb`
-- `UserPersistenceHSQLDB.java` → A permanent in memory storage for User information using a live database.
-- `StudyMaterialPersistenceHSQLDB.java` → A permanent in memory storage for Study Materialsusing a live database.
-- `StudyGuidePersistenceHSQLDB.java` → A permanent in memory storage for Study Guides using a live database.
-- `FlashCardPersistenceHSQLDB.java` → A permanent in memory storage for Flashcards using a live database.
+ This folder contains implementations of interfaces using in-memory data.
 
+ Example: `UserPersistenceStub.java` → A temporary in-memory database (stub).
 
+ `comp3350.examit.persistence.hsqldb`
+
+ This This folder contains implementations of interfaces using HSQLDB in-memory database with a script.
+
+ Example: `UserPersistenceHSQLDB.java` → A list of methods for accessing HSQLDB to handle User objects.
+
+## Domain Specific Object (DSO)
+- `User` -> An abstract class which holds information and content related to the User
+- `Student` -> A subclass of User
+- `Teacher` -> A subclass of User
+- `Folder` -> A class which stores a list of studyMaterial curruser have created 
+- `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
+- `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
+- `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides

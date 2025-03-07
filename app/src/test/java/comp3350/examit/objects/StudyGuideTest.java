@@ -13,7 +13,7 @@ public class StudyGuideTest {
 
     @Before
     public void setUp() {
-        studyGuide = new StudyGuide(testTitle, testContent);
+        studyGuide = new StudyGuide(testTitle, "owner", testContent);
     }
 
     @Test

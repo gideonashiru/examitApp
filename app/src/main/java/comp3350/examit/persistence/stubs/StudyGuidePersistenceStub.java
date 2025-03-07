@@ -13,8 +13,8 @@ public class StudyGuidePersistenceStub implements StudyGuidePersistence {
         this.studyGuides = new ArrayList<>();
 
         //Dummy Data
-        studyGuides.add(new StudyGuide("COMP 3350 Notes", "## this is content"));
-        studyGuides.add(new StudyGuide("My stuff", "## Here is some other content"));
+        studyGuides.add(new StudyGuide("COMP 3350 Notes","test", "## this is content"));
+        studyGuides.add(new StudyGuide("My stuff","test", "## Here is some other content"));
     }
 
     @Override

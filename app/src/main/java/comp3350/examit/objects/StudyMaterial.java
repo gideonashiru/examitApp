@@ -68,6 +68,7 @@ public class StudyMaterial
     }
 
     public String getTitle() { return title;}
+    public void setTitle(String title) { this.title = title;}
 
     public void setOwner(String owner) {
         this.owner = owner;
