@@ -48,7 +48,7 @@ public class StudyGuide extends StudyMaterial {
         this.title = title;
     }
 
-    public void setContent(String Content) {
+    public void setContent(String content) {
         this.content = content;
     }
     public int getGuideId() {
