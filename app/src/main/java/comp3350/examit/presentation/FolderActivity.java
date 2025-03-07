@@ -52,7 +52,8 @@ public class FolderActivity extends Activity {
     private Folder Folders;
     private ArrayList<String> FoldersNameList;
     private List<StudyMaterial> ownerSMlist;
-    private StudyMaterialPersistenceStub SM;
+    private StudyMaterialPersistence SM;
+    //private StudyMaterialPersistenceStub SM;
     private User CurrUser;
 
     private Button openFolder ,OpenMaterial;
@@ -68,19 +69,23 @@ public class FolderActivity extends Activity {
 
         // Database setup
         //may change with the data source
-        SM = new StudyMaterialPersistenceStub();
-        //SM = Services.getScPersistence();
+        //SM = new StudyMaterialPersistenceStub();
+        StudyMaterialPersistence SM = Services.getScPersistence();
         //get current user
         //CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
         //it works now
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
-        List<StudyMaterial> DBSM = SM.getList();
-        for (StudyMaterial sm : DBSM) {
-            if (sm.getOwner().equals(CurrUser.getUsername())) {
-                CurrUser.addStudyMaterial(sm);
+        if(CurrUser.getStudyMaterials().isEmpty() ) {
+            List<StudyMaterial> DBSM = SM.getList();
+            for (int i=0 ; i< DBSM.size();i++) {
+                StudyMaterial sm = DBSM.get(i);
+                if (sm.getOwner().equals(CurrUser.getUsername())) {
+                    CurrUser.addStudyMaterial(sm);
+                }
             }
         }
+        /*
         if(CurrUser.getStudyMaterials().isEmpty() ){
             //demo flashcard add , not added in the db i think
             FlashCardSet cardSet = new FlashCardSet("A",CurrUser.getUsername(),1," 3350 MIDTERM");
@@ -106,6 +111,8 @@ public class FolderActivity extends Activity {
 
 
         }
+        */
+
 
 
 
@@ -118,8 +125,6 @@ public class FolderActivity extends Activity {
         UserFolder.inputFoldersStudyMaterial();
         FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
         Folders = Show.returnFolders();
-        //line 114 show debug
-        Toast.makeText(this, "Selected: " + FoldersNameList, Toast.LENGTH_SHORT).show();
         // UI valuable setup
         openFolder = findViewById(R.id.OpenFolder);
         OpenMaterial = findViewById(R.id.OpenMaterial);
