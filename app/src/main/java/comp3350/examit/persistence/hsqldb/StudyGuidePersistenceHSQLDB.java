@@ -43,7 +43,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 StudyGuide guide = new StudyGuide(owner, title, content);
                 // Set the SID (as String) from the intMaterialId.
                 guide.setID(String.valueOf(intMaterialId));
-                guide.setGuideId(guideId);
                 guides.add(guide);
             }
         } catch (SQLException e) {
@@ -101,7 +100,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                     conn.commit();
                     // Update the StudyGuide object with the generated IDs.
                     guide.setID(String.valueOf(generatedIntID));
-                    guide.setGuideId(generatedGuideId);
                     return guide;
                 }
             }
@@ -137,10 +135,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
         } catch (NumberFormatException e) {
             return null;
         }
-        int guideId = oldGuide.getGuideId();
-        if (guideId <= 0) {
-            return null;
-        }
         Connection conn = null;
         try {
             conn = connection();
@@ -151,7 +145,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setString(1, newGuide.getTitle());
                 pst.setString(2, newGuide.getContent());
-                pst.setInt(3, guideId);
                 int affected = pst.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
