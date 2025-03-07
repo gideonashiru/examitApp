@@ -36,12 +36,10 @@ graph TD
         CCA[CreateContentActivity]
         CFCA[CreateFlashCardActivity]
         CMTA[CreateMocktestActivity]
-        CSGA[CreateStudyGuideActivity]
     end
 
     %% Business Logic Layer
     subgraph Business
-        S[Services]
         UL[UserLogin]
         US[UserSignUp]
         FCS[FlashCardSet]
@@ -71,6 +69,11 @@ graph TD
         MTP --> MTPS
     end
 
+    %% Application Layer
+    subgraph Application
+        SV[Services]
+    end
+
     %% Relationships
     %% Presentation
     LA --> HPA
@@ -83,18 +86,17 @@ graph TD
     
     CCA --> CFCA
     CCA --> CMTA
-    CCA --> CSGA
     
     %% Business to Persistence
-    S --> UP
-    S --> UP
-    S --> FCP
-    S --> SMP
+    UL --> UP
+    US --> UP
+    FCS --> FCP
+    MFBT --> SMP
     
     %% Application to Business
-    UL --> S
-    US --> S
-    FCS --> S
+    SV --> UL
+    SV --> US
+    SV --> FCS
 ```
 
 ## Three-Layer Architecture
