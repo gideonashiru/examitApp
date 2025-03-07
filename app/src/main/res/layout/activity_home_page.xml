@@ -46,17 +46,6 @@
             app:cornerRadius="8dp"
             style="@style/Widget.Material3.Button.ElevatedButton"/>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonListTest"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/listfortest"
-            android:textSize="16sp"
-            android:padding="12dp"
-            android:layout_marginTop="16dp"
-            app:cornerRadius="8dp"
-            style="@style/Widget.Material3.Button.OutlinedButton"/>
-
     </LinearLayout>
 
 </RelativeLayout>
