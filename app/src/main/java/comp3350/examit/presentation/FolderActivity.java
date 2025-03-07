@@ -62,6 +62,7 @@ public class FolderActivity extends Activity {
         setContentView(R.layout.material_folder);
 
         // Database setup
+        //may change with the data source
         SM = new StudyMaterialPersistenceStub();
         CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
         List<StudyMaterial> DBSM = SM.getList();
@@ -80,7 +81,7 @@ public class FolderActivity extends Activity {
         FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
         Folders = Show.returnFolders();
 
-        // UI setup
+        // UI valuable setup
         openFolder = findViewById(R.id.OpenFolder);
         OpenMaterial = findViewById(R.id.OpenMaterial);
         homeLayout = findViewById(R.id.homeLayout);
@@ -104,7 +105,7 @@ public class FolderActivity extends Activity {
                 Toast.makeText(this, "Selected: " + Thefolder.get(), Toast.LENGTH_SHORT).show();
             });
 
-
+            //button for choosing folder
             openFolder.setOnClickListener(view -> {
                 if (Thefolder.get() != null && Folders.returnfolderStudyMaterials(Thefolder.get()) !=null) {
                     viewStudyMaterial(Thefolder.get(), Folders.returnfolderStudyMaterials(Thefolder.get()));
@@ -128,7 +129,7 @@ public class FolderActivity extends Activity {
         Button openMaterialButton = findViewById(R.id.OpenMaterial);
 
         AtomicReference<StudyMaterial> selectedStudyMaterial = new AtomicReference<>();
-
+        //study material name display
         ArrayAdapter<StudyMaterial> FolderAdapter = new ArrayAdapter<StudyMaterial>(this, android.R.layout.simple_list_item_1, listOfSM) {
             @NonNull
             @Override
@@ -154,12 +155,12 @@ public class FolderActivity extends Activity {
 
         studyMaterialListView.setAdapter(FolderAdapter);
         studyMaterialListView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
+        //click the studymaterial on the list
         studyMaterialListView.setOnItemClickListener((parent, view, position, id) -> {
             selectedStudyMaterial.set(listOfSM.get(position));
             Toast.makeText(this, "Selected: " + selectedStudyMaterial.get(), Toast.LENGTH_SHORT).show();
         });
-
+        //button to next step , which is show data detail
         openMaterialButton.setOnClickListener(view -> {
             if (selectedStudyMaterial.get() != null) {
                 showStudyMaterialDetails(selectedStudyMaterial.get());
