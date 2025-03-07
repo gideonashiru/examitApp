@@ -24,6 +24,14 @@ public class Mocktest extends StudyMaterial {
         this.testName = testName;
         this.testResult = -1;
     }
+    public Mocktest(String SID ,String Username ,int type ,String testName) {
+
+        //force users to name deck
+        super(SID,Username,Username,type);
+        this.testQuestionList = new ArrayList<>();
+        this.testName = testName;
+        this.testResult = -1;
+    }
 
     public void addTestquestion(TestQuestion question) {
         this.testQuestionList.add(question);

@@ -14,6 +14,7 @@ public class FlashCard {
         this.answer = answer;
     }
 
+
     // getters
     public String getQuestion() {
         return question;

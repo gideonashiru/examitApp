@@ -1,5 +1,6 @@
 package comp3350.examit.business;
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.utilities.PasswordManager;
@@ -29,7 +30,7 @@ public class UserLogin {
         if (!PasswordManager.verifyPassword(password, user.getPassword())) {
             return "Incorrect password.";
         }
-
+        Services.setCurrentUser(user);
         return "Login successful! Welcome, " + user.getUsername() + ".";
     }
 
