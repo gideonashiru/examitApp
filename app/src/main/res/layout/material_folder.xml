@@ -10,7 +10,7 @@
         android:id="@+id/viewFlipper"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
+        <!--folder home layout-->
         <LinearLayout
             android:id="@+id/homeLayout"
             android:layout_width="match_parent"
@@ -32,7 +32,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="547dp"
                 android:layout_marginTop="16dp"
-                android:choiceMode="singleChoice" />
+                android:choiceMode="singleChoice"
+                android:nestedScrollingEnabled="true" />
 
             <Button
                 android:id="@+id/OpenFolder"
@@ -44,8 +45,32 @@
 
 
         </LinearLayout>
+        <!--Study material detail -->
+        <LinearLayout
+            android:id="@+id/viewMaterialLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="16dp">
 
+            <TextView
+                android:id="@+id/materialTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Title: "
+                android:textSize="24sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/materialContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Content: "
+                android:textSize="18sp" />
+
+        </LinearLayout>
+        <!--inside folder layout-->
         <LinearLayout
             android:id="@+id/viewFolderLayout"
             android:layout_width="match_parent"
@@ -55,16 +80,26 @@
             <TextView
                 android:id="@+id/FolderName"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="FolderName" />
+                android:layout_height="54dp"
+                android:text="FolderName"
+                android:textSize="35sp" />
 
             <ListView
                 android:id="@+id/viewFolderStudyMaterial"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="528dp"
                 android:layout_marginTop="16dp"
-                android:choiceMode="singleChoice" />
+                android:choiceMode="singleChoice"
+                android:nestedScrollingEnabled="true" />
+
+            <Button
+                android:id="@+id/OpenMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Open Material" />
         </LinearLayout>
+
+
 
 
     </ViewFlipper>
