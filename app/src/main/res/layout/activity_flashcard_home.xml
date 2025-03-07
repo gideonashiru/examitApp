@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -15,6 +16,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="16dp">
+
             <!-- Layout 1 content -->
 
             <!-- Title -->
@@ -22,10 +24,10 @@
                 android:id="@+id/fcTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:text="Your Flashcard Sets"
                 android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_gravity="center_horizontal"/>
+                android:textStyle="bold" />
 
             <!-- Create Flashcard Button -->
             <Button
@@ -34,7 +36,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@android:color/holo_blue_dark"
-                android:text="Create Flashcard"/>
+                android:text="Create Flashcard" />
 
             <!-- List of Flashcard sets-->
             <ListView
@@ -42,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="512dp"
                 android:layout_marginTop="16dp"
-                android:choiceMode="singleChoice"/>
+                android:choiceMode="singleChoice" />
 
             <!-- view Flashcard Button -->
             <Button
@@ -51,15 +53,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@android:color/holo_blue_dark"
-                android:text="open selected flashcard Set"
-                android:onClick="viewFlashcards"/>
+                android:onClick="viewFlashcards"
+                android:text="open selected flashcard Set" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/viewCardLayout"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
 
             <!-- Layout 2 content -->
@@ -68,19 +70,19 @@
                 android:id="@+id/cardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Deck ' '"
+                android:layout_margin="10dp"
                 android:background="#C8AC7C"
                 android:padding="10dp"
-                android:layout_margin="10dp"
                 android:shadowDx="2"
                 android:shadowDy="2"
-                android:shadowRadius="4"/>
+                android:shadowRadius="4"
+                android:text="Deck ' '" />
 
             <ListView
                 android:id="@+id/flashcards"
                 android:layout_width="match_parent"
                 android:layout_height="512dp"
-                android:layout_marginTop="16dp"/>
+                android:layout_marginTop="16dp" />
 
 
         </LinearLayout>

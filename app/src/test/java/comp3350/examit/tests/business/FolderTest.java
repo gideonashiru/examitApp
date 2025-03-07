@@ -34,20 +34,25 @@ public class FolderTest {
 
     @Test
     public void testConstructor(){
+        //set user
         User user1  = new Student("Tom","x@gmail.com",PasswordManager.hashPassword("password123"));
+        //set study material 1
         StudyMaterial SM1 = new StudyGuide("Tom","Incompleteness", "Tom is no 1");
         ArrayList <String> SM1Tag = new ArrayList<>();
         SM1Tag.add("A");
         SM1Tag.add("B");
         SM1Tag.add("C");
         SM1.addTags(SM1Tag);
+        //set study material 2
         StudyMaterial SM2 = new StudyGuide("Tom","gg", "tom is coooked");
         ArrayList <String> SM2Tag = new ArrayList<>();
         SM2Tag.add("A");
         SM2Tag.add("D");
         SM2.addTags(SM2Tag);
+        //add this study material to user
         user1.addStudyMaterial(SM1);
         user1.addStudyMaterial(SM2);
+        //check the unique tags finder for owner is correct or not
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(user1);
         System.out.print(user1.getStudyMaterials());
         ArrayList<String> TagsArray = A.TagsInDB();
@@ -57,7 +62,7 @@ public class FolderTest {
         fileTags.add("C");
         fileTags.add("D");
         assertEquals(TagsArray, fileTags);
-
+        //check folder
         MakeFolderByTags UserFolder = new MakeFolderByTags(user1);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();

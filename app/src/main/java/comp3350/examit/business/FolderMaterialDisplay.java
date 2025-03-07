@@ -22,5 +22,10 @@ public class FolderMaterialDisplay {
             return ListOfSM;
 
         }
+    public Folder returnFolders(){
+
+        return ListOffolders;
+
+    }
 
 }

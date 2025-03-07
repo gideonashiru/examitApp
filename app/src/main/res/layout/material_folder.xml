@@ -2,14 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
     <ViewFlipper
-    android:id="@+id/viewFlipper"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:id="@+id/homeLayout"
@@ -22,42 +22,41 @@
                 android:id="@+id/textView4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:text="Folders"
                 android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_gravity="center_horizontal"/>
+                android:textStyle="bold" />
 
             <ListView
                 android:id="@+id/listOfFolders"
                 android:layout_width="match_parent"
-                android:layout_height="601dp"
+                android:layout_height="547dp"
                 android:layout_marginTop="16dp"
                 android:choiceMode="singleChoice" />
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/OpenFolder"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="OpenFolder"
                 android:background="@android:color/holo_blue_dark"
-                android:onClick="viewStudyMaterial"/>/>
+                android:onClick="viewStudyMaterial"
+                android:text="OpenFolder" />
 
 
         </LinearLayout>
 
 
-
         <LinearLayout
             android:id="@+id/viewFolderLayout"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/textView5"
+                android:id="@+id/FolderName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="TextView" />
+                android:text="FolderName" />
 
             <ListView
                 android:id="@+id/viewFolderStudyMaterial"
@@ -69,8 +68,6 @@
 
 
     </ViewFlipper>
-
-
 
 
 </LinearLayout>
