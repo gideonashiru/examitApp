@@ -13,6 +13,7 @@ import comp3350.examit.persistence.StudyGuidePersistenceTest;
 import comp3350.examit.business.FlashCardSetTest;
 import comp3350.examit.business.UserLoginTest;
 import comp3350.examit.business.UserSignUpTest;
+import comp3350.examit.business.FolderTest;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
@@ -26,6 +27,7 @@ import comp3350.examit.business.UserSignUpTest;
         StudyMaterialTest.class,
         UserTest.class,
         MocktestTest.class,
+        FolderTest.class,
         TestQuestionTest.class
 })
 public class AllTests
