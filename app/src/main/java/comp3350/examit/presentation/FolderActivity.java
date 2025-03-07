@@ -61,6 +61,7 @@ public class FolderActivity extends Activity {
     private ArrayAdapter<String> folderArrayAdapter;
     private LinearLayout homeLayout, viewFolderLayout ,viewMaterialLayout;
 
+    private boolean isFirstLoad = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -68,15 +69,12 @@ public class FolderActivity extends Activity {
         setContentView(R.layout.material_folder);
 
         // Database setup
-        //may change with the data source
-        //SM = new StudyMaterialPersistenceStub();
+        //currently empty
         StudyMaterialPersistence SM = Services.getScPersistence();
         //get current user
-        //CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
-        //it works now
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
-        if(CurrUser.getStudyMaterials().isEmpty() ) {
+        if( isFirstLoad ) {
             List<StudyMaterial> DBSM = SM.getList();
             for (int i=0 ; i< DBSM.size();i++) {
                 StudyMaterial sm = DBSM.get(i);
@@ -84,34 +82,9 @@ public class FolderActivity extends Activity {
                     CurrUser.addStudyMaterial(sm);
                 }
             }
+            isFirstLoad =false;
         }
-        /*
-        if(CurrUser.getStudyMaterials().isEmpty() ){
-            //demo flashcard add , not added in the db i think
-            FlashCardSet cardSet = new FlashCardSet("A",CurrUser.getUsername(),1," 3350 MIDTERM");
-            FlashCard flashCard1 = new FlashCard("Hi","hello");
-            FlashCard flashCard2 = new FlashCard("HIIII","hello");
-            cardSet.addFlashcard(flashCard1);
-            cardSet.addFlashcard(flashCard2);
-            cardSet.addTag("S1");
-            cardSet.addTag("S2");
-            CurrUser.addStudyMaterial(cardSet);
 
-            // demo mocktest
-            Mocktest  mocktest = new Mocktest("A",CurrUser.getUsername(),3,"Math and Geo Test");
-            TestQuestion question1 = new TestQuestion("What is 2 + 2?", "4");
-            TestQuestion question2 = new TestQuestion("What is the capital of France?", "Paris");
-            FlashCard card1 = new FlashCard("What is Java?", "A programming language");
-            mocktest.addTestquestion(question1);
-            mocktest.addTestquestion(question2);
-            mocktest.addFlashcardtoTest(card1);
-            mocktest.addTag("S2");
-            mocktest.addTag("S3");
-            CurrUser.addStudyMaterial(mocktest);
-
-
-        }
-        */
 
 
 
@@ -305,6 +278,11 @@ public class FolderActivity extends Activity {
         if (FoldersNameList != null) {
             FoldersNameList.clear(); // Clear the list when the activity ends
         }
+    }
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean("firstLoad", isFirstLoad);
     }
 
 }
