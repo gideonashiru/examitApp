@@ -21,7 +21,9 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
-
+- `CreateFlashCardActivity.java` → Handles the creation of new flashcards and sets of it.
+- `MocktestActivity.java` → Displays mocktests after login,also handles taking any test available.
+- `CreateMocktestActivity.java` → Handles the creation of new mocktest.
 
 
 
@@ -54,11 +56,20 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `StudyMaterialPersistence.java` → Interface for Study Material storage.
 - `StudyGuidePersistence.java` → Interface for StudyGuide storage.
 - `FlashCardPersistence.java` → Interface for FlashCard storage.
+- `MocktestPersistence.java` → Interface for Mocktests storage.
+
 
  `comp3350.examit.persistence.stubs`
 - `UserPersistenceStub.java` → A temporary in-memory database (stub).
 - `StudyMaterialPersistenceStub.java` → A temporary Study Material database(stub).
 - `StudyGuidePersistenceStub.java` → A temporary StudyGuide database(stub).
 - `FlashCardPersistenceStub.java` → A temporary FlashCard database(stub).
+- `MocktestPersistenceStub.java` → A temporary Mocktests database(stub).
+
+`comp3350.examit.persistence.hsqldb`
+- `UserPersistenceHSQLDB.java` → A permanent in memory storage for User information using a live database.
+- `StudyMaterialPersistenceHSQLDB.java` → A permanent in memory storage for Study Materialsusing a live database.
+- `StudyGuidePersistenceHSQLDB.java` → A permanent in memory storage for Study Guides using a live database.
+- `FlashCardPersistenceHSQLDB.java` → A permanent in memory storage for Flashcards using a live database.
 
 
