@@ -170,7 +170,7 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `User` -> An abstract class which holds information and content related to the User
 - `Student` -> A subclass of User
 - `Teacher` -> A subclass of User
-- `Folder` -> A class which the store a list of studyMaterial curruser have created 
+- `Folder` -> A class which stores a list of studyMaterial curruser have created 
 - `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
 - `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
 - `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides
