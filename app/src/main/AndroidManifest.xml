@@ -102,13 +102,6 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.MaterialListActivity"/>
         </activity>
-        <activity
-            android:name="comp3350.examit.presentation.CreateStudyGuideActivity"
-            android:label="Examit: Study Guides">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.examit.presentation.CreateStudyGuideActivity"/>
-        </activity>
 
     </application>
 
