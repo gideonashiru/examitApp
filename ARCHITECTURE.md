@@ -119,6 +119,10 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
 - `FolderActivity.java` → Displays tags folders and selfmade study material according to the tags that the user assign.
+- `CreateFlashCardActivity.java` → Handles the creation of new flashcards and sets of it.
+- `MocktestActivity.java` → Displays mocktests after login, also handles process of taking a test.
+- `CreateMocktestActivity.java` → Handles the creation of new mocktest, from flashcards and its sets.
+
 
 
 
