@@ -118,6 +118,7 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `SignUpActivity.java` → Handles user registration and calls the business logic.
 - `LoginActivity.java` → Handles user login and redirects to FlashCardActivity.
 - `FlashCardActivity.java` → Displays flashcards after successful login.
+- `FolderActivity.java` → Displays tags folders and selfmade study material according to the tags that the user assign.
 
 
 
@@ -134,6 +135,10 @@ This layer processes the data and applies business rules.
 - `UserLogin.java` → Authenticates users based on credentials.
 - `Services.java` → synchronize all the activity and handle concurrency.
 - `FlashCardSet.java` → handle flashcards set organization .
+- `UserStudyMaterialTotalTags.java` → helper class , to find unique Tags
+- `MakeFolderByTags.java` → Create folders with list of tags , and insert the study materials into correspond tag folders 
+- `FolderMaterialDisplay.java` → helperclass  , Display the tag folders  
+
 
 
 
@@ -161,12 +166,11 @@ The **persistence layer** is responsible for storing and retrieving data.
 
  Example: `UserPersistenceHSQLDB.java` → A list of methods for accessing HSQLDB to handle User objects.
 
-
 ## Domain Specific Object (DSO)
 - `User` -> An abstract class which holds information and content related to the User
 - `Student` -> A subclass of User
 - `Teacher` -> A subclass of User
-
+- `Folder` -> A class which the store a list of studyMaterial curruser have created 
 - `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
 - `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
 - `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides
