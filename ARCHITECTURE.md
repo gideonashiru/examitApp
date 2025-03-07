@@ -41,6 +41,7 @@ graph TD
 
     %% Business Logic Layer
     subgraph Business
+        S[Services]
         UL[UserLogin]
         US[UserSignUp]
         FCS[FlashCardSet]
@@ -70,11 +71,6 @@ graph TD
         MTP --> MTPS
     end
 
-    %% Application Layer
-    subgraph Application
-        SV[Services]
-    end
-
     %% Relationships
     %% Presentation
     LA --> HPA
@@ -90,15 +86,15 @@ graph TD
     CCA --> CSGA
     
     %% Business to Persistence
-    UL --> UP
-    US --> UP
-    FCS --> FCP
-    MFBT --> SMP
+    S --> UP
+    S --> UP
+    S --> FCP
+    S --> SMP
     
     %% Application to Business
-    SV --> UL
-    SV --> US
-    SV --> FCS
+    UL --> S
+    US --> S
+    FCS --> S
 ```
 
 ## Three-Layer Architecture
