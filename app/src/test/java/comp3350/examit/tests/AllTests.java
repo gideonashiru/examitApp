@@ -20,6 +20,8 @@ import comp3350.examit.tests.objects.*;
         StudyGuideTest.class,
         StudyMaterialTest.class,
         UserTest.class,
+        MocktestTest.class,
+        TestQuestionTest.class
 })
 public class AllTests
 {

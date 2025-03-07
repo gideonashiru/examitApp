@@ -3,6 +3,7 @@ package comp3350.examit.persistence.hsqldb;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
@@ -118,7 +119,25 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
     @Override
     public boolean isSetNameValid(String name) {
-        return false;
+
+        String query = "SELECT COUNT(*) FROM PUBLIC.flashCardSets WHERE deckName = ?";
+
+        try (Connection conn = connection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setString(1, name.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0; // Returns true if name exists
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return false; // Default to false
+
+
     }
 
     @Override

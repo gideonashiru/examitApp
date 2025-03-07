@@ -1,31 +1,41 @@
 package comp3350.examit.tests.objects;
 
-
-import org.junit.Test;
-import static org.junit.Assert.*;
-
 import comp3350.examit.objects.FlashCard;
+import org.junit.Before;
+import org.junit.Test;
 
+import static org.junit.Assert.*;
 
 public class FlashCardTest {
 
+    private FlashCard flashCard;
+
+    @Before
+    public void setUp() {
+        flashCard = new FlashCard("What is Java?", "A programming language");
+    }
 
     @Test
-    public void testFlashCard(){
-        FlashCard card;
-        System.out.println("\nStarting test flashCard");
-        card = new FlashCard("How much wood could a woodchuck chuck?","a lot");
-        assertNotNull(card);
-        assertEquals("How much wood could a woodchuck chuck?", card.getQuestion());
-        assertEquals("a lot", card.getAnswer());
+    public void testGetQuestion() {
+        assertEquals("What is Java?", flashCard.getQuestion());
+    }
 
-        card.EditQuestion("Are the lakers making NBA finals", "yes");
-        assertEquals("Are the lakers making NBA finals", card.getQuestion());
+    @Test
+    public void testGetAnswer() {
+        assertEquals("A programming language", flashCard.getAnswer());
+    }
 
-        card.setAnswer("Yes");
-        assertEquals("Yes",card.getAnswer());
-        System.out.println("Finished test flashcard");
+    @Test
+    public void testEditQuestion() {
+        flashCard.EditQuestion("What is Python?", "Another programming language");
+        assertEquals("What is Python?", flashCard.getQuestion());
+        assertEquals("Another programming language", flashCard.getAnswer());
+    }
 
+    @Test
+    public void testSetAnswer() {
+        flashCard.setAnswer("A coffee brand");
+        assertEquals("A coffee brand", flashCard.getAnswer());
     }
 
 }

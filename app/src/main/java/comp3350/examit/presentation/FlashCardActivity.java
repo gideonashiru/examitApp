@@ -161,7 +161,9 @@ public class FlashCardActivity extends Activity {
             btndeckName.setOnClickListener(view -> changeDeckName(cardSet));
 
             //displays the cards contents in  cardSet in a list
-            cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCards) {
+//            cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCards) {
+            cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, listOfCards) {
+
                 @NonNull
                 @Override
                 public View getView(int position, View convertView, @NonNull ViewGroup parent) {

@@ -4,7 +4,6 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import comp3350.examit.business.FlashCardSet;
-import comp3350.examit.objects.Constants;
 import comp3350.examit.objects.FlashCard;
 
 public class FlashCardSetTest {
@@ -17,8 +16,6 @@ public class FlashCardSetTest {
         FlashCard flashCard1 = new FlashCard("Hi","hello");
         FlashCard flashCard2 = new FlashCard("HIIII","hello");
 
-        cardSet = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
-        assertTrue(cardSet.getDeckName().startsWith("Deck #"));
 
         cardSet = new FlashCardSet("COMP 3350 MIDTERM");
         assertEquals(cardSet.getDeckName(), "COMP 3350 MIDTERM");

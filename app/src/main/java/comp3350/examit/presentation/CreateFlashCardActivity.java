@@ -89,7 +89,7 @@ public class CreateFlashCardActivity extends Activity {
             public void onClick(DialogInterface dialog, int which) {
                 String newCardsetName = input.getText().toString().trim();
 
-                if (!newCardsetName.isEmpty()) {
+                if (!newCardsetName.isEmpty() ) {
 
                     if (flashcards.isSetNameValid(newCardsetName)) {
 
@@ -104,7 +104,7 @@ public class CreateFlashCardActivity extends Activity {
                     }
 
                 } else {
-                    Toast.makeText(CreateFlashCardActivity.this, "No input provided.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(CreateFlashCardActivity.this, "Card set name cannot be empty!", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -125,7 +125,7 @@ public class CreateFlashCardActivity extends Activity {
         int selectedPosition = flashcardSetList.getCheckedItemPosition();
 
         if (question.isEmpty() || answer.isEmpty() || selectedPosition == ListView.INVALID_POSITION) {
-            Toast.makeText(this, "Make sure the Question and Answer prompts are properly filled.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Make sure the prompts are filled, also make sure you selected a set to add it to.", Toast.LENGTH_SHORT).show();
             return;
         }
 

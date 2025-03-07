@@ -9,6 +9,7 @@ public class TestQuestion {
     public TestQuestion(String question, String answer){
         this.question = question;
         this.answer = answer;
+        this.userAnswer = "";
     }
     public void setUserAnswer(String input){
         this.userAnswer = input;
@@ -18,6 +19,7 @@ public class TestQuestion {
     }
     public void resetUserAnswer(){this.userAnswer = "";}
     public String getQuestion(){return this.question;}
+    public String getAnswer(){return this.answer;}
 
 
 }

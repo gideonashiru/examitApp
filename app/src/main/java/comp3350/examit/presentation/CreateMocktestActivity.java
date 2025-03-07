@@ -166,7 +166,7 @@ public class CreateMocktestActivity extends Activity {
             Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
 
 
-        onBackPressed();
+       // onBackPressed();
     }
     public void openCardSet(FlashCardSet cardSet) {
 
@@ -178,7 +178,7 @@ public class CreateMocktestActivity extends Activity {
 
         if (cardSet != null) {
 
-            Toast.makeText(this, "cardset name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Cardset name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
 
             ArrayAdapter<FlashCard> cardSetAdapter;
             List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
@@ -209,17 +209,19 @@ public class CreateMocktestActivity extends Activity {
             ArrayList<FlashCard> selectedCards = new ArrayList<>();
 
 
-            //add all selected flashcards to mock test
-            for (int i = 0; i < selectedCards.size(); i++) {
-                mocktest.addFlashcardtoTest(selectedCards.get(i));
-            }
 
 
             btnaddCardtoTest.setOnClickListener(v -> {
+
                 for (int i = 0; i < listOfCards.size(); i++) {
                     if (checkedItems.get(i)) { // If the item at position i is checked
                         selectedCards.add(listOfCards.get(i));
                     }
+                }
+
+                //add all selected flashcards to mock test
+                for (int i = 0; i < selectedCards.size(); i++) {
+                    mocktest.addFlashcardtoTest(selectedCards.get(i));
                 }
 
                 viewSetsLayout.setVisibility(View.VISIBLE);

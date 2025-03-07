@@ -1,5 +1,6 @@
 package comp3350.examit.presentation;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -63,18 +64,34 @@ public class MocktestActivity extends Activity {
         testQuestionList = mocktestsStub.getMocktestList();
 
         //load the display for the lists of mock tests
-        testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, testQuestionList) {
+        testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_activated_2, android.R.id.text1, testQuestionList) {
+            @SuppressLint("SetTextI18n")
             @NonNull
             @Override
             public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                // Reuse or create new view
                 View view = super.getView(position, convertView, parent);
 
+                // Set the test name (text1)
                 TextView text1 = view.findViewById(android.R.id.text1);
                 text1.setText(testQuestionList.get(position).getTestName());
 
+                // Get the latest test result
+                String testResult = "";
+                if (testQuestionList.get(position).getTestResult() == -1)
+                    testResult = "Not taken test yet";
+                else
+                    testResult = Double.toString(testQuestionList.get(position).getTestResult()) + "%";
+
+                // Set the test result (text2)
+                TextView text2 = view.findViewById(android.R.id.text2);
+                text2.setText("Latest test result: " + testResult);
+
+                // Return the view with both text1 and text2 populated
                 return view;
             }
         };
+
         //display here
         testsList.setAdapter(testArrayAdapter);
         testsList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
@@ -104,10 +121,6 @@ public class MocktestActivity extends Activity {
             testHomelayout.setVisibility(View.GONE);
             takeTestLayout.setVisibility(View.VISIBLE);
 
-            for (int i = 0; i < test.getMocktestQuestions().size(); i++) {
-                System.out.println(test.getMocktestQuestions().get(i).getQuestion());
-            }
-
             testName.setText(test.getTestName());
             List<TestQuestion> questions = test.getMocktestQuestions();
 
@@ -134,12 +147,13 @@ public class MocktestActivity extends Activity {
 
                 //show question and ask for answer
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle( questions.get(position).getQuestion() +" ?");
+                builder.setTitle( questions.get(position).getQuestion() );
 
                 final EditText inputAnswer  = new EditText(this);
                 inputAnswer.setHint("Write your answer here");
 
                 builder.setView(inputAnswer);
+
                 builder.setPositiveButton("Submit Answer", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -167,6 +181,7 @@ public class MocktestActivity extends Activity {
                 takeTestLayout.setVisibility(View.GONE);
 
                 int grade =  test.gradeQuestions(questions);
+                test.calculateTestResult(grade, questions.size());
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setTitle("Test result")
                         .setMessage("Your got "+grade+" out of "+questions.size() +" correct.")
@@ -175,6 +190,8 @@ public class MocktestActivity extends Activity {
                         .show();
             });
         }
+
+        testArrayAdapter.notifyDataSetChanged();
     }
 
     private void createTest() {

@@ -36,6 +36,13 @@
                 android:background="#A9713F"
                 android:text="Create New Flashcard" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Choose a flashcard set to open or delete:"
+                android:textStyle="bold" />
+
             <!-- List of Flashcard sets-->
             <ListView
                 android:id="@+id/listflashcardsets"
@@ -103,12 +110,27 @@
                 android:shadowRadius="4"
                 android:text="Deck ' '" />
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
+                android:textStyle="bold" />
+
             <ListView
                 android:id="@+id/flashcards"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="16dp"
                 android:layout_weight="1" />
+
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Delete or Edit selected flashcard:"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
