@@ -57,7 +57,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
 
         // Initialize persistence layers
         flashcardPersistence = new FlashCardPersistenceStub();
-        studyGuidePersistence = Services.getStudentPersistence();
+        studyGuidePersistence = Services.getStudyGuidePersistence();
 
         getCurrentUser();
 
@@ -118,7 +118,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         }
         
         // Create a new StudyGuide object
-        StudyGuide studyGuide = new StudyGuide(currentUser, title, content);
+        StudyGuide studyGuide = new StudyGuide(title, currentUser, content);
         
         try {
             // Save to database using persistence layer
@@ -153,12 +153,12 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         // Show dialog to select flashcard set
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Select Flashcard Set")
-               .setItems(setNames, (dialog, which) -> {
-                   FlashCardSet selectedSet = flashcardSets.get(which);
-                   insertFlashcardSetAsMarkdown(selectedSet);
-               })
-               .setNegativeButton("Cancel", null)
-               .show();
+                .setItems(setNames, (dialog, which) -> {
+                    FlashCardSet selectedSet = flashcardSets.get(which);
+                    insertFlashcardSetAsMarkdown(selectedSet);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void insertFlashcardSetAsMarkdown(FlashCardSet flashCardSet) {
@@ -186,5 +186,10 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         }
 
         Toast.makeText(this, "Flashcard set inserted", Toast.LENGTH_SHORT).show();
+    }
+
+    private void getCurrentUser() {
+
+        
     }
 }
