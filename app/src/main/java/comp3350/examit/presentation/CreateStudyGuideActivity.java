@@ -1,6 +1,8 @@
 package comp3350.examit.presentation;
 
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -21,6 +23,11 @@ import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.examit.objects.StudyGuide;
+import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.application.Services;
+import comp3350.examit.objects.User;
+import comp3350.examit.persistence.UserPersistence;
 
 public class CreateStudyGuideActivity extends AppCompatActivity {
 
@@ -32,6 +39,8 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private Button insertFlashcardsButton;
     private Markwon markwon;
     private FlashCardPersistence flashcardPersistence;
+    private StudyGuidePersistence studyGuidePersistence;
+    private String currentUser = "user@example.com";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,8 +55,11 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         insertFlashcardsButton = findViewById(R.id.buttonInsertFlashcards);
         markwon = Markwon.create(this);
 
-        // Initialize flashcard persistence
+        // Initialize persistence layers
         flashcardPersistence = new FlashCardPersistenceStub();
+        studyGuidePersistence = Services.getStudentPersistence();
+
+        getCurrentUser();
 
         contentEdit.addTextChangedListener(new TextWatcher() {
             @Override
@@ -91,10 +103,37 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     }
 
     private void save() {
-        String title = titleEdit.getText().toString();
+        String title = titleEdit.getText().toString().trim();
         String content = contentEdit.getText().toString();
-        // Save the title and content
-        Toast.makeText(this, "Study guide saved!", Toast.LENGTH_SHORT).show();
+        
+        // Validation
+        if (title.isEmpty()) {
+            Toast.makeText(this, "Please enter a title for your study guide", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        if (content.isEmpty()) {
+            Toast.makeText(this, "Please enter some content for your study guide", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        // Create a new StudyGuide object
+        StudyGuide studyGuide = new StudyGuide(currentUser, title, content);
+        
+        try {
+            // Save to database using persistence layer
+            StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
+            
+            if (savedGuide != null) {
+                Toast.makeText(this, "Study guide saved successfully!", Toast.LENGTH_SHORT).show();
+                // Return to previous activity
+                finish();
+            } else {
+                Toast.makeText(this, "Failed to save study guide. Please try again.", Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void showFlashcardSetSelection() {

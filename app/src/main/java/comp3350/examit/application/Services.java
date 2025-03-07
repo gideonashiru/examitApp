@@ -9,6 +9,7 @@ import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 import comp3350.examit.persistence.stubs.UserPersistenceStub;
+import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
 
 public class Services
 {
@@ -26,11 +27,11 @@ public class Services
 
         return flashCardPersistence;
     }
-	public static synchronized StudyGuidePersistence getStudentPersistence()
+	public static synchronized StudyGuidePersistence getStudyGuidePersistence()
     {
 		if (studyGuidePersistence == null)
 		{
-		    studyGuidePersistence = new StudyGuidePersistenceStub();
+		    studyGuidePersistence = new StudyGuidePersistenceHSQLDB(Main.getDBPathName());
         }
 
         return studyGuidePersistence;
