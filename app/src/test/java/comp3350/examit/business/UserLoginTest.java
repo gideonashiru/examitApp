@@ -1,4 +1,4 @@
-package comp3350.examit.tests.business;
+package comp3350.examit.business;
 
 import static org.junit.Assert.*;
 import org.junit.Before;

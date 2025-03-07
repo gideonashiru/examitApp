@@ -59,5 +59,7 @@ public abstract class User {
     // Abstract method: subclasses must define their user type
     public abstract String getUserType();
 
-
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
 }
