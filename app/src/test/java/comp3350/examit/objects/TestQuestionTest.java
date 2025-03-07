@@ -1,4 +1,4 @@
-package comp3350.examit.tests.objects;
+package comp3350.examit.objects;
 
 import comp3350.examit.objects.TestQuestion;
 import org.junit.Before;

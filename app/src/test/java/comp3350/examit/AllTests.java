@@ -1,13 +1,18 @@
-package comp3350.examit.tests;
+package comp3350.examit;
 
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
+import comp3350.examit.objects.FlashCardTest;
+import comp3350.examit.objects.MocktestTest;
+import comp3350.examit.objects.StudyGuideTest;
+import comp3350.examit.objects.StudyMaterialTest;
+import comp3350.examit.objects.TestQuestionTest;
+import comp3350.examit.objects.UserTest;
 import comp3350.examit.persistence.StudyGuidePersistenceTest;
-import comp3350.examit.tests.business.FlashCardSetTest;
-import comp3350.examit.tests.business.UserLoginTest;
-import comp3350.examit.tests.business.UserSignUpTest;
-import comp3350.examit.tests.objects.*;
+import comp3350.examit.business.FlashCardSetTest;
+import comp3350.examit.business.UserLoginTest;
+import comp3350.examit.business.UserSignUpTest;
 
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
@@ -27,3 +32,5 @@ public class AllTests
 {
 
 }
+
+
