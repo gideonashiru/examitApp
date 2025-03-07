@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import io.noties.markwon.Markwon;
 
 public class StudyGuide extends StudyMaterial {
-    private int guideId;      // The primary key in the studyGuides table(auto incremented)
     private String content;
 
 
@@ -22,12 +21,6 @@ public class StudyGuide extends StudyMaterial {
 
     public void setContent(String content) {
         this.content = content;
-    }
-    public int getGuideId() {
-        return guideId;
-    }
-    public void setGuideId(int guideId) {
-        this.guideId = guideId;
     }
 
     public void renderContent(@NonNull Context context, @NonNull TextView textView) {

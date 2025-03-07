@@ -23,7 +23,7 @@ public class StudyGuidePersistenceTest {
 
     @Test
     public void testInsertStudyGuide() {
-        final StudyGuide newGuide = new StudyGuide("New Guide", "Content");
+        final StudyGuide newGuide = new StudyGuide("New Guide", "owner", "Content");
         persistence.insertStudyGuide(newGuide);
         assertEquals(3, persistence.getAllStudyGuides().size());
     }
@@ -32,7 +32,7 @@ public class StudyGuidePersistenceTest {
     public void testUpdateStudyGuide() {
         StudyGuide oldGuide = persistence.getAllStudyGuides().get(1);
         System.out.println("before update:" + oldGuide.getTitle() + ", " + oldGuide.getContent());
-        final StudyGuide updatedGuide = new StudyGuide("Updated Guide", "# Updated Content");
+        final StudyGuide updatedGuide = new StudyGuide("Updated Guide", "owner", "# Updated Content");
         persistence.updateStudyGuide(oldGuide, updatedGuide);
         System.out.println("after update: " + persistence.getAllStudyGuides().get(1).getTitle() + ", " + persistence.getAllStudyGuides().get(1).getContent());
         assertEquals(updatedGuide, persistence.getAllStudyGuides().get(1));

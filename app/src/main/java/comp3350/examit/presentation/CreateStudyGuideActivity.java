@@ -1,8 +1,6 @@
 package comp3350.examit.presentation;
 
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
+import comp3350.examit.application.UserSession;
+import comp3350.examit.objects.User;
 import io.noties.markwon.Markwon;
 import comp3350.examit.R;
 import comp3350.examit.business.FlashCardSet;
@@ -26,8 +26,6 @@ import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.application.Services;
-import comp3350.examit.objects.User;
-import comp3350.examit.persistence.UserPersistence;
 
 public class CreateStudyGuideActivity extends AppCompatActivity {
 
@@ -40,7 +38,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private Markwon markwon;
     private FlashCardPersistence flashcardPersistence;
     private StudyGuidePersistence studyGuidePersistence;
-    private String currentUser = "user@example.com";
+    private User currentUser;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,7 +57,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         flashcardPersistence = new FlashCardPersistenceStub();
         studyGuidePersistence = Services.getStudyGuidePersistence();
 
-        getCurrentUser();
+        currentUser = UserSession.getInstance().getCurrentUser();
 
         contentEdit.addTextChangedListener(new TextWatcher() {
             @Override
@@ -81,12 +79,12 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         previewCheck.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 // Show preview
-                contentEdit.setVisibility(View.INVISIBLE);
+                findViewById(R.id.contentInputLayout).setVisibility(View.INVISIBLE);
                 findViewById(R.id.textPreview).setVisibility(View.VISIBLE);
                 updatePreview();
             } else {
                 // Show editor
-                contentEdit.setVisibility(View.VISIBLE);
+                findViewById(R.id.contentInputLayout).setVisibility(View.VISIBLE);
                 findViewById(R.id.textPreview).setVisibility(View.GONE);
             }
         });
@@ -118,7 +116,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         }
         
         // Create a new StudyGuide object
-        StudyGuide studyGuide = new StudyGuide(title, currentUser, content);
+        StudyGuide studyGuide = new StudyGuide(title, currentUser.getUsername(), content);
         
         try {
             // Save to database using persistence layer
@@ -188,8 +186,4 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         Toast.makeText(this, "Flashcard set inserted", Toast.LENGTH_SHORT).show();
     }
 
-    private void getCurrentUser() {
-
-        
-    }
 }

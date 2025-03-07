@@ -36,4 +36,8 @@ public class UserLogin {
     private boolean isValidEmail(String email) {
         return email.contains("@") && email.contains(".");
     }
+
+    public User getUserByEmail(String email) {
+        return userDatabase.getUserByEmail(email);
+    }
 }
