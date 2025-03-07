@@ -1,4 +1,4 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true" android:drawable= "@color/md_theme_secondary"/>  <!-- Selected state -->
-    <item android:drawable="@color/material_dynamic_primary0"/>  <!-- Default state -->
+    <item android:drawable="@color/md_theme_primaryContainer"/>  <!-- Default state -->
 </selector>
