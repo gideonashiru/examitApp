@@ -24,6 +24,9 @@ public class HomeActivity extends Activity {
         Intent studentsIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
         HomeActivity.this.startActivity(studentsIntent);
     }
-
+    public void buttonFolderOnClick(View v) {
+        Intent folderIntent = new Intent(HomeActivity.this, FolderActivity.class);
+        startActivity(folderIntent);
+    }
 
 }

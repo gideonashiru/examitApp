@@ -58,7 +58,8 @@ public class FolderActivity extends Activity {
         //data setting
         //the db
         SM =  new StudyMaterialPersistenceStub();
-        // from the db get the user data and suff it into use .get sm
+        // from the db get the user data and stuff it into use .get sm
+        //will change it
         CurrUser = new Student("Planck","Planck@gmail.com","password112233");
         List<StudyMaterial> DBSM = SM.getList();
         for(int i=0;i< DBSM.size();i++){
