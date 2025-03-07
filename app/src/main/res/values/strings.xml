@@ -24,4 +24,5 @@
     <string name="select_test_you_want_to_take">Select test you want to take:</string>
     <string name="listfortest">List For Test</string>
     <string name="searchbarcontent">Search for tags</string>
+    <string name="Folder">Folder</string>
 </resources>

@@ -29,7 +29,10 @@ public class HomeActivity extends Activity {
         Intent userIntent = new Intent(HomeActivity.this, MocktestActivity.class);
         HomeActivity.this.startActivity(userIntent);
     }
-
+    public void buttonFolderOnClick(View v) {
+        Intent folderIntent = new Intent(HomeActivity.this, FolderActivity.class);
+        startActivity(folderIntent);
+    }
 
 
 

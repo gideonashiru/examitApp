@@ -40,11 +40,18 @@
             android:enabled="false"/>
 
         <Button
+            android:id="@+id/buttonMocktest"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
-            android:text="@string/mock_tests"
-            android:id="@+id/buttonMocktest"
-            android:onClick="buttonMocktestsOnClick"/>
+            android:enabled="false"
+            android:text="@string/mock_tests" />
+
+        <Button
+            android:id="@+id/buttonFolder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="buttonFolderOnClick"
+            android:text="@string/Folder" />
     </LinearLayout>
 
 </RelativeLayout>
