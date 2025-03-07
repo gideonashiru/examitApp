@@ -17,8 +17,8 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
-        FlashCardSet deckTwo = new FlashCardSet(Constants.NO_CARDSET_NAME_GIVEN);
+        FlashCardSet deckOne = new FlashCardSet("sun");
+        FlashCardSet deckTwo = new FlashCardSet("ad");
         FlashCardSet deckThree = new FlashCardSet("Chemistry midterm");
         FlashCardSet deckFour = new FlashCardSet("Comp sci");
 
@@ -55,7 +55,6 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     public List<FlashCardSet> getFlashCardsSets(){
         return Collections.unmodifiableList(this.flashcardSets);
     }
-
 
     public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);

@@ -43,7 +43,8 @@ public class Mocktest extends StudyMaterial {
         }
         return score;
     }
-    public List<TestQuestion> getMocktests() {
+    public List<TestQuestion> getMocktestQuestions() {
+        Collections.shuffle(this.testQuestionList);
         return Collections.unmodifiableList(this.testQuestionList);
     }
 

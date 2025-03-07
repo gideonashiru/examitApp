@@ -12,50 +12,66 @@ import comp3350.examit.persistence.MocktestPersistence;
 public class MocktestPersistenceStub implements MocktestPersistence {
     List<Mocktest> mocktestList;
 
-    public MocktestPersistenceStub(){
+    public MocktestPersistenceStub() {
 
         this.mocktestList = new ArrayList<>();
-        List<TestQuestion> x = new ArrayList<>();
-        x.add(new TestQuestion("test","naw"));
 
-        Mocktest one = new Mocktest(x, "gideon");
+        List<TestQuestion> countryCapitalQuestions = new ArrayList<>();
+
+        countryCapitalQuestions.add(new TestQuestion("What is the capital of France?", "Paris"));
+        countryCapitalQuestions.add(new TestQuestion("What is the capital of Japan?", "Tokyo"));
+        countryCapitalQuestions.add(new TestQuestion("What is the capital of Canada?", "Ottawa"));
+        countryCapitalQuestions.add(new TestQuestion("What is the capital of Australia?", "Canberra"));
+        countryCapitalQuestions.add(new TestQuestion("What is the capital of Brazil?", "Brasília"));
+
+        Mocktest countryCapitalTest = new Mocktest(countryCapitalQuestions, "Country and Capital Test");
+
+        List<TestQuestion> mathQuestions = new ArrayList<>();
+
+        mathQuestions.add(new TestQuestion("What is 5 + 3?", "8"));
+        mathQuestions.add(new TestQuestion("What is 12 - 4?", "8"));
+        mathQuestions.add(new TestQuestion("What is 6 * 7?", "42"));
+        mathQuestions.add(new TestQuestion("What is 81 / 9?", "9"));
+        mathQuestions.add(new TestQuestion("What is the square root of 64?", "8"));
+
+        Mocktest mathTest = new Mocktest(mathQuestions, "Simple Math Test");
 
 
-        this.mocktestList.add(one);
+        this.mocktestList.add(countryCapitalTest);
+        this.mocktestList.add(mathTest);
     }
+
     @Override
     public List<Mocktest> getMocktestList() {
         return Collections.unmodifiableList(this.mocktestList);
     }
     @Override
     public void insertMockTest(Mocktest test) {
-    mocktestList.add(test);
+        mocktestList.add(test);
     }
 
-    public void insertTestQuestion(TestQuestion q, Mocktest test){
+    public void insertTestQuestion(TestQuestion q, Mocktest test) {
         test.addTestquestion(q);
     }
-    public void insertFlashcardToTest(FlashCard f, Mocktest test){
+
+    public void insertFlashcardToTest(FlashCard f, Mocktest test) {
         test.addFlashcardtoTest(f);
     }
+
     @Override
     public boolean isTestNameValid(String name) {
+        boolean result = true;
+        int index = 0;
 
-
-            boolean result = true;
-            int index = 0;
-
-            while (index < mocktestList.size()) {
-                if (mocktestList.get(index).getTestName().equals(name)) {
-                    result = false;
-                    index = mocktestList.size() + 1;
-                }
-                index++;
+        while (index < mocktestList.size()) {
+            if (mocktestList.get(index).getTestName().equals(name)) {
+                result = false;
+                index = mocktestList.size() + 1;
             }
-
-            return result;
+            index++;
         }
-
+        return result;
+    }
 
 
 }

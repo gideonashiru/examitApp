@@ -12,7 +12,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ViewFlipper;
@@ -105,12 +104,12 @@ public class MocktestActivity extends Activity {
             testHomelayout.setVisibility(View.GONE);
             takeTestLayout.setVisibility(View.VISIBLE);
 
-            for (int i = 0; i < test.getMocktests().size(); i++) {
-                System.out.println(test.getMocktests().get(i).getQuestion());
+            for (int i = 0; i < test.getMocktestQuestions().size(); i++) {
+                System.out.println(test.getMocktestQuestions().get(i).getQuestion());
             }
 
             testName.setText(test.getTestName());
-            List<TestQuestion> questions = test.getMocktests();
+            List<TestQuestion> questions = test.getMocktestQuestions();
 
 
             //display the questions and traverse though them
@@ -121,7 +120,6 @@ public class MocktestActivity extends Activity {
                     View view = super.getView(position, convertView, parent);
 
                     TextView cardQuestion = view.findViewById(android.R.id.text1);
-//                  cardQuestion.setBackgroundResource(R.drawable.listitem);
                     cardQuestion.setText(questions.get(position).getQuestion());
                     return view;
                 }
@@ -134,7 +132,7 @@ public class MocktestActivity extends Activity {
             //ANSWERING EACH QUESTION WHEN CLICKED
             testListview.setOnItemClickListener((parent, view, position, id) ->  {
 
-                //show question bold and ask for answer
+                //show question and ask for answer
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                 builder.setTitle( questions.get(position).getQuestion() +" ?");
 

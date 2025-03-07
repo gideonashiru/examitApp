@@ -5,6 +5,7 @@ import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
@@ -13,34 +14,39 @@ import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
-public class Services
-{
+public class Services {
     private static FlashCardPersistence flashCardPersistence = null;
-	private static StudyGuidePersistence studyGuidePersistence = null;
-	private static StudyMaterialPersistence studyMaterialPersistence = null;
+    private static StudyGuidePersistence studyGuidePersistence = null;
+    private static StudyMaterialPersistence studyMaterialPersistence = null;
     private static UserPersistence userPersistence = null;
     private static MocktestPersistence mocktestPersistence = null;
 
-    public static synchronized FlashCardPersistence getFlashCardPersistence()
-    {
+    public static synchronized FlashCardPersistence getFlashCardPersistence() {
         if (flashCardPersistence == null)
-        {
             flashCardPersistence = new FlashCardPersistenceStub();
-        }
+
 
         return flashCardPersistence;
     }
-	public static synchronized StudyGuidePersistence getStudyGuidePersistence()
-    {
-		if (studyGuidePersistence == null)
-		{
-		    studyGuidePersistence = new StudyGuidePersistenceStub();
+
+    public static synchronized StudyGuidePersistence getStudyGuidePersistence() {
+        if (studyGuidePersistence == null) {
+            studyGuidePersistence = new StudyGuidePersistenceStub();
         }
 
         return studyGuidePersistence;
-	}
+    }
 
-	public static synchronized StudyMaterialPersistence getScPersistence() {
+    public static synchronized FlashCardPersistence getFcPersistence() {
+
+        if (flashCardPersistence == null)
+            flashCardPersistence = new FlashCardPersistenceHSQLDB(Main.getDBPathName());
+
+
+        return flashCardPersistence;
+    }
+
+    public static synchronized StudyMaterialPersistence getScPersistence() {
         if (studyMaterialPersistence == null) {
             studyMaterialPersistence = new StudyMaterialPersistenceHSQLDB(Main.getDBPathName());
         }
@@ -48,9 +54,9 @@ public class Services
         return studyMaterialPersistence;
     }
 
-    public static synchronized MocktestPersistence getMocktestPersistence(){
+    public static synchronized MocktestPersistence getMocktestPersistence() {
 
-        if(mocktestPersistence == null){
+        if (mocktestPersistence == null) {
             mocktestPersistence = new MocktestPersistenceStub();
         }
         return mocktestPersistence;
