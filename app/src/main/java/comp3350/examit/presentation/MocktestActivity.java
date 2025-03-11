@@ -145,22 +145,23 @@ public class MocktestActivity extends Activity {
             //ANSWERING EACH QUESTION WHEN CLICKED
             testListview.setOnItemClickListener((parent, view, position, id) ->  {
 
-                //show question and ask for answer
+                //show question and ask for answers
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle( questions.get(position).getQuestion() );
+                builder.setTitle(questions.get(position).getQuestion() );
 
-                final EditText inputAnswer  = new EditText(this);
-                inputAnswer.setHint("Write your answer here");
+                List <String> choices = test.getSubstituteAnswers(position);
 
-                builder.setView(inputAnswer);
-
-                builder.setPositiveButton("Submit Answer", new DialogInterface.OnClickListener() {
+                builder.setSingleChoiceItems(choices.toArray(new String[0]), -1, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
+                        questions.get(position).setUserAnswer(choices.get(which) );
+                    }
+                });
 
-                        if(!inputAnswer.getText().toString().isEmpty()) {
-                            questions.get(position).setUserAnswer(inputAnswer.getText().toString());
-                        }
+                builder.setPositiveButton("Submit", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
                     }
                 });
 
@@ -170,6 +171,8 @@ public class MocktestActivity extends Activity {
                         dialog.cancel();
                     }
                 });
+
+                builder.setCancelable(false);
                 builder.show();
 
             });
@@ -189,7 +192,10 @@ public class MocktestActivity extends Activity {
                         .setCancelable(false)
                         .show();
             });
-        }
+
+
+
+        }//if statement end
 
         testArrayAdapter.notifyDataSetChanged();
     }

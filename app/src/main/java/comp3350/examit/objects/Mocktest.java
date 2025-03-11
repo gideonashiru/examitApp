@@ -53,8 +53,6 @@ public class Mocktest extends StudyMaterial {
         return this.testResult;
     }
 
-
-
     public int gradeQuestions(List<TestQuestion> test) {
         int score = 0;
 
@@ -69,20 +67,36 @@ public class Mocktest extends StudyMaterial {
     }
 
     public List<TestQuestion> getMocktestQuestions() {
-        Collections.shuffle(this.testQuestionList);
         return Collections.unmodifiableList(this.testQuestionList);
     }
 
     public double calculateTestResult(int score, int total) {
 
-        if (total == 0) {
+        if (total == 0)
             throw new IllegalArgumentException("Total cannot be zero");
-        }
+
+
         this.testResult = ((double) score / total) * 100;
-
-
         return testResult;
     }
+    public List<String> getSubstituteAnswers(int pos){
+        List <String>  answers = new ArrayList<>();
 
+        Collections.shuffle(this.testQuestionList);
+        int i  = 0;
+        String correctAnswer = this.testQuestionList.get(pos).getAnswer();
+
+        while (answers.size() < 3) {
+            if(!this.testQuestionList.get(i).getAnswer().equals(correctAnswer))
+                answers.add(this.testQuestionList.get(i).getAnswer() );
+
+            i++;
+        }
+        //Add the correct answer at the end
+        answers.add(correctAnswer);
+        Collections.shuffle(answers);
+
+        return answers;
+    }
 
 }
