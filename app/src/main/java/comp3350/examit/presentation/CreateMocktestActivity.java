@@ -36,7 +36,7 @@ import comp3350.examit.persistence.MocktestPersistence;
 public class CreateMocktestActivity extends Activity {
 
 
-    private Button btnTestfromSet, btnOpenFlashcardSet;
+    private Button btnTestfromSet, btnOpenFlashcardSet, btnDone;
     private List<FlashCardSet> flashCardSets;
     private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> cardSetArrayAdapter;
@@ -63,6 +63,7 @@ public class CreateMocktestActivity extends Activity {
         //initialize elements
         btnTestfromSet = findViewById(R.id.btnTurnFcSettoTest);
         btnOpenFlashcardSet = findViewById(R.id.btnOpenFlashcardSet);
+        btnDone = findViewById(R.id.btnDoneCrtgTest);
 
 
         //gets user flashcards
@@ -140,6 +141,11 @@ public class CreateMocktestActivity extends Activity {
 
             btnTestfromSet.setOnClickListener(view ->  turnSetToTest(cardSet.get()));
             btnOpenFlashcardSet.setOnClickListener(v -> openCardSet(cardSet.get()));
+            btnDone.setOnClickListener(v -> {
+
+
+            });
+
 
         } catch (final Exception e) {
             Toast.makeText(this, "Error regarding 'Flashcard' sets", Toast.LENGTH_SHORT).show();

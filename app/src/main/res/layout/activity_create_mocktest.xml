@@ -17,12 +17,11 @@
             android:padding="16dp">
             <!-- Layout 1 content -->
 
-            <!-- Title -->
             <TextView
                 android:id="@+id/flashcardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Your flashcard Sets"
+                android:text="Your Flashcard sets"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:layout_gravity="center_horizontal"
@@ -32,16 +31,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Choose a set of flashcards to immediately add to mocktest:"
+                android:text="Choose a set of flashcards to immediately add all it's flashcards to mocktest:"
                 android:textStyle="bold" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTurnFcSettoTest"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Add selected flashcard set"
-                style="@style/Widget.Material3.Button"/>
 
             <!-- List of Flashcard sets-->
             <ListView
@@ -56,17 +47,51 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Open a set of flashcards to choose indivdual flashcards from:"
+                android:text="Open Set to choose individual flashcards for your mopcktest from chosen set:"
                 android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnOpenFlashcardSet"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Open selected flashcard Set"
-                android:onClick="viewFlashcards"
-                style="@style/Widget.Material3.Button.OutlinedButton"/>
+                android:orientation="horizontal"
+                android:layout_gravity="bottom"
+                android:weightSum="3"
+                android:paddingTop="16dp"
+                android:justifyContent="space_evenly">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTurnFcSettoTest"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="Add Set"
+                    android:textSize="14sp"
+                    style="@style/Widget.Material3.Button"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenFlashcardSet"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Open Set"
+                    android:textSize="14sp"
+                    android:onClick="viewFlashcards"
+                    style="@style/Widget.Material3.Button"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDoneCrtgTest"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Done"
+                    android:textSize="14sp"
+                    style="@style/Widget.Material3.Button.OutlinedButton"/>
+            </LinearLayout>
+
         </LinearLayout>
 
         <LinearLayout
