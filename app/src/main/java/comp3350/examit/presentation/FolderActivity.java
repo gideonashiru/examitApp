@@ -1,11 +1,6 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.mocktests;
-import static comp3350.examit.R.id.viewFlipper;
-
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,26 +22,19 @@ import comp3350.examit.R;
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.business.FolderMaterialDisplay;
 import comp3350.examit.business.MakeFolderByTags;
-import comp3350.examit.business.UserLogin;
 import comp3350.examit.business.UserStudyMaterialTotalTags;
 //object
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Folder;
-import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Mocktest;
 //db
-import comp3350.examit.objects.TestQuestion;
+import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.User;
-import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
-import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
-import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 //or get userStub ,getUserPersistence()
 import comp3350.examit.application.Services;
-import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
-import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
 public class FolderActivity extends Activity {
     private Folder Folders;
@@ -240,7 +228,7 @@ public class FolderActivity extends Activity {
 
             materialTitle.setText("Title: " + ((Mocktest)material).getTestName());
             String showMessage = "";
-            List<TestQuestion> QuestionSet =((Mocktest)material).getMocktestQuestions();
+            List<MockQuestion> QuestionSet =((Mocktest)material).getMocktestQuestions();
             for(int i=0;i< QuestionSet.size();i++){
                 String question = QuestionSet.get(i).getQuestion();
                 String ans = QuestionSet.get(i).getAnswer();

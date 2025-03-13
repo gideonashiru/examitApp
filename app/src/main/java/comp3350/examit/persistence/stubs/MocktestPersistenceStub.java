@@ -6,7 +6,7 @@ import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.TestQuestion;
+import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MocktestPersistenceStub implements MocktestPersistence {
@@ -16,23 +16,23 @@ public class MocktestPersistenceStub implements MocktestPersistence {
 
         this.mocktestList = new ArrayList<>();
 
-        List<TestQuestion> countryCapitalQuestions = new ArrayList<>();
+        List<MockQuestion> countryCapitalQuestions = new ArrayList<>();
 
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of France?", "Paris"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Japan?", "Tokyo"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Canada?", "Ottawa"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Australia?", "Canberra"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Brazil?", "Brasília"));
+        countryCapitalQuestions.add(new MockQuestion("What is the capital of France?", "Paris"));
+        countryCapitalQuestions.add(new MockQuestion("What is the capital of Japan?", "Tokyo"));
+        countryCapitalQuestions.add(new MockQuestion("What is the capital of Canada?", "Ottawa"));
+        countryCapitalQuestions.add(new MockQuestion("What is the capital of Australia?", "Canberra"));
+        countryCapitalQuestions.add(new MockQuestion("What is the capital of Brazil?", "Brasília"));
 
         Mocktest countryCapitalTest = new Mocktest(countryCapitalQuestions, "Country and Capital Test");
 
-        List<TestQuestion> mathQuestions = new ArrayList<>();
+        List<MockQuestion> mathQuestions = new ArrayList<>();
 
-        mathQuestions.add(new TestQuestion("What is 5 + 3?", "8"));
-        mathQuestions.add(new TestQuestion("What is 12 - 4?", "8"));
-        mathQuestions.add(new TestQuestion("What is 6 * 7?", "42"));
-        mathQuestions.add(new TestQuestion("What is 81 / 9?", "9"));
-        mathQuestions.add(new TestQuestion("What is the square root of 64?", "8"));
+        mathQuestions.add(new MockQuestion("What is 5 + 3?", "8"));
+        mathQuestions.add(new MockQuestion("What is 12 - 4?", "8"));
+        mathQuestions.add(new MockQuestion("What is 6 * 7?", "42"));
+        mathQuestions.add(new MockQuestion("What is 81 / 9?", "9"));
+        mathQuestions.add(new MockQuestion("What is the square root of 64?", "8"));
 
         Mocktest mathTest = new Mocktest(mathQuestions, "Simple Math Test");
 
@@ -50,7 +50,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         mocktestList.add(test);
     }
 
-    public void insertTestQuestion(TestQuestion q, Mocktest test) {
+    public void insertTestQuestion(MockQuestion q, Mocktest test) {
         test.addTestquestion(q);
     }
 

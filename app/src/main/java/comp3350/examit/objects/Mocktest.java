@@ -6,21 +6,21 @@ import java.util.List;
 
 public class Mocktest extends StudyMaterial {
 
-    private final List<TestQuestion> testQuestionList;
+    private final List<MockQuestion> mockQuestionList;
     private final String testName;
 
     private double testResult;
 
 
-    public Mocktest(List<TestQuestion> questionsAndAnswers, String testName) {
+    public Mocktest(List<MockQuestion> questionsAndAnswers, String testName) {
 
-        this.testQuestionList = questionsAndAnswers;
+        this.mockQuestionList = questionsAndAnswers;
         this.testName = testName;
         this.testResult = -1;
     }
 
     public Mocktest(String testName) {
-        this.testQuestionList = new ArrayList<>();
+        this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
     }
@@ -28,21 +28,21 @@ public class Mocktest extends StudyMaterial {
 
         //force users to name deck
         super(SID,Username,Username,type);
-        this.testQuestionList = new ArrayList<>();
+        this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
     }
 
-    public void addTestquestion(TestQuestion question) {
-        this.testQuestionList.add(question);
+    public void addTestquestion(MockQuestion question) {
+        this.mockQuestionList.add(question);
     }
 
     public void addFlashcardtoTest(FlashCard card) {
-        this.testQuestionList.add(new TestQuestion(card.getQuestion(), card.getAnswer()));
+        this.mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
     }
 
-    public void removeQuestion(TestQuestion q) {
-        this.testQuestionList.remove(q);
+    public void removeQuestion(MockQuestion q) {
+        this.mockQuestionList.remove(q);
     }
 
     public String getTestName() {
@@ -53,7 +53,7 @@ public class Mocktest extends StudyMaterial {
         return this.testResult;
     }
 
-    public int gradeQuestions(List<TestQuestion> test) {
+    public int gradeQuestions(List<MockQuestion> test) {
         int score = 0;
 
         for (int i = 0; i < test.size(); i++) {
@@ -66,8 +66,8 @@ public class Mocktest extends StudyMaterial {
         return score;
     }
 
-    public List<TestQuestion> getMocktestQuestions() {
-        return Collections.unmodifiableList(this.testQuestionList);
+    public List<MockQuestion> getMocktestQuestions() {
+        return Collections.unmodifiableList(this.mockQuestionList);
     }
 
     public double calculateTestResult(int score, int total) {
@@ -80,18 +80,25 @@ public class Mocktest extends StudyMaterial {
         return testResult;
     }
     public List<String> getSubstituteAnswers(int pos){
-        List <String>  answers = new ArrayList<>();
 
-        Collections.shuffle(this.testQuestionList);
-        int i  = 0;
-        String correctAnswer = this.testQuestionList.get(pos).getAnswer();
+        MockQuestion currentQuestion = this.mockQuestionList.get(pos);
+        String correctAnswer = currentQuestion.getAnswer();
 
-        while (answers.size() < 3) {
-            if(!this.testQuestionList.get(i).getAnswer().equals(correctAnswer))
-                answers.add(this.testQuestionList.get(i).getAnswer() );
+        List <String> answers = new ArrayList<>(3);
+        List <MockQuestion> temp = new ArrayList<>();
 
-            i++;
+        for( MockQuestion object : this.mockQuestionList){
+
+            if(object != currentQuestion)
+                temp.add(object.cloneMockQuestion());
         }
+
+        Collections.shuffle(temp);
+        // Add only the first 3 answers from the shuffled list
+        for (int i = 0; i < 3 && i < temp.size(); i++) {
+            answers.add(temp.get(i).getAnswer());
+        }
+
         //Add the correct answer at the end
         answers.add(correctAnswer);
         Collections.shuffle(answers);

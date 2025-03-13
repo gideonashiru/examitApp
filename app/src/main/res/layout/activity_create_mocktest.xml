@@ -56,8 +56,7 @@
                 android:orientation="horizontal"
                 android:layout_gravity="bottom"
                 android:weightSum="3"
-                android:paddingTop="16dp"
-                android:justifyContent="space_evenly">
+                android:paddingTop="16dp">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTurnFcSettoTest"
