@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -16,7 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ViewFlipper;
+
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -68,7 +67,7 @@ public class CreateMocktestActivity extends Activity {
 
         //get user mocktests
         mocktestsStub = Services.getMocktestPersistence();
-        List<Mocktest> testQuestionList = mocktestsStub.getMocktestList();
+
 
         //get mock test name from user
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -92,7 +91,18 @@ public class CreateMocktestActivity extends Activity {
                         Toast.makeText(CreateMocktestActivity.this, "You already have a mocktest named '" + newtestName + "', please choose another name!", Toast.LENGTH_LONG).show();
                     }
                 } else {
-                    Toast.makeText(CreateMocktestActivity.this, "No input provided.", Toast.LENGTH_LONG).show();
+
+                    AlertDialog.Builder builder1 = new AlertDialog.Builder(CreateMocktestActivity.this);
+                    builder1.setTitle("Error regarding mock test name")
+                            .setMessage("No input was provided.")
+                            .setPositiveButton("OK", (dialog1, which1) -> {
+                                dialog1.dismiss(); // Dismiss the error dialog first
+                                onBackPressed();   // THEN go back only after user acknowledges the error
+                            })
+                            .setCancelable(false)
+                            .show();
+
+
                 }
             }
         });
@@ -101,8 +111,11 @@ public class CreateMocktestActivity extends Activity {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
+                onBackPressed();
             }
         });
+
+        builder.setCancelable(false);
         builder.show();
 
         //display list of flashcard sets
@@ -114,12 +127,12 @@ public class CreateMocktestActivity extends Activity {
                     View view = super.getView(position, convertView, parent);
 
                     //fc = flashcard
-                    TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
+                    TextView fcSetName = view.findViewById(android.R.id.text1);
                     fcSetName.setText(flashCardSets.get(position).getDeckName());
                     return view;
                 }
             };
-            final ListView listView = (ListView) findViewById(R.id.listflashcardsetsforTest);
+            final ListView listView = findViewById(R.id.listflashcardsetsforTest);
             listView.setAdapter(cardSetArrayAdapter);
             listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
@@ -167,6 +180,7 @@ public class CreateMocktestActivity extends Activity {
     }
 
     public void turnSetToTest(FlashCardSet cardSet) {
+
         if (cardSet != null) {
 
             List<FlashCard> cardList = cardSet.getFlashCardsSets();
@@ -179,8 +193,6 @@ public class CreateMocktestActivity extends Activity {
         } else
             Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
 
-
-        // onBackPressed();
     }
 
     public void openCardSet(FlashCardSet cardSet) {
@@ -190,10 +202,9 @@ public class CreateMocktestActivity extends Activity {
         //add selected flashcards to a mocktest
         Button btnaddCardtoTest = findViewById(R.id.addCardsToMocktest);
 
-
         if (cardSet != null) {
 
-            Toast.makeText(this, "Cardset name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Card set name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
 
             ArrayAdapter<FlashCard> cardSetAdapter;
             List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
