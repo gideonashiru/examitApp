@@ -78,22 +78,25 @@ public class MaterialListActivity extends Activity {
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
                     if (position == selectedItemPosition) {
-                        //Intent intent = new Intent(MaterialListActivity.this, something.class);
-                        //MaterialListActivity.this.startActivity(intent);
+                        Intent intent = new Intent(MaterialListActivity.this, ViewContentActivity.class);
+                        intent.putExtra("studyMaterial", materialList.get(selectedItemPosition).getID());
+                        intent.putExtra("title", materialList.get(selectedItemPosition).getTitle());
+                        intent.putExtra("type", materialList.get(selectedItemPosition).getType());
+                        MaterialListActivity.this.startActivity(intent);
 
                         //Test...
-                        TextView itemView = view.findViewById(R.id.textView1);
-                        String title = itemView.getText().toString();
-                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
-                        alertDialog.setTitle("Test!");
-                        alertDialog.setMessage(title);
-                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
-                                new DialogInterface.OnClickListener() {
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        dialog.dismiss();
-                                    }
-                                });
-                        alertDialog.show();
+//                        TextView itemView = view.findViewById(R.id.textView1);
+//                        String title = itemView.getText().toString();
+//                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
+//                        alertDialog.setTitle("Test!");
+//                        alertDialog.setMessage(title);
+//                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
+//                                new DialogInterface.OnClickListener() {
+//                                    public void onClick(DialogInterface dialog, int which) {
+//                                        dialog.dismiss();
+//                                    }
+//                                });
+//                        alertDialog.show();
                     } else {
                         listView.setItemChecked(position, true);
                         selectedItemPosition = position;
