@@ -19,7 +19,6 @@ import androidx.annotation.NonNull;
 
 import java.sql.SQLException;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.application.Services;
@@ -28,8 +27,6 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.R;
-import comp3350.examit.persistence.FlashCardPersistence;
-import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
 public class ViewContentActivity extends Activity {
@@ -38,13 +35,14 @@ public class ViewContentActivity extends Activity {
     private ViewFlipper flipview;
     private LinearLayout homeLayout, viewCardLayout, viewGuideLayout;
 
+    private StudyMaterialPersistence studyMaterialDB;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_content);
-        StudyMaterialPersistence studyMaterialDB = Services.getScPersistence();
-
+        studyMaterialDB = Services.getScPersistence();
 
         Intent intent = getIntent();
         String studyMaterialID = intent.getStringExtra("studyMaterial");
@@ -66,20 +64,17 @@ public class ViewContentActivity extends Activity {
 
         switch (studyMaterialType){
             case 1:
-
                 //Flashcards
                 //viewFlashcards((FlashCardSet) studyMaterial);
-                FlashCardPersistence flashcardDB = Services.getFlashCardDBPersistence();
-                studyMaterial = flashcardDB.getFlashCardSetById(studyMaterialID);
-                if(studyMaterial != null){
-                    viewFlashcards((FlashCardSet) studyMaterial);
-                }
                 break;
             case 2:
                 //Study Guide
-                StudyGuidePersistence studyGuideDB = Services.getStudyGuidePersistence();
-                studyMaterial = studyGuideDB.getStudyGuideById(studyMaterialID);
-                //viewStudyGuide(title, content);
+                try {
+                    String content = studyMaterialDB.getStudyGuideByID(studyMaterialID);
+                    viewStudyGuide(title, content);
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
                 break;
             case 3:
                 //Test
@@ -95,7 +90,7 @@ public class ViewContentActivity extends Activity {
             homeLayout.setVisibility(View.GONE);
             viewCardLayout.setVisibility(View.VISIBLE);
 
-            List<FlashCard> listOfCards = cardSet.getflashCards();
+            List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
 
             //displays the name of the cardSet
             Button btndeckName = findViewById(R.id.cardTitle);
@@ -143,9 +138,8 @@ public class ViewContentActivity extends Activity {
 
     }
 
-    private void viewStudyGuide(StudyGuide sg){
-        String title = sg.getTitle();
-        String content =  sg.getContent();
+    private void viewStudyGuide(String title, String content){
+
         if(title != null && content != null){
             homeLayout.setVisibility(View.GONE);
             viewGuideLayout.setVisibility(View.VISIBLE);
