@@ -2,6 +2,8 @@ package comp3350.examit.persistence.hsqldb;
 
 import java.sql.*;
 import java.util.ArrayList;
+
+import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
@@ -39,6 +41,23 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         String title = rs.getString("title");
         return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
     }
+
+    @Override
+    public String getStudyGuideByID(String itemID) throws SQLException {
+        String result = null;
+        String sql = "SELECT content FROM studyGuides WHERE materialID = ?";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, itemID);
+            try (ResultSet userQuery = pst.executeQuery()) {
+                if (userQuery.next()) {
+                    result = userQuery.getString("content");
+                }
+            }
+        }
+        return result;
+    }
+
 
     @Override
     public ArrayList<StudyMaterial> getList() {
