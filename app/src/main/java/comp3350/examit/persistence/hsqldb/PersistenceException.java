@@ -10,4 +10,9 @@ public class PersistenceException extends RuntimeException {
     public PersistenceException(final Exception cause) {
         super(cause);
     }
+
+    // Overloaded constructor that accepts a message and a cause.
+    public PersistenceException(final String message, final Exception cause) {
+        super(message, cause);
+    }
 }

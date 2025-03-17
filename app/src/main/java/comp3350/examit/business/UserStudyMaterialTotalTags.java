@@ -21,7 +21,6 @@ public class UserStudyMaterialTotalTags {
     }
 
 
-
     //get the tags(unique) that shows up in the study material that the owner create
     //help in creating the folder
     public ArrayList<String> TagsInDB (){

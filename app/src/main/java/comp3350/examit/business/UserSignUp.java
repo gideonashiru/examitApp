@@ -14,6 +14,7 @@ public class UserSignUp {
         this.userDatabase = database;
     }
 
+
     public String registerUser(String username, String email, String password, String userType) {
         // Basic field validation
         if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
