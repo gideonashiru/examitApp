@@ -2,6 +2,7 @@ package comp3350.examit.objects;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 
 //Kunhao: We will need a toString() method implemented, it provides text to display.
@@ -25,7 +26,7 @@ public class StudyMaterial
 
     public StudyMaterial()
     {
-        SID = null;
+        SID = UUID.randomUUID().toString();;
         owner = null;
         title = null;
         materialType = 0;
