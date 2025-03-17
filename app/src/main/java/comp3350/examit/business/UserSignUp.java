@@ -14,20 +14,27 @@ public class UserSignUp {
         this.userDatabase = database;
     }
 
-    // Register a user for the first time with credentials validation.
     public String registerUser(String username, String email, String password, String userType) {
         // Basic field validation
         if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
             return "All fields are required.";
         }
+
+        // Improved email check
         if (!isValidEmail(email)) {
-            return "Invalid email format.";
+            return "Invalid email format. Please enter a valid email address.";
         }
-        if (password.length() < 6) {
-            return "Password must be at least 6 characters long.";
-        }
+
+        // Improved username check
         if (!isValidUsername(username)) {
-            return "Username can only contain letters, numbers, and underscores.";
+            return "Username can only contain letters, digits, underscores (3–15 chars).";
+        }
+
+        // Improved password check
+        if (!isValidPassword(password)) {
+            return "Password is too weak. It must be at least 8 characters long, " +
+                    "contain at least one uppercase letter, one lowercase letter, " +
+                    "one digit, and one special character.";
         }
 
         // Check if the username is already taken
@@ -42,6 +49,7 @@ public class UserSignUp {
 
         // Hash the password before storing
         String hashedPassword = PasswordManager.hashPassword(password);
+
         User newUser;
         if (userType.equalsIgnoreCase("Student")) {
             newUser = new Student(username, email, hashedPassword);
@@ -52,16 +60,30 @@ public class UserSignUp {
         }
 
         boolean success = userDatabase.addUser(newUser);
-        return success ? userType + " signed up successfully!" : "Error: Could not create user. Try Again!";
+        return success ? userType + " signed up successfully!" : "Error: Could not create user. Try again!";
     }
+
 
     // Checks if an email is of the current format.
     private boolean isValidEmail(String email) {
-        return email.contains("@") && email.contains(".");
+        // A basic regex for email validation:
+        //  - local-part: letters, digits, ._%+-
+        //  - @
+        //  - domain: letters, digits, .-
+        //  - top-level domain: at least 2 letters
+        String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
     }
 
-     // New Username Validation: Only letters, numbers, and underscores allowed
+
+    // New Username Validation: // Only letters, digits, underscores, 3–15 characters
     private boolean isValidUsername(String username) {
-        return username.matches("^[A-Za-z0-9_]+$");
+        return username.matches("^[A-Za-z0-9_]{3,15}$");
+    }
+
+    // At least 8 characters, 1 digit, 1 uppercase, 1 lowercase, 1 special char
+    private boolean isValidPassword(String password) {
+        String passwordRegex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$";
+        return password.matches(passwordRegex);
     }
 }
