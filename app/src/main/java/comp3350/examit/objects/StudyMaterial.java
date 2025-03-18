@@ -159,6 +159,12 @@ public class StudyMaterial {
         } else {
             result.append("mock ");
         }
+        for (Tag tag : tags) {
+            result.append(tag.toString());
+            result.append(" ");
+        }
+
+
         return result.toString();
     }
 }
