@@ -110,6 +110,22 @@
                 android:value="comp3350.examit.presentation.CreateStudyGuideActivity"/>
         </activity>
 
+        <activity
+            android:name="comp3350.examit.presentation.StudyGuideListActivity"
+            android:label="Examit: Study Guides">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomeActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.ViewStudyGuideActivity"
+            android:label="Examit: Study Guide Details">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.StudyGuideListActivity"/>
+        </activity>
+
     </application>
 
 </manifest>
