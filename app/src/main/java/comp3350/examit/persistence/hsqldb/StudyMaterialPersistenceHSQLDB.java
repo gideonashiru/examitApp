@@ -22,7 +22,7 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
     // Convert a ResultSet row into a StudyMaterial object.
     // Here i convert the auto-generated int materialId to a String (to match the StudyMaterial constructor).
     private StudyMaterial studyMaterialFromResultSet(final ResultSet rs) throws SQLException {
-        int materialId = rs.getInt("materialId");
+        String materialId = rs.getString("materialId");
         String ownerId = rs.getString("owner");
         String owner = "";
         String sql = "SELECT username FROM users WHERE userId = ?";
@@ -34,12 +34,12 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
                     owner = userQuery.getString("username");
                 }
             }
-            }
+        }
 
 
         int materialType = rs.getInt("materialType");
         String title = rs.getString("title");
-        return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
+        return new StudyMaterial(materialId, owner, title, materialType);
     }
 
     @Override
@@ -62,7 +62,7 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
     @Override
     public ArrayList<StudyMaterial> getList() {
         ArrayList<StudyMaterial> materials = new ArrayList<>();
-        String sql = "SELECT * FROM studyMaterial";
+        String sql = "SELECT * FROM STUDYMATERIAL";
         try (Connection conn = connection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
@@ -72,6 +72,7 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         } catch(SQLException e) {
             e.printStackTrace();
         }
+        System.out.println(materials.size());
         return materials;
     }
 
