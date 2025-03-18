@@ -29,6 +29,8 @@ import comp3350.examit.objects.Folder;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Mocktest;
+import comp3350.examit.objects.Tag;
+
 //db
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.User;
@@ -80,7 +82,12 @@ public class FolderActivity extends Activity {
         // Folder setup
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = new ArrayList<>();
-        FoldersNameList = A.TagsInDB();
+        // Call the correct method (with a lowercase 't')
+        ArrayList<Tag> tagObjects = A.tagsInDB();
+        // Convert Tag objects to String names
+        for (Tag t : tagObjects) {
+            FoldersNameList.add(t.getTag());
+        }
         MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();

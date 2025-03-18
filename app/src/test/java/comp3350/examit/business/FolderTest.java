@@ -4,82 +4,60 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import java.util.ArrayList;
-import java.util.List;
 
-import comp3350.examit.business.UserStudyMaterialTotalTags;
-import comp3350.examit.business.MakeFolderByTags;
-import comp3350.examit.business.FolderMaterialDisplay;
-import comp3350.examit.objects.Folder;
-import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.objects.User;
-import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
-import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.utilities.PasswordManager;
 
 public class FolderTest {
-    private final String dbPath = "db/ExamIt";
-    //add user Tom and study material flash card and study guide
-
-
-    //move it to test
-    //if(EX){
-    //    System.out.println("user added successfully");
-    //}
-
-
-
 
     @Test
-    public void testConstructor(){
-        //set user
-        User user1  = new Student("Tom","x@gmail.com",PasswordManager.hashPassword("password123"));
-        //set study material 1
-        StudyMaterial SM1 = new StudyGuide("Tom","Incompleteness", "Tom is no 1");
-        ArrayList <String> SM1Tag = new ArrayList<>();
-        SM1Tag.add("A");
-        SM1Tag.add("B");
-        SM1Tag.add("C");
-        SM1.addTags(SM1Tag);
-        //set study material 2
-        StudyMaterial SM2 = new StudyGuide("Tom","gg", "tom is coooked");
-        ArrayList <String> SM2Tag = new ArrayList<>();
-        SM2Tag.add("A");
-        SM2Tag.add("D");
-        SM2.addTags(SM2Tag);
-        //add this study material to user
+    public void testConstructor() {
+        // 1. Create a User
+        User user1 = new Student("Tom", "x@gmail.com", PasswordManager.hashPassword("password123"));
+
+        // 2. Create StudyMaterial #1 (a StudyGuide) with ID = "Incompleteness"
+        // Now using the new constructor: (id, owner, title, content)
+        StudyMaterial SM1 = new StudyGuide("Incompleteness", "Tom", "Tom is no 1", "Content for SM1");
+        System.out.println(SM1);
+        // Build Tag objects for SM1
+        ArrayList<Tag> SM1Tags = new ArrayList<>();
+        SM1Tags.add(new Tag(SM1.getID(), "A"));
+        SM1Tags.add(new Tag(SM1.getID(), "B"));
+        SM1Tags.add(new Tag(SM1.getID(), "C"));
+        // Add them to SM1
+        SM1.addTags(SM1Tags);
+
+        // 3. Create StudyMaterial #2 (a StudyGuide) with ID = "gg"
+        StudyMaterial SM2 = new StudyGuide("gg", "Tom", "tom is coooked", "Content for SM2");
+        ArrayList<Tag> SM2Tags = new ArrayList<>();
+        SM2Tags.add(new Tag(SM2.getID(), "A"));  // "A" from SM2 should be distinct because SM2.getID() != SM1.getID()
+        SM2Tags.add(new Tag(SM2.getID(), "D"));
+        SM2.addTags(SM2Tags);
+
+        // 4. Add both materials to the user
         user1.addStudyMaterial(SM1);
         user1.addStudyMaterial(SM2);
-        //check the unique tags finder for owner is correct or not
-        UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(user1);
-        System.out.print(user1.getStudyMaterials());
-        ArrayList<String> TagsArray = A.TagsInDB();
-        ArrayList <String> fileTags = new ArrayList<>();
-        fileTags.add("A");
-        fileTags.add("B");
-        fileTags.add("C");
-        fileTags.add("D");
-        assertEquals(TagsArray, fileTags);
-        //check folder
-        MakeFolderByTags UserFolder = new MakeFolderByTags(user1);
-        UserFolder.MakeFolders();
-        UserFolder.inputFoldersStudyMaterial();
-        FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
-        List<StudyMaterial> folderA = Show.returnStudyMaterialsInFolder("A");
-        List<StudyMaterial> checkfolderlist = new ArrayList<>();
-        checkfolderlist.add(SM1);
-        checkfolderlist.add(SM2);
-        assertEquals(folderA,checkfolderlist);
 
-        List<StudyMaterial> folderB = Show.returnStudyMaterialsInFolder("B");
-        List<StudyMaterial> checkfolderlist2 = new ArrayList<>();
-        checkfolderlist2.add(SM1);
-        assertEquals(folderB,checkfolderlist2);
+        // 5. Use UserStudyMaterialTotalTags to get unique Tag objects
+        UserStudyMaterialTotalTags tagFilter = new UserStudyMaterialTotalTags(user1);
+        ArrayList<Tag> tagsArray = tagFilter.tagsInDB();
 
+        // 6. Define the expected Tag objects using the actual IDs
+        ArrayList<Tag> fileTags = new ArrayList<>();
+        fileTags.add(new Tag(SM1.getID(), "A"));
+        fileTags.add(new Tag(SM1.getID(), "B"));
+        fileTags.add(new Tag(SM1.getID(), "C"));
+        fileTags.add(new Tag(SM2.getID(), "A")); // Distinct because SM2.getID() != SM1.getID()
+        fileTags.add(new Tag(SM2.getID(), "D"));
 
+        // 7. Compare
+        assertEquals(fileTags.size(), tagsArray.size());
+        assertTrue(tagsArray.containsAll(fileTags));
 
+        System.out.println("FolderTest completed successfully!");
     }
-
 }

@@ -1,10 +1,11 @@
 package comp3350.examit.objects;
 
 import androidx.annotation.NonNull;
+import java.util.Objects;
 
 public class Tag {
     private int tagId;          // Auto-generated primary key in the DB
-    private String materialId;  // Foreign key to studyMaterial (UUID as String)
+    private String materialId;  // Foreign key to StudyMaterial (UUID as String)
     private String tag;         // The tag text
 
     // Constructor used when retrieving a Tag from the database
@@ -49,5 +50,20 @@ public class Tag {
     @Override
     public String toString() {
         return tag;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Tag)) return false;
+        Tag other = (Tag) o;
+        // Compare both materialId and tag text so that two "A" tags from different StudyMaterials are distinct.
+        return Objects.equals(this.materialId, other.materialId)
+                && Objects.equals(this.tag, other.tag);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(materialId, tag);
     }
 }
