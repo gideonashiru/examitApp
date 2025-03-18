@@ -24,6 +24,10 @@ public class HomeActivity extends Activity {
         Intent userIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
         HomeActivity.this.startActivity(userIntent);
     }
+    public void buttonStudyGuidesOnClick(View v) {
+        Intent userIntent = new Intent(HomeActivity.this, CreateStudyGuideActivity.class);
+        HomeActivity.this.startActivity(userIntent);
+    }
 
     public void buttonMocktestsOnClick(View v){
         Intent userIntent = new Intent(HomeActivity.this, MocktestActivity.class);
