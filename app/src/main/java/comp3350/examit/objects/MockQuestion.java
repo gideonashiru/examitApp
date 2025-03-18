@@ -21,6 +21,7 @@ public class MockQuestion {
     public void setUserAnswer(String input){
         this.userAnswer = input;
     }
+    public String getUserAnswer(){return this.userAnswer;}
     public boolean checkAnswer(){
         return this.userAnswer.equals(this.answer);
     }

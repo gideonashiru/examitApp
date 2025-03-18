@@ -51,7 +51,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     public void insertTestQuestion(MockQuestion q, Mocktest test) {
-        test.addTestquestion(q);
+        test.addTestQuestion(q);
     }
 
     public void insertFlashcardToTest(FlashCard f, Mocktest test) {

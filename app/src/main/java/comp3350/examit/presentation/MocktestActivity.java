@@ -59,7 +59,7 @@ public class MocktestActivity extends Activity {
         takeTestLayout.setVisibility(View.GONE);
 
         //get user mock tests
-        mocktestsStub = Services.getMocktestPersistence();
+        mocktestsStub = Services.getMtPersistence();
         testQuestionList = mocktestsStub.getMocktestList();
 
         //load the display for the lists of mock tests

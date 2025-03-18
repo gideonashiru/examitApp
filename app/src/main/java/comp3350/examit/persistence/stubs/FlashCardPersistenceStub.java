@@ -51,7 +51,7 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
 
     }
 
-    public List<FlashCardSet> getFlashCardsSets(){
+    public List<FlashCardSet> getFlashCardSets(){
         return Collections.unmodifiableList(this.flashcardSets);
     }
 

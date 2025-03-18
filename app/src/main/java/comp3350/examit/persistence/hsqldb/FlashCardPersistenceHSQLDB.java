@@ -23,7 +23,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
     // Retrieves all flashcard sets from the database.
     @Override
-    public List<FlashCardSet> getFlashCardsSets() {
+    public List<FlashCardSet> getFlashCardSets() {
         List<FlashCardSet> sets = new ArrayList<>();
         String sql = "SELECT fcs.setId, fcs.deckName, sm.owner " +
                 "FROM flashCardSets fcs " +
@@ -182,6 +182,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                     return;
                 }
             }
+
             // Step 2: Insert into flashCardSets table with the generated ID.
             String sqlSet = "INSERT INTO flashCardSets (setId, deckName) VALUES (?, ?)";
             PreparedStatement pstSet = conn.prepareStatement(sqlSet);

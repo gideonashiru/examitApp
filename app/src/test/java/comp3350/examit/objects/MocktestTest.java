@@ -33,8 +33,8 @@ public class MocktestTest {
 
     @Test
     public void testAddTestQuestion() {
-        mocktest.addTestquestion(question1);
-        mocktest.addTestquestion(question2);
+        mocktest.addTestQuestion(question1);
+        mocktest.addTestQuestion(question2);
 
         List<MockQuestion> questions = mocktest.getMocktestQuestions();
 
@@ -57,8 +57,8 @@ public class MocktestTest {
     @Test
     public void testRemoveQuestion() {
 
-        mocktest.addTestquestion(question1);
-        mocktest.addTestquestion(question2);
+        mocktest.addTestQuestion(question1);
+        mocktest.addTestQuestion(question2);
 
         mocktest.removeQuestion(question1);
 
