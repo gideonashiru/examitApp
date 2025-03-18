@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -25,7 +24,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
 import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.TestQuestion;
+import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MocktestActivity extends Activity {
@@ -122,11 +121,11 @@ public class MocktestActivity extends Activity {
             takeTestLayout.setVisibility(View.VISIBLE);
 
             testName.setText(test.getTestName());
-            List<TestQuestion> questions = test.getMocktestQuestions();
+            List<MockQuestion> questions = test.getMocktestQuestions();
 
 
             //display the questions and traverse though them
-            ArrayAdapter<TestQuestion>  testQuestionArrayAdapter = new ArrayAdapter<TestQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
+            ArrayAdapter<MockQuestion>  testQuestionArrayAdapter = new ArrayAdapter<MockQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
                 @NonNull
                 @Override
                 public View getView(int position, View convertView, @NonNull ViewGroup parent) {
@@ -143,36 +142,45 @@ public class MocktestActivity extends Activity {
             testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
             //ANSWERING EACH QUESTION WHEN CLICKED
-            testListview.setOnItemClickListener((parent, view, position, id) ->  {
+            testListview.setOnItemClickListener((parent, view, position, id) -> {
 
-                //show question and ask for answer
+                MockQuestion currentQuestion = questions.get(position);
+                List<String> choices = test.getSubstituteAnswers(position );
+
+                // Track the selected item
+                final int[] selectedChoice = {-1};
+
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle( questions.get(position).getQuestion() );
+                builder.setTitle(currentQuestion.getQuestion());
 
-                final EditText inputAnswer  = new EditText(this);
-                inputAnswer.setHint("Write your answer here");
-
-                builder.setView(inputAnswer);
-
-                builder.setPositiveButton("Submit Answer", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-
-                        if(!inputAnswer.getText().toString().isEmpty()) {
-                            questions.get(position).setUserAnswer(inputAnswer.getText().toString());
-                        }
-                    }
+                builder.setSingleChoiceItems(choices.toArray(new String[0]), -1, (dialog, which) -> {
+                    // Track the user's selection
+                    selectedChoice[0] = which;
+                    System.out.println("- answer | user chose  - " + choices.get(which));
                 });
 
-                builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.cancel();
+                builder.setPositiveButton("Submit", (dialog, which) -> {
+                    if (selectedChoice[0] != -1) {
+
+                        System.out.println("user submitted - " + choices.get(selectedChoice[0]));
+
+                        currentQuestion.setUserAnswer(choices.get(selectedChoice[0]));
+
+                    } else {
+                        System.out.println("No answer selected");
+                        Toast.makeText(this, "Select a choice to submit!", Toast.LENGTH_SHORT).show();
                     }
+                    dialog.dismiss();
                 });
+
+                builder.setNegativeButton("Cancel", (dialog, which) -> {
+                    dialog.cancel();
+                });
+
+                builder.setCancelable(false);
                 builder.show();
-
             });
+
 
             //WHEN SUBMIT IS CLICKED
             submit.setOnClickListener(v -> {
@@ -189,9 +197,13 @@ public class MocktestActivity extends Activity {
                         .setCancelable(false)
                         .show();
             });
-        }
+
+
+
+        }//if statement end
 
         testArrayAdapter.notifyDataSetChanged();
+
     }
 
     private void createTest() {

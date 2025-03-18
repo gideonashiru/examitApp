@@ -2,30 +2,24 @@ package comp3350.examit.objects;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.jupiter.api.BeforeEach;
 //import static org.junit.Assert.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.TestQuestion;
 
 public class MocktestTest {
 
     private Mocktest mocktest;
-    private TestQuestion question1;
-    private TestQuestion question2;
+    private MockQuestion question1;
+    private MockQuestion question2;
     private FlashCard card1;
 
     @Before
     public void setUp() {
         System.out.println("Setting up the test...");
-        question1 = new TestQuestion("What is 2 + 2?", "4");
-        question2 = new TestQuestion("What is the capital of France?", "Paris");
+        question1 = new MockQuestion("What is 2 + 2?", "4");
+        question2 = new MockQuestion("What is the capital of France?", "Paris");
         card1 = new FlashCard("What is Java?", "A programming language");
 
         mocktest = new Mocktest("Math and Geo Test");
@@ -42,7 +36,7 @@ public class MocktestTest {
         mocktest.addTestquestion(question1);
         mocktest.addTestquestion(question2);
 
-        List<TestQuestion> questions = mocktest.getMocktestQuestions();
+        List<MockQuestion> questions = mocktest.getMocktestQuestions();
 
         assertEquals(2, questions.size());
         assertTrue(questions.contains(question1));
@@ -53,7 +47,7 @@ public class MocktestTest {
     public void testAddFlashcardToTest() {
         mocktest.addFlashcardtoTest(card1);
 
-        List<TestQuestion> questions = mocktest.getMocktestQuestions();
+        List<MockQuestion> questions = mocktest.getMocktestQuestions();
 
         assertEquals(1, questions.size());
         assertEquals("What is Java?", questions.get(0).getQuestion());
@@ -68,7 +62,7 @@ public class MocktestTest {
 
         mocktest.removeQuestion(question1);
 
-        List<TestQuestion> questions = mocktest.getMocktestQuestions();
+        List<MockQuestion> questions = mocktest.getMocktestQuestions();
 
         assertEquals(1, questions.size());
         assertFalse(questions.contains(question1));
@@ -81,9 +75,9 @@ public class MocktestTest {
         question1.setUserAnswer("4");  // Correct
         question2.setUserAnswer("Paris");  // Correct
 
-        List<TestQuestion> testQuestions = Arrays.asList(question1, question2);
+        List<MockQuestion> mockQuestions = Arrays.asList(question1, question2);
 
-        int score = mocktest.gradeQuestions(testQuestions);
+        int score = mocktest.gradeQuestions(mockQuestions);
 
         assertEquals(2, score);
     }

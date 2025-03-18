@@ -34,9 +34,9 @@ public class HomeActivity extends Activity {
         startActivity(folderIntent);
     }
 
-    public void buttonStudyGuidesOnClick(View v) {
-        Intent studyGuidesIntent = new Intent(HomeActivity.this, CreateStudyGuideActivity.class);
-        HomeActivity.this.startActivity(studyGuidesIntent);
+    public void buttonMaterialListOnClick(View v) {
+        Intent userIntent = new Intent( HomeActivity.this, MaterialListActivity.class);
+        HomeActivity.this.startActivity(userIntent);
     }
 
 

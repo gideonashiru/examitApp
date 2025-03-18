@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -16,7 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ViewFlipper;
+
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -36,14 +35,11 @@ import comp3350.examit.persistence.MocktestPersistence;
 public class CreateMocktestActivity extends Activity {
 
 
-    private Button btnTestfromSet, btnOpenFlashcardSet;
     private List<FlashCardSet> flashCardSets;
     private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> cardSetArrayAdapter;
-    private ViewFlipper flipview;
     private LinearLayout viewSetsLayout, viewCardsLayout;
     private MocktestPersistence mocktestsStub;
-    private List<Mocktest> testQuestionList;
     private Mocktest mocktest;
 
 
@@ -53,7 +49,6 @@ public class CreateMocktestActivity extends Activity {
         setContentView(R.layout.activity_create_mocktest);
 
         //layouts
-        flipview = findViewById(viewFlipper);
         viewSetsLayout = findViewById(R.id.chooseSetLayout);
         viewCardsLayout = findViewById(R.id.viewflashcardLayout);
 
@@ -61,8 +56,9 @@ public class CreateMocktestActivity extends Activity {
         viewCardsLayout.setVisibility(View.GONE);
 
         //initialize elements
-        btnTestfromSet = findViewById(R.id.btnTurnFcSettoTest);
-        btnOpenFlashcardSet = findViewById(R.id.btnOpenFlashcardSet);
+        Button btnTestfromSet = findViewById(R.id.btnTurnFcSettoTest);
+        Button btnOpenFlashcardSet = findViewById(R.id.btnOpenFlashcardSet);
+        Button btnDone = findViewById(R.id.btnDoneCrtgTest);
 
 
         //gets user flashcards
@@ -71,9 +67,9 @@ public class CreateMocktestActivity extends Activity {
 
         //get user mocktests
         mocktestsStub = Services.getMocktestPersistence();
-        testQuestionList = mocktestsStub.getMocktestList();
 
-        //get mocktest name from user
+
+        //get mock test name from user
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Please, enter a name for the mock test you want to make:");
 
@@ -88,17 +84,25 @@ public class CreateMocktestActivity extends Activity {
                 if (!newtestName.isEmpty()) {
                     if (mocktestsStub.isTestNameValid(newtestName)) {
                         mocktest = new Mocktest(newtestName);
-                        mocktestsStub.insertMockTest(mocktest);
 
-//                        testQuestionList = mocktestsStub.getMocktestList();
-
-                        Toast.makeText(CreateMocktestActivity.this, "Your mocktest '" + newtestName + "' is created!", Toast.LENGTH_LONG).show();
+                        Toast.makeText(CreateMocktestActivity.this, "Your mock test '" + newtestName + "' is created!", Toast.LENGTH_LONG).show();
 
                     } else {
                         Toast.makeText(CreateMocktestActivity.this, "You already have a mocktest named '" + newtestName + "', please choose another name!", Toast.LENGTH_LONG).show();
                     }
                 } else {
-                    Toast.makeText(CreateMocktestActivity.this, "No input provided.", Toast.LENGTH_LONG).show();
+
+                    AlertDialog.Builder builder1 = new AlertDialog.Builder(CreateMocktestActivity.this);
+                    builder1.setTitle("Error regarding mock test name")
+                            .setMessage("No input was provided.")
+                            .setPositiveButton("OK", (dialog1, which1) -> {
+                                dialog1.dismiss(); // Dismiss the error dialog first
+                                onBackPressed();   // THEN go back only after user acknowledges the error
+                            })
+                            .setCancelable(false)
+                            .show();
+
+
                 }
             }
         });
@@ -107,8 +111,11 @@ public class CreateMocktestActivity extends Activity {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
+                onBackPressed();
             }
         });
+
+        builder.setCancelable(false);
         builder.show();
 
         //display list of flashcard sets
@@ -120,12 +127,12 @@ public class CreateMocktestActivity extends Activity {
                     View view = super.getView(position, convertView, parent);
 
                     //fc = flashcard
-                    TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
+                    TextView fcSetName = view.findViewById(android.R.id.text1);
                     fcSetName.setText(flashCardSets.get(position).getDeckName());
                     return view;
                 }
             };
-            final ListView listView = (ListView) findViewById(R.id.listflashcardsetsforTest);
+            final ListView listView = findViewById(R.id.listflashcardsetsforTest);
             listView.setAdapter(cardSetArrayAdapter);
             listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
@@ -138,13 +145,31 @@ public class CreateMocktestActivity extends Activity {
             });
 
 
-            btnTestfromSet.setOnClickListener(view ->  turnSetToTest(cardSet.get()));
+            btnTestfromSet.setOnClickListener(view -> turnSetToTest(cardSet.get()));
             btnOpenFlashcardSet.setOnClickListener(v -> openCardSet(cardSet.get()));
+            btnDone.setOnClickListener(v -> doneCreatingTest());
+
 
         } catch (final Exception e) {
             Toast.makeText(this, "Error regarding 'Flashcard' sets", Toast.LENGTH_SHORT).show();
         }
 
+    }
+
+    public void doneCreatingTest() {
+
+        //have at least 5 questions minimum in test
+        if (mocktest.getMocktestQuestions().size() >= 5) {
+            mocktestsStub.insertMockTest(mocktest);
+            onBackPressed();
+        } else {
+            AlertDialog.Builder builder2 = new AlertDialog.Builder(this);
+            builder2.setTitle("Test questions minimum")
+                    .setMessage("Please have a minimum of 5 flashcards added to your mock test.")
+                    .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                    .setCancelable(true)
+                    .show();
+        }
     }
 
     @Override
@@ -154,22 +179,22 @@ public class CreateMocktestActivity extends Activity {
         cardSetArrayAdapter.notifyDataSetChanged();
     }
 
-    public void turnSetToTest(FlashCardSet cardSet){
-        if(cardSet != null) {
+    public void turnSetToTest(FlashCardSet cardSet) {
+
+        if (cardSet != null) {
 
             List<FlashCard> cardList = cardSet.getFlashCardsSets();
 
             for (int i = 0; i < cardList.size(); i++) {
                 mocktest.addFlashcardtoTest(cardList.get(i));
             }
-            Toast.makeText(this, cardSet.getDeckName()+" flashcards added to mocktest "+mocktest.getTestName()+".", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, cardSet.getDeckName() + " flashcards added to mocktest " + mocktest.getTestName() + ".", Toast.LENGTH_SHORT).show();
 
-        }else
+        } else
             Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
 
-
-       // onBackPressed();
     }
+
     public void openCardSet(FlashCardSet cardSet) {
 
         viewSetsLayout.setVisibility(View.GONE);
@@ -177,10 +202,9 @@ public class CreateMocktestActivity extends Activity {
         //add selected flashcards to a mocktest
         Button btnaddCardtoTest = findViewById(R.id.addCardsToMocktest);
 
-
         if (cardSet != null) {
 
-            Toast.makeText(this, "Cardset name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Card set name is:" + cardSet.getDeckName(), Toast.LENGTH_SHORT).show();
 
             ArrayAdapter<FlashCard> cardSetAdapter;
             List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
@@ -209,8 +233,6 @@ public class CreateMocktestActivity extends Activity {
 
             SparseBooleanArray checkedItems = flashcards.getCheckedItemPositions();
             ArrayList<FlashCard> selectedCards = new ArrayList<>();
-
-
 
 
             btnaddCardtoTest.setOnClickListener(v -> {
