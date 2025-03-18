@@ -4,7 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Before;
 import org.junit.Test;
-;
+
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 
