@@ -107,7 +107,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
             PreparedStatement stmt = conn.prepareStatement(query);
 
-            stmt.setInt(1, test.getId());
+            stmt.setString(1, test.getID());
             stmt.setString(2, test.getTestName());
             stmt.setDouble(3, test.getTestResult());
 
@@ -165,7 +165,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             stmt.setInt(1, testId);
             stmt.setString(2, q.getQuestion());
             stmt.setString(3, q.getAnswer());
-            stmt.setString(4, q.setUserAnswer("")); // Assuming user hasn't answered yet
+            stmt.setString(4, ""); // Assuming user hasn't answered yet
 
             int rowsInserted = stmt.executeUpdate();
             if (rowsInserted > 0) {

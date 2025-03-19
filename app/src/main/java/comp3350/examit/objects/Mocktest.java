@@ -29,19 +29,21 @@ public class Mocktest extends StudyMaterial {
         this.testResult = -1;
     }
 
-    public Mocktest(String SID ,String owner ,int type ,String name, double testResult) {
+    public Mocktest(String SID, String owner, int type, String name, double testResult) {
         //force users to name deck
-        super(SID,owner,name,type);
+        super(SID, owner, name, type);
         this.mockQuestionList = new ArrayList<>();
         this.testName = name;
         this.testResult = testResult;
     }
-    private void setSuperVariables(){
+
+    private void setSuperVariables() {
         this.setTitle(this.testName);
         this.setOwner("stubOwner");
 //        this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(3);
     }
+
     public void addTestQuestion(MockQuestion question) {
         this.mockQuestionList.add(question);
     }
@@ -56,6 +58,10 @@ public class Mocktest extends StudyMaterial {
 
     public String getTestName() {
         return this.testName;
+    }
+
+    public String getID() {
+        return super.getID();
     }
 
     public double getTestResult() {
@@ -81,25 +87,24 @@ public class Mocktest extends StudyMaterial {
 
     public double calculateTestResult(int score, int total) {
 
-        if (total == 0)
-            throw new IllegalArgumentException("Total cannot be zero");
+        if (total == 0) throw new IllegalArgumentException("Total cannot be zero");
 
 
         this.testResult = ((double) score / total) * 100;
         return testResult;
     }
-    public List<String> getSubstituteAnswers(int pos){
+
+    public List<String> getSubstituteAnswers(int pos) {
 
         MockQuestion currentQuestion = this.mockQuestionList.get(pos);
         String correctAnswer = currentQuestion.getAnswer();
 
-        List <String> answers = new ArrayList<>(3);
-        List <MockQuestion> temp = new ArrayList<>();
+        List<String> answers = new ArrayList<>(3);
+        List<MockQuestion> temp = new ArrayList<>();
 
-        for( MockQuestion object : this.mockQuestionList){
+        for (MockQuestion object : this.mockQuestionList) {
 
-            if(object != currentQuestion)
-                temp.add(object.cloneMockQuestion());
+            if (object != currentQuestion) temp.add(object.cloneMockQuestion());
         }
 
         Collections.shuffle(temp);
