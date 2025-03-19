@@ -94,6 +94,7 @@ public class CreateFlashCardActivity extends Activity {
                     if (flashcards.isSetNameValid(newCardsetName)) {
 
                         flashcards.insertCardSet(new FlashCardSet(newCardsetName));
+
                         flashcardSets = flashcards.getFlashCardsSets();
                         flashCardSetArrayAdapter.notifyDataSetChanged();
 

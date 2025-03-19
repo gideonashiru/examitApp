@@ -9,7 +9,7 @@ public class StudyMaterial {
     private String SID; // unique identifier, auto generated in the constructor
     private String title;
     private String owner;
-    private int materialType; // 1-flashcard, 2-studyguide, 3-mockTest
+    private int materialType; // 1-flashcard, 2-study guide, 3-mockTest
     private ArrayList<Tag> tags = new ArrayList<>();  // Changed to store Tag objects
 
     // Default constructor: auto-generates a new UUID for SID
