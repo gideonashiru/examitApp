@@ -20,12 +20,18 @@ public class StudyMaterial {
         materialType = 0;
     }
 
-    // Overloaded constructor for when an ID is provided
+    // Overloaded constructor for when an ID is provided.
+    // If nSID is null, auto-generate a new UUID.
     public StudyMaterial(String nSID, String creator, String title, int type) {
-        SID = nSID;
-        owner = creator;
+        if(nSID == null) {
+            this.SID = UUID.randomUUID().toString();
+        } else {
+            this.SID = nSID;
+        }
+        this.owner = creator;
         this.title = title;
-        materialType = type;
+        this.materialType = type;
+        this.tags = new ArrayList<>();
     }
 
     // Add a single Tag object
