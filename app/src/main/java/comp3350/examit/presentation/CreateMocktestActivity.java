@@ -68,7 +68,6 @@ public class CreateMocktestActivity extends Activity {
         //get user mocktests
         mocktestsStub = Services.getMtPersistence();
 
-
         //get mock test name from user
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Please, enter a name for the mock test you want to make:");
@@ -101,8 +100,6 @@ public class CreateMocktestActivity extends Activity {
                             })
                             .setCancelable(false)
                             .show();
-
-
                 }
             }
         });
@@ -144,16 +141,13 @@ public class CreateMocktestActivity extends Activity {
                 Toast.makeText(this, "Selected: " + cardSet.get().getDeckName(), Toast.LENGTH_SHORT).show();
             });
 
-
             btnTestfromSet.setOnClickListener(view -> turnSetToTest(cardSet.get()));
             btnOpenFlashcardSet.setOnClickListener(v -> openCardSet(cardSet.get()));
             btnDone.setOnClickListener(v -> doneCreatingTest());
 
-
         } catch (final Exception e) {
             Toast.makeText(this, "Error regarding 'Flashcard' sets", Toast.LENGTH_SHORT).show();
         }
-
     }
 
     public void doneCreatingTest() {
@@ -182,17 +176,26 @@ public class CreateMocktestActivity extends Activity {
     public void turnSetToTest(FlashCardSet cardSet) {
 
         if (cardSet != null) {
-
             List<FlashCard> cardList = cardSet.getFlashCardsSets();
 
-            for (int i = 0; i < cardList.size(); i++) {
+            for (int i = 0; i < cardList.size(); i++)
                 mocktest.addFlashcardtoTest(cardList.get(i));
-            }
-            Toast.makeText(this, cardSet.getDeckName() + " flashcards added to mocktest " + mocktest.getTestName() + ".", Toast.LENGTH_SHORT).show();
 
-        } else
-            Toast.makeText(this, "Select a flash card set to turn to a mock test.", Toast.LENGTH_SHORT).show();
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Added the flashcards to current mock test")
+                    .setMessage("You have added all the flash cards in the " + cardSet.getDeckName() + " set to your mock test.")
+                    .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                    .setCancelable(true)
+                    .show();
+        } else {
+            AlertDialog.Builder builder2 = new AlertDialog.Builder(this);
+            builder2.setTitle("No card set selected!")
+                    .setMessage("Select a flash card set to add its flashcards to the mock test.")
+                    .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                    .setCancelable(true)
+                    .show();
 
+        }
     }
 
     public void openCardSet(FlashCardSet cardSet) {

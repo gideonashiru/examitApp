@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import comp3350.examit.application.Services;
+
 public class Mocktest extends StudyMaterial {
 
     private final List<MockQuestion> mockQuestionList;
@@ -12,26 +14,26 @@ public class Mocktest extends StudyMaterial {
 
 
     public Mocktest(List<MockQuestion> questionsAndAnswers, String testName) {
-
+        super();
+        setSuperVariables();
         this.mockQuestionList = questionsAndAnswers;
         this.testName = testName;
         this.testResult = -1;
     }
 
     public Mocktest(String testName) {
-        this.mockQuestionList = new ArrayList<>();
-        this.testName = testName;
-        this.testResult = -1;
-    }
-    public Mocktest(String SID ,String Username ,int type ,String testName) {
-
-        //force users to name deck
-        super(SID,Username,Username,type);
+        super();
+        setSuperVariables();
         this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
     }
 
+    private void setSuperVariables(){
+        this.setTitle(this.testName);
+        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setType(3);
+    }
     public void addTestQuestion(MockQuestion question) {
         this.mockQuestionList.add(question);
     }

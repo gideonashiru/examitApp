@@ -83,6 +83,7 @@ public class CreateFlashCardActivity extends Activity {
         builder.show();
     }
 
+    //Creates a flashcard and save it here
     private void saveFlashcard() {
         String question = questionInput.getText().toString().trim();
         String answer = answerInput.getText().toString().trim();
