@@ -29,6 +29,13 @@ public class Mocktest extends StudyMaterial {
         this.testResult = -1;
     }
 
+    public Mocktest(String SID ,String username ,int type ,String name) {
+        //force users to name deck
+        super(SID,username,name,type);
+        this.mockQuestionList = new ArrayList<>();
+        this.testName = name;
+        this.testResult = -1;
+    }
     private void setSuperVariables(){
         this.setTitle(this.testName);
         this.setOwner(Services.getCurrentUser().getUserId());
