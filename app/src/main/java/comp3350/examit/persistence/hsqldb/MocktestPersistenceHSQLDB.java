@@ -27,7 +27,6 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
-
     @Override
     public List<Mocktest> getMocktestList() {
         // Fetch all mock tests from the database
@@ -37,40 +36,41 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 "JOIN studyMaterial sm ON mts.testId = sm.materialId";
 
         try (Connection conn = connection();
-             PreparedStatement stmt = conn.prepareStatement(query);
-             ResultSet rs = stmt.executeQuery()) {
+                PreparedStatement stmt = conn.prepareStatement(query);
+                ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
+
                 String testId = rs.getString("mts.testId");
                 String testName = rs.getString("mts.testName");
                 double testResult = rs.getDouble("mts.testResult");
                 String owner = rs.getString("sm.owner");
-                Mocktest test = new Mocktest(testId, owner, 3, testName, testResult); //creates mock test
+                Mocktest test = new Mocktest(testId, owner, 3, testName, testResult); // creates mock test
 
-                //now get and add its questions
+                // now get and add its questions
                 query = "SELECT * FROM mockQuestions WHERE testId = ?";
 
                 try (Connection conn2 = connection();
-                     PreparedStatement stmt2 = conn2.prepareStatement(query)) {
+                        PreparedStatement stmt2 = conn2.prepareStatement(query)) {
 
                     stmt2.setString(1, testId); // Set the testId parameter
 
                     try (ResultSet rs2 = stmt2.executeQuery()) { // Execute the query and retrieve results
                         while (rs2.next()) {
-   // question VARCHAR(255) NOT NULL, answer VARCHAR(255) NOT NULL, userAnswer
+
                             String question = rs2.getString("question");
                             String answer = rs2.getString("answer"); // Example column
                             String userAnswer = rs2.getString("userAnswer");
 
-                            MockQuestion mQ = new MockQuestion(question, answer,userAnswer);
-
+                            MockQuestion mQ = new MockQuestion(question, answer, userAnswer);
+                            test.addTestQuestion(mQ);
                         }
                     }
                 } catch (SQLException e) {
-
+                    // idk ADD SUM HERE
                 }
 
-                mocktestList.add(test); //add created test to List of all tests
+                mocktestList.add(test); // add created test to List of all tests
             }
 
         } catch (SQLException e) {
@@ -80,20 +80,21 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         return Collections.unmodifiableList(mocktestList);
     }
 
-
     @Override
     public void insertMockTest(Mocktest test) {
         Connection conn = null;
-
         try {
             conn = connection();
             conn.setAutoCommit(false);
-            // Step 1: Insert into studyMaterial table with materialType = 1 (flashcard set)
-            String sqlStudy = "INSERT INTO studyMaterial (owner, materialType) VALUES (?, ?)";
+            // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
+            String sqlStudy = "INSERT INTO PUBLIC.studyMaterial (materialId, owner, title, materialType) " + //
+                    "VALUES (?, ?, ?, ?);";
             PreparedStatement pstStudy = conn.prepareStatement(sqlStudy, Statement.RETURN_GENERATED_KEYS);
 
-            pstStudy.setString(1, test.getOwner()); // Ensure mocktest has a getOwner() method.
-            pstStudy.setInt(2, 1); // 1 indicates flashcard set.
+            pstStudy.setString(1, test.getID());
+            pstStudy.setString(2, test.getOwner()); // Ensure mocktest has a getOwner() method.
+            pstStudy.setString(3, test.getTestName());
+            pstStudy.setInt(4, 3);
 
             int affected = pstStudy.executeUpdate();
             if (affected == 0) {
@@ -101,22 +102,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 return;
             }
 
-            int generatedId = 0;
-            try (ResultSet rs = pstStudy.getGeneratedKeys()) {
-                if (rs.next()) {
-                    generatedId = rs.getInt(1);
-                } else {
-                    conn.rollback();
-                    return;
-                }
-            }
-
             // Step 2: Insert into mocktest table with the generated ID.
             String query = "INSERT INTO mockTests (testId, testName, testResult) VALUES (?, ?,?)";
 
             PreparedStatement stmt = conn.prepareStatement(query);
 
-            stmt.setInt(1, generatedId);
+            stmt.setInt(1, test.getId());
             stmt.setString(2, test.getTestName());
             stmt.setDouble(3, test.getTestResult());
 
@@ -125,13 +116,6 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 return;
             }
             conn.commit();
-
-            // Get generated testId
-//                try (ResultSet rs = stmt.getGeneratedKeys()) {
-//                    if (rs.next()) {
-//                        test.setTestId(rs.getInt(1));
-//                    }
-//                }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -155,12 +139,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
 
     public void insertTestQuestion(MockQuestion q, Mocktest test) {
-        //GET THE TEST ID FIRST
+        // GET THE TEST ID FIRST
         int testId = -1;
         String query = "SELECT testId FROM mockTests WHERE testName = ?";
 
         try (Connection connection = connection();
-             PreparedStatement stmt = connection.prepareStatement(query)) {
+                PreparedStatement stmt = connection.prepareStatement(query)) {
 
             stmt.setString(1, test.getTestName());
 
@@ -173,27 +157,20 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             e.printStackTrace();
         }
 
-
-        query = "INSERT INTO mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";
+        query = "INSERT INTO PUBLIC.mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";
 
         try (Connection connection = connection();
-             PreparedStatement stmt = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement stmt = connection.prepareStatement(query)) {
 
             stmt.setInt(1, testId);
             stmt.setString(2, q.getQuestion());
             stmt.setString(3, q.getAnswer());
-            stmt.setString(4, q.getUserAnswer());
-            stmt.executeUpdate();
+            stmt.setString(4, q.setUserAnswer("")); // Assuming user hasn't answered yet
 
-            // Get generated questionId
-//            try (ResultSet rs = stmt.getGeneratedKeys()) {
-//                if (rs.next()) {
-//                    q.setQuestionId(rs.getInt(1));
-//                }
-//            }
-
-            // Add question to test object
-//            test.addTestQuestion(q);  IDK BRAHH
+            int rowsInserted = stmt.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println("Question inserted successfully!");
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -212,8 +189,8 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
         String query = "SELECT testName FROM mockTests";
         try (Connection connection = connection();
-             PreparedStatement stmt = connection.prepareStatement(query);
-             ResultSet rs = stmt.executeQuery()) {
+                PreparedStatement stmt = connection.prepareStatement(query);
+                ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
                 testNames.add(rs.getString("testName")); // Add test name to the list
