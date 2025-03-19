@@ -44,7 +44,7 @@
             android:id="@+id/buttonStudyGuides"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/study_guides"
+            android:text="@string/study_guidess"
             android:onClick="buttonStudyGuidesOnClick"
             android:layout_marginTop="16dp"
             android:padding="12dp"

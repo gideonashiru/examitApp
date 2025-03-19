@@ -4,36 +4,45 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import comp3350.examit.application.Services;
+
 public class Mocktest extends StudyMaterial {
 
     private final List<MockQuestion> mockQuestionList;
     private final String testName;
-
     private double testResult;
 
 
     public Mocktest(List<MockQuestion> questionsAndAnswers, String testName) {
-
+        super();
+        setSuperVariables();
         this.mockQuestionList = questionsAndAnswers;
         this.testName = testName;
         this.testResult = -1;
     }
 
     public Mocktest(String testName) {
+        super();
+        setSuperVariables();
         this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
     }
-    public Mocktest(String SID ,String Username ,int type ,String testName) {
 
+    public Mocktest(String SID ,String username ,int type ,String name) {
         //force users to name deck
-        super(SID,Username,Username,type);
+        super(SID,username,name,type);
         this.mockQuestionList = new ArrayList<>();
-        this.testName = testName;
+        this.testName = name;
         this.testResult = -1;
     }
-
-    public void addTestquestion(MockQuestion question) {
+    private void setSuperVariables(){
+        this.setTitle(this.testName);
+        this.setOwner("stubOwner");
+//        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setType(3);
+    }
+    public void addTestQuestion(MockQuestion question) {
         this.mockQuestionList.add(question);
     }
 

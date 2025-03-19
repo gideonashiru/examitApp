@@ -27,7 +27,9 @@
                 android:textStyle="bold" />
 
             <!-- Create Flashcard Button -->
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:textColor="@color/md_theme_primaryContainer"
                 android:id="@+id/btnCreateFlashcard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,7 +67,9 @@
                 android:weightSum="2">
 
                 <!-- View Flashcard Button -->
-                <Button
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Widget.Material3.Button.ElevatedButton"
+                    android:textColor="@color/md_theme_primaryContainer"
                     android:id="@+id/btnViewFlashcard"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -76,7 +80,9 @@
                     android:text="Open Flashcard Set" />
 
                 <!-- Delete Flashcard Set Button -->
-                <Button
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Widget.Material3.Button.ElevatedButton"
+                    android:textColor="@color/md_theme_primaryContainer"
                     android:id="@+id/deleteSet"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -96,14 +102,13 @@
             android:orientation="vertical">
 
             <!-- Layout 2 content -->
-
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:textColor="@color/md_theme_primary"
                 android:id="@+id/cardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="10dp"
-                android:backgroundTint="?attr/colorSecondaryContainer"
-                android:textColor="?attr/colorOnSecondaryContainer"
                 android:padding="10dp"
                 android:shadowDx="2"
                 android:shadowDy="2"
@@ -139,7 +144,9 @@
                 android:layout_gravity="bottom"
                 android:orientation="horizontal">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Widget.Material3.Button.ElevatedButton"
+                    android:textColor="@color/md_theme_primaryContainer"
                     android:id="@+id/deleteCard"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
@@ -148,7 +155,9 @@
                     android:backgroundTint="?attr/colorPrimary"
                     android:text="Delete Flashcard" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
+                    style="@style/Widget.Material3.Button.ElevatedButton"
+                    android:textColor="@color/md_theme_primaryContainer"
                     android:id="@+id/editCard"
                     android:layout_width="0dp"
                     android:layout_height="48dp"

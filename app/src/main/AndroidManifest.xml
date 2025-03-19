@@ -9,7 +9,7 @@
 
         <!-- Launcher Activity: HomePageActivity -->
         <activity
-            android:name="comp3350.examit.presentation.HomePageActivity"
+            android:name="comp3350.examit.presentation.HomeActivity"
             android:label="@string/title_activity_home_page"
             android:exported="true">
             <intent-filter>
@@ -38,14 +38,14 @@
 
 
 <!--         HomeActivity: The page to navigate to after a successful sign-up -->
-        <activity
-            android:name="comp3350.examit.presentation.HomeActivity"
-            android:label="@string/app_name">
-            <!-- Specify the parent activity for up-navigation -->
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="comp3350.examit.presentation.SignUpActivity" />
-        </activity>
+<!--        <activity-->
+<!--            android:name="comp3350.examit.presentation.HomeActivity"-->
+<!--            android:label="@string/app_name">-->
+<!--            &lt;!&ndash; Specify the parent activity for up-navigation &ndash;&gt;-->
+<!--            <meta-data-->
+<!--                android:name="android.support.PARENT_ACTIVITY"-->
+<!--                android:value="comp3350.examit.presentation.SignUpActivity" />-->
+<!--        </activity>-->
 <!--        FOLDER ACTIVITY-->
         <activity
             android:name="comp3350.examit.presentation.FolderActivity"
@@ -108,6 +108,22 @@
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="comp3350.examit.presentation.CreateStudyGuideActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.StudyGuideListActivity"
+            android:label="Examit: Study Guides">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomeActivity"/>
+        </activity>
+
+        <activity
+            android:name="comp3350.examit.presentation.ViewStudyGuideActivity"
+            android:label="Examit: Study Guide Details">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.StudyGuideListActivity"/>
         </activity>
 
     </application>
