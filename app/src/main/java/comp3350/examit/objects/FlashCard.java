@@ -21,6 +21,11 @@ public class FlashCard {
         this.answer = answer;
     }
 
+    public FlashCard(String question, String answer) {
+        this.question = question;
+        this.answer = answer;
+    }
+
     // Getters and setters
     public int getFlashcardId() {
         return flashcardId;

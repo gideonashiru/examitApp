@@ -12,29 +12,31 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         this.dbPath = dbPath;
     }
 
-    // Establish connection
+    // Establish connection to the HSQLDB database.
     private Connection connection() throws SQLException {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
-    // Convert a ResultSet row into a StudyMaterial object.
-    // Here i convert the auto-generated int materialId to a String (to match the StudyMaterial constructor).
+    /**
+     * Converts a ResultSet row into a StudyMaterial object.
+     * Since the materialId is stored as a VARCHAR in the DB, we use rs.getString.
+     */
     private StudyMaterial studyMaterialFromResultSet(final ResultSet rs) throws SQLException {
+        // Retrieve materialId as a String
         String materialId = rs.getString("materialId");
+        // Get owner ID from studyMaterial table; then, look up the username from the users table.
         String ownerId = rs.getString("owner");
         String owner = "";
         String sql = "SELECT username FROM users WHERE userId = ?";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
             pst.setString(1, ownerId);
-            try(ResultSet userQuery = pst.executeQuery()){
+            try (ResultSet userQuery = pst.executeQuery()){
                 if(userQuery.next()){
                     owner = userQuery.getString("username");
                 }
             }
-            }
-
-
+        }
         int materialType = rs.getInt("materialType");
         String title = rs.getString("title");
         return new StudyMaterial(materialId, owner, title, materialType);
@@ -58,21 +60,17 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
 
     @Override
     public boolean insertStudyMaterial(StudyMaterial material) {
-        // Insert only common fields.
-        String sql = "INSERT INTO studyMaterial (owner, materialType) VALUES (?, ?)";
+        // Since the materialId is generated in the code (using UUID) and stored in the object,
+        // we simply insert it as a string.
+        String sql = "INSERT INTO studyMaterial (materialId, owner, title, materialType) VALUES (?, ?, ?, ?)";
         try (Connection conn = connection();
-             PreparedStatement pst = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            pst.setString(1, material.getOwner());
-            pst.setInt(2, material.getType());
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, material.getID());
+            pst.setString(2, material.getOwner());
+            pst.setString(3, material.getTitle());
+            pst.setInt(4, material.getType());
             int affected = pst.executeUpdate();
-            if(affected == 0) return false;
-            // Optionally, update material's ID if needed:
-            try(ResultSet rs = pst.getGeneratedKeys()){
-                if(rs.next()){
-                    // material.setID(String.valueOf(rs.getInt(1)));
-                }
-            }
-            return true;
+            return affected > 0;
         } catch(SQLException e) {
             e.printStackTrace();
             return false;
@@ -81,12 +79,14 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
 
     @Override
     public boolean updateStudyMaterial(StudyMaterial material) {
-        String sql = "UPDATE studyMaterial SET owner = ?, materialType = ? WHERE materialId = ?";
+        // Update using the materialId as a String.
+        String sql = "UPDATE studyMaterial SET owner = ?, title = ?, materialType = ? WHERE materialId = ?";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
             pst.setString(1, material.getOwner());
-            pst.setInt(2, material.getType());
-            pst.setInt(3, Integer.parseInt(material.getID()));
+            pst.setString(2, material.getTitle());
+            pst.setInt(3, material.getType());
+            pst.setString(4, material.getID());
             int affected = pst.executeUpdate();
             return affected > 0;
         } catch(SQLException e) {
@@ -97,10 +97,11 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
 
     @Override
     public boolean deleteStudyMaterial(StudyMaterial material) {
+        // Delete using the materialId as a String.
         String sql = "DELETE FROM studyMaterial WHERE materialId = ?";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setInt(1, Integer.parseInt(material.getID()));
+            pst.setString(1, material.getID());
             int affected = pst.executeUpdate();
             return affected > 0;
         } catch(SQLException e) {
