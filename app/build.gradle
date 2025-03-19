@@ -25,6 +25,9 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.google.firebase:firebase-crashlytics-buildtools:3.0.3'
+    implementation 'androidx.test:core:1.6.1'
+    implementation 'androidx.test.espresso:espresso-contrib:3.6.1'
+    implementation 'androidx.test.ext:junit:1.2.1'
     testImplementation 'junit:junit:4.13.2'
     implementation 'androidx.appcompat:appcompat:1.0.0'
     implementation 'io.noties.markwon:core:4.6.2'

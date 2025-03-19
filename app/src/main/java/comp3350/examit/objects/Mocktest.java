@@ -38,7 +38,8 @@ public class Mocktest extends StudyMaterial {
     }
     private void setSuperVariables(){
         this.setTitle(this.testName);
-        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setOwner("stubOwner");
+//        this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(3);
     }
     public void addTestQuestion(MockQuestion question) {
