@@ -29,16 +29,17 @@ public class Mocktest extends StudyMaterial {
         this.testResult = -1;
     }
 
-    public Mocktest(String SID ,String username ,int type ,String name) {
+    public Mocktest(String SID ,String owner ,int type ,String name, double testResult) {
         //force users to name deck
-        super(SID,username,name,type);
+        super(SID,owner,name,type);
         this.mockQuestionList = new ArrayList<>();
         this.testName = name;
-        this.testResult = -1;
+        this.testResult = testResult;
     }
     private void setSuperVariables(){
         this.setTitle(this.testName);
-        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setOwner("stubOwner");
+//        this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(3);
     }
     public void addTestQuestion(MockQuestion question) {

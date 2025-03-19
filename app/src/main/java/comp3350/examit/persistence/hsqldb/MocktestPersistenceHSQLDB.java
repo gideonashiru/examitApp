@@ -33,7 +33,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         // Fetch all mock tests from the database
 
         List<Mocktest> mocktestList = new ArrayList<>();
-        String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.owner FROM mockTests mts " +
+        String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.materialId, sm.owner FROM mockTests mts " +
                 "JOIN studyMaterial sm ON mts.testId = sm.materialId";
 
         try (Connection conn = connection();
@@ -41,12 +41,36 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
              ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
-                int testId = rs.getInt("testId");
-                String testName = rs.getString("testName");
-                double testResult = rs.getDouble("testResult");
+                String testId = rs.getString("mts.testId");
+                String testName = rs.getString("mts.testName");
+                double testResult = rs.getDouble("mts.testResult");
+                String owner = rs.getString("sm.owner");
+                Mocktest test = new Mocktest(testId, owner, 3, testName, testResult); //creates mock test
 
-                Mocktest test = new Mocktest(testName);
-                mocktestList.add(test);
+                //now get and add its questions
+                query = "SELECT * FROM mockQuestions WHERE testId = ?";
+
+                try (Connection conn2 = connection();
+                     PreparedStatement stmt2 = conn2.prepareStatement(query)) {
+
+                    stmt2.setString(1, testId); // Set the testId parameter
+
+                    try (ResultSet rs2 = stmt2.executeQuery()) { // Execute the query and retrieve results
+                        while (rs2.next()) {
+   // question VARCHAR(255) NOT NULL, answer VARCHAR(255) NOT NULL, userAnswer
+                            String question = rs2.getString("question");
+                            String answer = rs2.getString("answer"); // Example column
+                            String userAnswer = rs2.getString("userAnswer");
+
+                            MockQuestion mQ = new MockQuestion(question, answer,userAnswer);
+
+                        }
+                    }
+                } catch (SQLException e) {
+
+                }
+
+                mocktestList.add(test); //add created test to List of all tests
             }
 
         } catch (SQLException e) {
@@ -148,7 +172,6 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
 
 
         query = "INSERT INTO mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";

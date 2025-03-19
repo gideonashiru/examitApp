@@ -36,8 +36,9 @@ public class FlashCardSet extends StudyMaterial {
     }
     private void setSuperVariables(){
         this.setTitle(this.deckName);
-        this.setOwner(Services.getCurrentUser().getUserId());
-        this.setType(3);
+        this.setOwner("stubOwner");
+//        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setType(1);
     }
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);

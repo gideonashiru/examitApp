@@ -3,7 +3,6 @@ package comp3350.examit.presentation;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -32,7 +31,7 @@ public class MocktestActivity extends Activity {
     private ListView testsList;
     private Button btnCreatetest, btnTaketest;
     private MocktestPersistence mocktestsStub;
-    private List<Mocktest> testQuestionList;
+    private List<Mocktest> mocktestList;
     private ArrayAdapter<Mocktest> testArrayAdapter;
     private ViewFlipper flipview;
     private LinearLayout testHomelayout,takeTestLayout;
@@ -60,10 +59,10 @@ public class MocktestActivity extends Activity {
 
         //get user mock tests
         mocktestsStub = Services.getMtPersistence();
-        testQuestionList = mocktestsStub.getMocktestList();
+        mocktestList = mocktestsStub.getMocktestList();
 
         //load the display for the lists of mock tests
-        testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_activated_2, android.R.id.text1, testQuestionList) {
+        testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_activated_2, android.R.id.text1, mocktestList) {
             @SuppressLint("SetTextI18n")
             @NonNull
             @Override
@@ -73,14 +72,14 @@ public class MocktestActivity extends Activity {
 
                 // Set the test name (text1)
                 TextView text1 = view.findViewById(android.R.id.text1);
-                text1.setText(testQuestionList.get(position).getTestName());
+                text1.setText(mocktestList.get(position).getTestName());
 
                 // Get the latest test result
                 String testResult = "";
-                if (testQuestionList.get(position).getTestResult() == -1)
+                if (mocktestList.get(position).getTestResult() == -1)
                     testResult = "Not taken test yet";
                 else
-                    testResult = Double.toString(testQuestionList.get(position).getTestResult()) + "%";
+                    testResult = Double.toString(mocktestList.get(position).getTestResult()) + "%";
 
                 // Set the test result (text2)
                 TextView text2 = view.findViewById(android.R.id.text2);
@@ -100,7 +99,7 @@ public class MocktestActivity extends Activity {
         //User chooses a flashcard set they want to either add to or look at it's contents
         testsList.setOnItemClickListener((parent, view, position, id) -> {
 
-            test.set(testQuestionList.get(position));
+            test.set(mocktestList.get(position));
             Toast.makeText(this, "Selected: " + test.get().getTestName(), Toast.LENGTH_SHORT).show();
 
         });
@@ -225,7 +224,7 @@ public class MocktestActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        testQuestionList = mocktestsStub.getMocktestList();
+        mocktestList = mocktestsStub.getMocktestList();
         testArrayAdapter.notifyDataSetChanged();
     }
 }
