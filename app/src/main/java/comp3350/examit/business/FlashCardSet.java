@@ -28,10 +28,10 @@ public class FlashCardSet extends StudyMaterial {
         this.deckNumber = deckNumber;
         deckNumber++;
     }
-    public FlashCardSet(String SID ,String Username ,int type ,String name) {
+    public FlashCardSet(String SID ,String username ,int type ,String name) {
 
         //force users to name deck
-        super(SID,Username,name,type);
+        super(SID,username,name,type);
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
         this.deckNumber = deckNumber;

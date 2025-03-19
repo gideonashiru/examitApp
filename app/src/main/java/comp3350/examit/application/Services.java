@@ -7,6 +7,7 @@ import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.MocktestPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
@@ -20,6 +21,7 @@ public class Services {
     private static UserPersistence userPersistence = null;
     private static MocktestPersistence mocktestPersistence = null;
     private static User CurrentUser = null ;
+
     public static synchronized FlashCardPersistence getFlashCardPersistence() {
         if (flashCardPersistence == null)
             flashCardPersistence = new FlashCardPersistenceStub();
@@ -53,6 +55,13 @@ public class Services {
         return studyMaterialPersistence;
     }
 
+    public static synchronized MocktestPersistence getMtPersistence() {
+
+        if (mocktestPersistence == null) {
+            mocktestPersistence = new MocktestPersistenceHSQLDB(Main.getDBPathName());
+        }
+        return mocktestPersistence;
+    }
     public static synchronized MocktestPersistence getMocktestPersistence() {
 
         if (mocktestPersistence == null) {

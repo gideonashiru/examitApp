@@ -63,10 +63,10 @@ public class CreateMocktestActivity extends Activity {
 
         //gets user flashcards
         flashcards = Services.getFlashCardPersistence();
-        flashCardSets = flashcards.getFlashCardsSets();
+        flashCardSets = flashcards.getFlashCardSets();
 
         //get user mocktests
-        mocktestsStub = Services.getMocktestPersistence();
+        mocktestsStub = Services.getMtPersistence();
 
 
         //get mock test name from user
@@ -175,7 +175,7 @@ public class CreateMocktestActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        flashCardSets = flashcards.getFlashCardsSets();
+        flashCardSets = flashcards.getFlashCardSets();
         cardSetArrayAdapter.notifyDataSetChanged();
     }
 

@@ -8,7 +8,6 @@ public class Mocktest extends StudyMaterial {
 
     private final List<MockQuestion> mockQuestionList;
     private final String testName;
-
     private double testResult;
 
 
@@ -33,7 +32,7 @@ public class Mocktest extends StudyMaterial {
         this.testResult = -1;
     }
 
-    public void addTestquestion(MockQuestion question) {
+    public void addTestQuestion(MockQuestion question) {
         this.mockQuestionList.add(question);
     }
 
