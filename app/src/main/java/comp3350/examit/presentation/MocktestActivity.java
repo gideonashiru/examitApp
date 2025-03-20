@@ -1,7 +1,6 @@
 package comp3350.examit.presentation;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -13,206 +12,148 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ViewFlipper;
-
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
-import comp3350.examit.application.Services;
+import comp3350.examit.business.MockTestManager;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.MockQuestion;
-import comp3350.examit.persistence.MocktestPersistence;
 
-public class MocktestActivity extends Activity {
+public class MocktestActivity extends AppCompatActivity {
 
     private ListView testsList;
-    private Button btnCreatetest, btnTaketest;
-    private MocktestPersistence mocktestsStub;
     private List<Mocktest> mocktestList;
     private ArrayAdapter<Mocktest> testArrayAdapter;
-    private ViewFlipper flipview;
-    private LinearLayout testHomelayout,takeTestLayout;
-
-
+    private LinearLayout testHomelayout, takeTestLayout;
+    private MockTestManager mocktestManager;
+    private Mocktest selectedTest = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mocktest_layout);
 
-        //initialize variables
-        btnTaketest = findViewById(R.id.btnTakeMocktest);
-        btnCreatetest = findViewById(R.id.btnCreateMocktest);
-        testsList = findViewById(R.id.mocktests);
+        mocktestManager = new MockTestManager(this);
+        mocktestList = mocktestManager.getMocktests();
 
-        flipview = findViewById(R.id.viewFlipper);
+        Button btnTaketest = findViewById(R.id.btnTakeMocktest);
+        Button btnCreatetest = findViewById(R.id.btnCreateMocktest);
+        testsList = findViewById(R.id.mocktests);
         testHomelayout = findViewById(R.id.seeAlltests);
         takeTestLayout = findViewById(R.id.takeAtest);
 
-        //set layout
         testHomelayout.setVisibility(View.VISIBLE);
         takeTestLayout.setVisibility(View.GONE);
 
-        //get user mock tests
-        mocktestsStub = Services.getMtPersistence();
-        mocktestList = mocktestsStub.getMocktestList();
+        setupTestListView();
 
-        //load the display for the lists of mock tests
+        btnTaketest.setOnClickListener(v -> takeTest(selectedTest));
+        btnCreatetest.setOnClickListener(v -> createTest());
+    }
+
+    private void setupTestListView() {
         testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_activated_2, android.R.id.text1, mocktestList) {
             @SuppressLint("SetTextI18n")
             @NonNull
             @Override
             public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                // Reuse or create new view
                 View view = super.getView(position, convertView, parent);
-
-                // Set the test name (text1)
                 TextView text1 = view.findViewById(android.R.id.text1);
-                text1.setText(mocktestList.get(position).getTestName());
-
-                // Get the latest test result
-                String testResult = "";
-                if (mocktestList.get(position).getTestResult() == -1)
-                    testResult = "Not taken test yet";
-                else
-                    testResult = Double.toString(mocktestList.get(position).getTestResult()) + "%";
-
-                // Set the test result (text2)
                 TextView text2 = view.findViewById(android.R.id.text2);
-                text2.setText("Latest test result: " + testResult);
 
-                // Return the view with both text1 and text2 populated
+                Mocktest test = mocktestList.get(position);
+                text1.setText(test.getTestName());
+                text2.setText("Latest test result: " + (test.getTestResult() == -1 ? "Not taken yet" : test.getTestResult() + "%"));
+
                 return view;
             }
         };
-
-        //display here
         testsList.setAdapter(testArrayAdapter);
         testsList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
-        AtomicReference<Mocktest> test = new AtomicReference<>();
-
-        //User chooses a flashcard set they want to either add to or look at it's contents
         testsList.setOnItemClickListener((parent, view, position, id) -> {
-
-            test.set(mocktestList.get(position));
-            Toast.makeText(this, "Selected: " + test.get().getTestName(), Toast.LENGTH_SHORT).show();
-
+            selectedTest = mocktestList.get(position);
+            Toast.makeText(this, "Selected: " + selectedTest.getTestName(), Toast.LENGTH_SHORT).show();
         });
-
-
-        btnTaketest.setOnClickListener(v -> takeTest(test.get()));
-        btnCreatetest.setOnClickListener(v -> createTest());
     }
 
     private void takeTest(Mocktest test) {
+        if (test == null) {
+            Toast.makeText(this, "Please select a test first", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        TextView testName = findViewById(R.id.testName);
+        testHomelayout.setVisibility(View.GONE);
+        takeTestLayout.setVisibility(View.VISIBLE);
+
+        TextView testNameView = findViewById(R.id.testName);
+        ListView testListview = findViewById(R.id.tests);
         Button submit = findViewById(R.id.btnSubmitTest);
 
-        if (test != null) {
+        testNameView.setText(test.getTestName());
+        List<MockQuestion> questions = mocktestManager.getMocktestQuestions(test);
 
-            testHomelayout.setVisibility(View.GONE);
-            takeTestLayout.setVisibility(View.VISIBLE);
+        ArrayAdapter<MockQuestion> testQuestionArrayAdapter = new ArrayAdapter<MockQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                ((TextView) view.findViewById(android.R.id.text1)).setText(questions.get(position).getQuestion());
+                return view;
+            }
+        };
+        testListview.setAdapter(testQuestionArrayAdapter);
+        testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
-            testName.setText(test.getTestName());
-            List<MockQuestion> questions = test.getMocktestQuestions();
+        testListview.setOnItemClickListener((parent, view, position, id) -> askQuestion(questions.get(position), test, position));
 
+        submit.setOnClickListener(v -> submitTest(test, questions));
+    }
 
-            //display the questions and traverse though them
-            ArrayAdapter<MockQuestion>  testQuestionArrayAdapter = new ArrayAdapter<MockQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
-                @NonNull
-                @Override
-                public View getView(int position, View convertView, @NonNull ViewGroup parent) {
-                    View view = super.getView(position, convertView, parent);
+    private void askQuestion(MockQuestion question, Mocktest test, int position) {
+        List<String> choices = mocktestManager.getSubstituteAnswers(test, position);
+        final int[] selectedChoice = {-1};
 
-                    TextView cardQuestion = view.findViewById(android.R.id.text1);
-                    cardQuestion.setText(questions.get(position).getQuestion());
-                    return view;
-                }
-            };
-
-            ListView testListview = findViewById(R.id.tests);
-            testListview.setAdapter(testQuestionArrayAdapter);
-            testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
-            //ANSWERING EACH QUESTION WHEN CLICKED
-            testListview.setOnItemClickListener((parent, view, position, id) -> {
-
-                MockQuestion currentQuestion = questions.get(position);
-                List<String> choices = test.getSubstituteAnswers(position );
-
-                // Track the selected item
-                final int[] selectedChoice = {-1};
-
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle(currentQuestion.getQuestion());
-
-                builder.setSingleChoiceItems(choices.toArray(new String[0]), -1, (dialog, which) -> {
-                    // Track the user's selection
-                    selectedChoice[0] = which;
-                    System.out.println("- answer | user chose  - " + choices.get(which));
-                });
-
-                builder.setPositiveButton("Submit", (dialog, which) -> {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(question.getQuestion())
+                .setSingleChoiceItems(choices.toArray(new String[0]), -1, (dialog, which) -> selectedChoice[0] = which)
+                .setPositiveButton("Submit", (dialog, which) -> {
                     if (selectedChoice[0] != -1) {
-
-                        System.out.println("user submitted - " + choices.get(selectedChoice[0]));
-
-                        currentQuestion.setUserAnswer(choices.get(selectedChoice[0]));
-
+                        question.setUserAnswer(choices.get(selectedChoice[0]));
                     } else {
-                        System.out.println("No answer selected");
                         Toast.makeText(this, "Select a choice to submit!", Toast.LENGTH_SHORT).show();
                     }
                     dialog.dismiss();
-                });
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.cancel())
+                .setCancelable(false)
+                .show();
+    }
 
-                builder.setNegativeButton("Cancel", (dialog, which) -> {
-                    dialog.cancel();
-                });
+    private void submitTest(Mocktest test, List<MockQuestion> questions) {
+        testHomelayout.setVisibility(View.VISIBLE);
+        takeTestLayout.setVisibility(View.GONE);
 
-                builder.setCancelable(false);
-                builder.show();
-            });
-
-
-            //WHEN SUBMIT IS CLICKED
-            submit.setOnClickListener(v -> {
-
-                testHomelayout.setVisibility(View.VISIBLE);
-                takeTestLayout.setVisibility(View.GONE);
-
-                int grade =  test.gradeQuestions(questions);
-                test.calculateTestResult(grade, questions.size());
-                AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                builder.setTitle("Test result")
-                        .setMessage("Your got "+grade+" out of "+questions.size() +" correct.")
-                        .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
-                        .setCancelable(false)
-                        .show();
-            });
-
-
-
-        }//if statement end
-
+        int grade = mocktestManager.gradeQuestions(questions);
+        mocktestManager.calculateTestResult(test, grade, questions.size());
         testArrayAdapter.notifyDataSetChanged();
 
+        new AlertDialog.Builder(this)
+                .setTitle("Test result")
+                .setMessage("You got " + grade + " out of " + questions.size() + " correct.")
+                .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .setCancelable(false)
+                .show();
     }
 
     private void createTest() {
-        Intent intent = new Intent(this, CreateMocktestActivity.class);
-        startActivity(intent);
+        startActivity(new Intent(this, CreateMocktestActivity.class));
     }
 
     @Override
     public void onBackPressed() {
-
         if (takeTestLayout.getVisibility() == View.VISIBLE) {
             testHomelayout.setVisibility(View.VISIBLE);
             takeTestLayout.setVisibility(View.GONE);
@@ -224,7 +165,16 @@ public class MocktestActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        mocktestList = mocktestsStub.getMocktestList();
+        mocktestList = mocktestManager.getMocktests();
         testArrayAdapter.notifyDataSetChanged();
     }
 }
+//AlertDialog.Builder builder1 = new AlertDialog.Builder(CreateMocktestActivity.this);
+//                    builder1.setTitle("Error regarding mock test name")
+//                            .setMessage("No input was provided.")
+//                            .setPositiveButton("OK", (dialog1, which1) -> {
+//        dialog1.dismiss(); // Dismiss the error dialog first
+//onBackPressed();   // THEN go back only after user acknowledges the error
+//                            })
+//                                    .setCancelable(false)
+//                            .show();

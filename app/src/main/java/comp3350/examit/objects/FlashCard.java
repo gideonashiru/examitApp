@@ -14,7 +14,6 @@ public class FlashCard {
         this.answer = answer;
     }
 
-
     // getters
     public String getQuestion() {
         return question;
@@ -25,10 +24,7 @@ public class FlashCard {
     }
 
     // setters
-    public void EditQuestion(String question, String answer) {
-        this.question = question;
-        this.answer = answer;
-    }
+    public void setQuestion(String question) {  this.question = question;   }
 
     public void setAnswer(String answer) {
         this.answer = answer;

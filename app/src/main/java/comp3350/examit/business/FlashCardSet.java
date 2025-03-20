@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.StudyMaterial;
 
@@ -37,7 +36,7 @@ public class FlashCardSet extends StudyMaterial {
     private void setSuperVariables(){
         this.setTitle(this.deckName);
         this.setOwner("stubOwner");
-//        this.setOwner(Services.getCurrentUser().getUserId());
+//   temporary       this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(1);
     }
     public void addFlashcard(FlashCard flashcard) {

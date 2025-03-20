@@ -23,20 +23,21 @@ public class FlashCardManager {
     }
 
     //for activity create flashcard activity
-    public boolean createFlashcardSet(String newCardsetName) {
-        if (newCardsetName.isEmpty()) {
+    public boolean createFlashcardSet(String newSetName) {
+
+        boolean result = false;
+
+        if (newSetName.isEmpty()) {
             showToast("Card set name cannot be empty!");
-            return false;
+        } else if (allFlashcards.isSetNameValid(newSetName)) {
+            allFlashcards.insertCardSet(new FlashCardSet(newSetName));
+            showToast("Your flashcard '" + newSetName + "' is created!");
+            result = true;
+        } else {
+            showToast("You already have a flashcard named '" + newSetName + "', please choose another name!");
         }
 
-        if (allFlashcards.isSetNameValid(newCardsetName)) {
-            allFlashcards.insertCardSet(new FlashCardSet(newCardsetName));
-            showToast("Your flashcard '" + newCardsetName + "' is created!");
-            return true;
-        } else {
-            showToast("You already have a flashcard named '" + newCardsetName + "', please choose another name!");
-            return false;
-        }
+     return result;
     }
 
     public boolean saveFlashcard(String question, String answer, int selectedPosition, List<FlashCardSet> flashcardSets) {
@@ -62,10 +63,6 @@ public class FlashCardManager {
             cardSet.removeFlashcard(card);
     }
 
-    public void editFlashCard(FlashCard card, String newQuestion, String newAnswer) {
-            card.EditQuestion(newQuestion, newAnswer);
-    }
-
     public void renameDeck(FlashCardSet cardSet, String newDeckName) {
         if (cardSet != null && !newDeckName.isEmpty()) {
             cardSet.editDeckName(newDeckName);
@@ -75,4 +72,10 @@ public class FlashCardManager {
     private void showToast(String message) {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
     }
+
+    public void editFlashCard(FlashCard card, String question, String answer){
+        card.setQuestion(question);
+        card.setAnswer(answer);
+    }
+
 }

@@ -12,6 +12,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
@@ -19,7 +20,7 @@ import comp3350.examit.R;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 
-public class CreateFlashCardActivity extends Activity {
+public class CreateFlashCardActivity extends AppCompatActivity {
 
     private EditText questionInput, answerInput;
     private ListView flashcardSetList;
@@ -72,8 +73,8 @@ public class CreateFlashCardActivity extends Activity {
         builder.setView(input);
 
         builder.setPositiveButton("OK", (dialog, which) -> {
-            String newCardsetName = input.getText().toString().trim();
-            if (flashCardManager.createFlashcardSet(newCardsetName)) {
+            String newSetName = input.getText().toString().trim();
+            if (flashCardManager.createFlashcardSet(newSetName)) {
                 flashcardSets = flashCardManager.getFlashCardSets();
                 flashCardSetArrayAdapter.notifyDataSetChanged();
             }

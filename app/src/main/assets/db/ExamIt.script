@@ -19,14 +19,11 @@ SET FILES SCALE 32
 SET SCHEMA PUBLIC
 INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174000', 'Alice', 'alice@example.com', '7a61c1e621acf517fefd69cfed471b1381e2398fe2337cdc145d1e8db37e3281', 'Student')
 INSERT INTO users VALUES('123e4567-e89b-12d3-a456-426614174001', 'Bob', 'bob@example.com', 'c7ce470488f26fcf23b4e1ff1e584f9a6b9501a66ba8f965d9f325444d2c4516', 'Teacher')
-INSERT INTO studyMaterial VALUES('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '123e4567-e89b-12d3-a456-426614174001', 'Biology Flashcards', 1)
-INSERT INTO studyMaterial VALUES('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '123e4567-e89b-12d3-a456-426614174000', 'Biology Study Guide', 2)
-INSERT INTO studyMaterial VALUES('cccccccc-cccc-cccc-cccc-cccccccccccc', '123e4567-e89b-12d3-a456-426614174001', 'Biology Mock Test', 3)
-INSERT INTO flashCardSets VALUES('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Biology Deck')
-INSERT INTO flashcards VALUES (0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'What is the powerhouse of the cell?', 'Mitochondria');
-INSERT INTO flashcards VALUES (1, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'What is the basic unit of life?', 'Cell')
-INSERT INTO studyGuides VALUES(0, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Biology Study Guide', 'This guide explains basic biological concepts.')
-INSERT INTO mockTests VALUES(0, 'cccccccc-cccc-cccc-cccc-cccccccccccc', 'Biology Practice Test')
-INSERT INTO materialTags VALUES(0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'biology')
-INSERT INTO materialTags VALUES(1, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'study')
-
+INSERT INTO studyMaterial VALUES ('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'user-001', 'Guide to SQL', 3);
+INSERT INTO studyMaterial  VALUES ('2b3c4d5e-6789-01ab-cdef-2345678901bc', 'user-002', 'Advanced SQL', 3);
+INSERT INTO mockTests  VALUES ('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'SQL Proficiency Test', 85.5);
+INSERT INTO mockTests VALUES ('2b3c4d5e-6789-01ab-cdef-2345678901bc', 'DSA Exam', 92.0);
+INSERT INTO mockQuestions  VALUES ('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'What does SELECT * do?', 'Retrieves all columns from a table.', NULL);
+INSERT INTO mockQuestions  VALUES ('2b3c4d5e-6789-01ab-cdef-2345678901bc', 'What is Big O notation?', 'Describes the efficiency of an algorithm.', 'O(n)');
+INSERT INTO materialTags  VALUES ('1a2b3c4d-5678-90ab-cdef-1234567890ab', 'SQL');
+INSERT INTO materialTags VALUES ('2b3c4d5e-6789-01ab-cdef-2345678901bc', 'Database');

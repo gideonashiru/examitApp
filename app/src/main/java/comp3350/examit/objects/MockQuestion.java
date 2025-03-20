@@ -25,10 +25,9 @@ public class MockQuestion {
     public boolean checkAnswer(){
         return this.userAnswer.equals(this.answer);
     }
-    protected MockQuestion cloneMockQuestion() {
+    public MockQuestion cloneMockQuestion() {
         return  new MockQuestion(this.question,this.answer, this.userAnswer);
     }
-
     public void resetUserAnswer(){this.userAnswer = "";}
     public String getQuestion(){return this.question;}
     public String getAnswer(){return this.answer;}

@@ -19,6 +19,7 @@ import android.widget.Toast;
 import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
@@ -30,10 +31,9 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
 
 
-public class FlashCardActivity extends Activity {
+public class FlashCardActivity extends AppCompatActivity {
 
     private List<FlashCardSet> listOfCardSets;
-    private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
     private Button btndeleteFlashcard, btnEditFlashcard, btndeckName ;
     private LinearLayout homeLayout, viewCardLayout;

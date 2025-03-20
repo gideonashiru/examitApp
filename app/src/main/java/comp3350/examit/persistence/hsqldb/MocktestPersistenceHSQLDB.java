@@ -30,7 +30,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     @Override
     public List<Mocktest> getMocktestList() {
         // Fetch all mock tests from the database
-
+        System.out.println("started but was empty");
         List<Mocktest> mocktestList = new ArrayList<>();
         String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.materialId, sm.owner FROM mockTests mts " +
                 "JOIN studyMaterial sm ON mts.testId = sm.materialId";
@@ -50,8 +50,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 // now get and add its questions
                 query = "SELECT * FROM mockQuestions WHERE testId = ?";
 
-                try (Connection conn2 = connection();
-                        PreparedStatement stmt2 = conn2.prepareStatement(query)) {
+                try ( PreparedStatement stmt2 = conn.prepareStatement(query)) {
 
                     stmt2.setString(1, testId); // Set the testId parameter
 
@@ -81,7 +80,11 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
 
     @Override
+    //For inserting new mock tests into DB
     public void insertMockTest(Mocktest test) {
+
+        System.out.println("came here");
+
         Connection conn = null;
         try {
             conn = connection();
@@ -101,6 +104,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 conn.rollback();
                 return;
             }
+            System.out.println("inserting to study material worked id -"+ test.getID()+" owner- "+ test.getOwner()+" name- " +test.getTestName()+" " );
 
             // Step 2: Insert into mocktest table with the generated ID.
             String query = "INSERT INTO mockTests (testId, testName, testResult) VALUES (?, ?,?)";
@@ -114,17 +118,47 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             if (stmt.executeUpdate() == 0) {
                 conn.rollback();
                 return;
+            }else
+                System.out.println("inserting to mock test worked id -"+ test.getID()+" result- "+ test.getTestResult()+" name- " +test.getTestName()+" " );
+
+            //Step 3: insert into mock questions table
+            List<MockQuestion> questions = test.getMocktestQuestions();
+
+            for (int i = 0; i < questions.size() ; i++) {
+
+                query = "INSERT INTO PUBLIC.mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";
+
+                try ( PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+
+                    preparedStatement.setString(1, test.getID());
+                    preparedStatement.setString(2, questions.get(i).getQuestion());
+                    preparedStatement.setString(3, questions.get(i).getAnswer());
+                    preparedStatement.setString(4, questions.get(i).getUserAnswer()); // Assuming user hasn't answered yet
+
+                    int rowsInserted = preparedStatement.executeUpdate();
+                    if (rowsInserted > 0) {
+                        System.out.println("each question inserted - "+questions.get(i).getQuestion()+" Question inserted successfully!");
+                    }
+
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                }
             }
+
+
+            //COMMITING QUERIES HERE!!
             conn.commit();
 
         } catch (SQLException e) {
             e.printStackTrace();
+
             try {
                 if (conn != null)
                     conn.rollback();
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
+
         } finally {
             if (conn != null) {
                 try {
@@ -138,19 +172,19 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
     }
 
+    //For inserting single questions into already existing mock tests
     public void insertTestQuestion(MockQuestion q, Mocktest test) {
         // GET THE TEST ID FIRST
-        int testId = -1;
+        String testId = "";
         String query = "SELECT testId FROM mockTests WHERE testName = ?";
 
         try (Connection connection = connection();
-                PreparedStatement stmt = connection.prepareStatement(query)) {
-
-            stmt.setString(1, test.getTestName());
+             PreparedStatement stmt = connection.prepareStatement(query)) {
+             stmt.setString(1, test.getTestName());
 
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    testId = rs.getInt("testId"); // Return the found testId
+                    testId = rs.getString("testId"); // Return the found testId
                 }
             }
         } catch (SQLException e) {
@@ -160,9 +194,9 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         query = "INSERT INTO PUBLIC.mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";
 
         try (Connection connection = connection();
-                PreparedStatement stmt = connection.prepareStatement(query)) {
+             PreparedStatement stmt = connection.prepareStatement(query)) {
 
-            stmt.setInt(1, testId);
+            stmt.setString(1, testId);
             stmt.setString(2, q.getQuestion());
             stmt.setString(3, q.getAnswer());
             stmt.setString(4, ""); // Assuming user hasn't answered yet
@@ -186,8 +220,8 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     public boolean isTestNameValid(String name) {
 
         List<String> testNames = new ArrayList<>();
-
         String query = "SELECT testName FROM mockTests";
+
         try (Connection connection = connection();
                 PreparedStatement stmt = connection.prepareStatement(query);
                 ResultSet rs = stmt.executeQuery()) {

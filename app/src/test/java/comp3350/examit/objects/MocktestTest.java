@@ -45,7 +45,7 @@ public class MocktestTest {
 
     @Test
     public void testAddFlashcardToTest() {
-        mocktest.addFlashcardtoTest(card1);
+        mocktest.addflashcardtotest(card1);
 
         List<MockQuestion> questions = mocktest.getMocktestQuestions();
 
