@@ -18,6 +18,7 @@ public class FlashCardSet extends StudyMaterial {
     private final List<FlashCard> flashCardDeck;
     private String deckName;
 
+
     public FlashCardSet(String name) {
         //force users to name deck
         super();
@@ -34,12 +35,11 @@ public class FlashCardSet extends StudyMaterial {
         this.deckName = name;
     }
 
-    // HOW ARE WE SETTING THE OWNER IN THIS, SINCE THE OWNER IS NOT BEING PASSED IN
-    // THE CONSTRUCTOR 1st constructor, shouldnt we use the Services.getuserID
+    // BY RAYAN, we are using the services layer in the object class, is this a SOLID violation?
     private void setSuperVariables(){
-        this.setTitle(this.deckName);
-        this.setOwner("stubOwner");
-//      this.setOwner(Services.getCurrentUser().getUserId());
+        this.setTitle(this.deckName);//
+        //this.setOwner("stubOwner");
+        this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(1);
     }
     public void addFlashcard(FlashCard flashcard) {

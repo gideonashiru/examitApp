@@ -85,18 +85,17 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
 
     @Override
+    public FlashCardSet getFlashCardSetById(String setId) {
+        return null;
+    }
+
+    @Override
     public ArrayList<FlashCard> getList(String setId) {
         return null;
     }
 
-
     @Override
-    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
-        return false;
-    }
-
-    @Override
-    public boolean deleteFlashCard(int flashcardId) {
+    public boolean removeFlashCard(int flashcardId) {
         return false;
     }
 

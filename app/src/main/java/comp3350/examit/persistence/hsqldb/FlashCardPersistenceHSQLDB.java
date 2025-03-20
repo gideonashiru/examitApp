@@ -21,36 +21,29 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
-    /**
-     * Retrieves all flashcard sets from the database.
-     * Assumes that flashcard set IDs are stored as strings.
-     */
     @Override
-    public List<FlashCardSet> getFlashCardSets() {
-        List<FlashCardSet> sets = new ArrayList<>();
+    public FlashCardSet getFlashCardSetById(String setId) {
+        FlashCardSet set = null;
         String sql = "SELECT fcs.setId, fcs.deckName, sm.owner " +
                 "FROM flashCardSets fcs " +
-                "JOIN studyMaterial sm ON fcs.setId = sm.materialId";
+                "JOIN studyMaterial sm ON fcs.setId = sm.materialId " +
+                "WHERE fcs.setId = ?";
         try (Connection conn = connection();
-             PreparedStatement pst = conn.prepareStatement(sql);
-             ResultSet rs = pst.executeQuery()) {
-            while (rs.next()) {
-                String setId = rs.getString("setId"); // Using getString for the set ID.
-                String deckName = rs.getString("deckName");
-                String owner = rs.getString("owner");
-                // Create a FlashCardSet object using a constructor that accepts (setId, owner, deckName).
-
-
-                // fix thisss
-                FlashCardSet set = new FlashCardSet(deckName);
-
-
-                sets.add(set);
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, setId);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String deckName = rs.getString("deckName");
+                    String owner = rs.getString("owner");
+                    // Create a FlashCardSet using an appropriate constructor.
+                    // For example, if your FlashCardSet has a constructor that takes (setId, owner, deckName):
+                    set = new FlashCardSet(setId, owner, 1, deckName);
+                }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving flashcard set by id: " + setId, e);
         }
-        return sets;
+        return set;
     }
 
     /**
@@ -72,7 +65,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving flashcards for set " + setId, e);
         }
         return flashcards;
     }
@@ -80,10 +73,10 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
     /**
      * Inserts a flashcard into the database.
      * This method takes both a FlashCard and its parent FlashCardSet.
+     * It retrieves the set's unique ID as a string and inserts the flashcard.
      */
     @Override
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet) {
-        // Retrieve the set's unique ID as a String.
         String setId = cardSet.getID();
         String sql = "INSERT INTO flashcards (setId, question, answer) VALUES (?, ?, ?)";
         try (Connection conn = connection();
@@ -93,26 +86,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
             pst.setString(3, card.getAnswer());
             pst.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Updates an existing flashcard in the database using its flashcardId.
-     */
-    @Override
-    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
-        String sql = "UPDATE flashcards SET question = ?, answer = ? WHERE flashcardId = ?";
-        try (Connection conn = connection();
-             PreparedStatement pst = conn.prepareStatement(sql)) {
-            pst.setString(1, flashCard.getQuestion());
-            pst.setString(2, flashCard.getAnswer());
-            pst.setInt(3, flashcardId);
-            int affected = pst.executeUpdate();
-            return affected > 0;
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            throw new PersistenceException("Error inserting flashcard for set " + setId, e);
         }
     }
 
@@ -120,7 +94,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
      * Deletes a flashcard from the database by its flashcardId.
      */
     @Override
-    public boolean deleteFlashCard(int flashcardId) {
+    public boolean removeFlashCard(int flashcardId) {
         String sql = "DELETE FROM flashcards WHERE flashcardId = ?";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
@@ -128,8 +102,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
             int affected = pst.executeUpdate();
             return affected > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
+            throw new PersistenceException("Error deleting flashcard with id " + flashcardId, e);
         }
     }
 
@@ -149,7 +122,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error checking validity of set name: " + name, e);
         }
         return false;
     }
@@ -176,7 +149,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 int affected = pstStudy.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
-                    return;
+                    throw new PersistenceException("Failed to insert flashcard set into studyMaterial", null);
                 }
             }
             // Step 2: Insert into flashCardSets table.
@@ -186,37 +159,35 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 pstSet.setString(2, cardSet.getDeckName());
                 if (pstSet.executeUpdate() == 0) {
                     conn.rollback();
-                    return;
+                    throw new PersistenceException("Failed to insert flashcard set into flashCardSets", null);
                 }
             }
             conn.commit();
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
-                    conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
-            }
+            throw new PersistenceException("Error inserting flashcard set", e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
 
+    /**
+     * Removes a flashcard set from the database.
+     * This method combines deletion from both flashCardSets and studyMaterial tables in a single transaction.
+     */
     @Override
     public void removeCardSet(FlashCardSet cardSet) {
-        String setId = cardSet.getID(); // Get the unique ID from the card set.
+        String setId = cardSet.getID();
         Connection conn = null;
         try {
             conn = connection();
-            conn.setAutoCommit(false); // Start a transaction.
+            conn.setAutoCommit(false);
 
             // Delete from flashCardSets table.
             String sqlSet = "DELETE FROM flashCardSets WHERE setId = ?";
@@ -225,7 +196,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 int affectedSet = pstSet.executeUpdate();
                 if (affectedSet == 0) {
                     conn.rollback();
-                    return;
+                    throw new PersistenceException("Failed to remove flashcard set from flashCardSets", null);
                 }
             }
 
@@ -236,29 +207,49 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 int affectedStudy = pstStudy.executeUpdate();
                 if (affectedStudy == 0) {
                     conn.rollback();
-                    return;
+                    throw new PersistenceException("Failed to remove flashcard set from studyMaterial", null);
                 }
             }
 
             conn.commit();
         } catch (SQLException e) {
-            e.printStackTrace();
-            if (conn != null) {
-                try {
-                    conn.rollback();
-                } catch (SQLException ex) {
-                    ex.printStackTrace();
-                }
-            }
+            throw new PersistenceException("Error removing flashcard set", e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
+    }
+
+    /**
+     * Retrieves all flashcard sets from the database.
+     * Assumes that flashcard set IDs are stored as strings.
+     */
+    @Override
+    public List<FlashCardSet> getFlashCardSets() {
+        List<FlashCardSet> sets = new ArrayList<>();
+        String sql = "SELECT fcs.setId, fcs.deckName, sm.owner " +
+                "FROM flashCardSets fcs " +
+                "JOIN studyMaterial sm ON fcs.setId = sm.materialId";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql);
+             ResultSet rs = pst.executeQuery()) {
+            while (rs.next()) {
+                String setId = rs.getString("setId");
+                String deckName = rs.getString("deckName");
+                String owner = rs.getString("owner");
+                // Create a FlashCardSet using a constructor that accepts (setId, owner, deckName).
+                FlashCardSet set = new FlashCardSet(setId, owner, 1, deckName);
+                sets.add(set);
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving flashcard sets", e);
+        }
+        return sets;
     }
 }

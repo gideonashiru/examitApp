@@ -39,7 +39,6 @@ public class TagPersistenceHSQLDB implements TagPersistence {
                 }
             }
         } catch (final SQLException e) {
-            // If you have a custom PersistenceException, use it; otherwise, handle the error as you prefer.
             throw new PersistenceException("Error getting tag by ID", e);
         }
 
