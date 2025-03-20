@@ -17,7 +17,7 @@ public class MockTestManager {
     private final Context context;
 
     public MockTestManager(Context context) {
-        this.allMocktests = Services.getMocktestPersistence();
+        this.allMocktests = Services.getMtPersistence(); //can change this from db to stub
         this.context = context;
     }
 

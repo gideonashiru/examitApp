@@ -106,7 +106,6 @@ public class MocktestActivity extends AppCompatActivity {
         };
         testListview.setAdapter(testQuestionArrayAdapter);
         testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-
         testListview.setOnItemClickListener((parent, view, position, id) -> askQuestion(questions.get(position), test, position));
 
         submit.setOnClickListener(v -> submitTest(test, questions));
@@ -169,12 +168,3 @@ public class MocktestActivity extends AppCompatActivity {
         testArrayAdapter.notifyDataSetChanged();
     }
 }
-//AlertDialog.Builder builder1 = new AlertDialog.Builder(CreateMocktestActivity.this);
-//                    builder1.setTitle("Error regarding mock test name")
-//                            .setMessage("No input was provided.")
-//                            .setPositiveButton("OK", (dialog1, which1) -> {
-//        dialog1.dismiss(); // Dismiss the error dialog first
-//onBackPressed();   // THEN go back only after user acknowledges the error
-//                            })
-//                                    .setCancelable(false)
-//                            .show();
