@@ -46,7 +46,9 @@ public class FlashCardManager {
         }
 
         FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
-        allFlashcards.insertFlashcard(new FlashCard(question, answer), selectedSet);
+        // CHECK THE ADDITION OF setID to the constructor call here
+        String setID = selectedSet.getID();
+        allFlashcards.insertFlashcard(new FlashCard(setID, question, answer), selectedSet);
         showToast("New flashcard added to " + selectedSet.getDeckName());
         return true;
     }

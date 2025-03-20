@@ -19,14 +19,13 @@ public class FlashCardSet extends StudyMaterial {
     private String deckName;
 
     public FlashCardSet(String name) {
-
         //force users to name deck
         super();
+        this.deckName = name;
         setSuperVariables();
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
-    }
 
+    }
 
     public FlashCardSet(String SID ,String username ,int type ,String name) {
         //force users to name deck
@@ -34,11 +33,14 @@ public class FlashCardSet extends StudyMaterial {
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
     }
+
+    // HOW ARE WE SETTING THE OWNER IN THIS, SINCE THE OWNER IS NOT BEING PASSED IN
+    // THE CONSTRUCTOR 1st constructor, shouldnt we use the Services.getuserID
     private void setSuperVariables(){
         this.setTitle(this.deckName);
         this.setOwner("stubOwner");
-//        this.setOwner(Services.getCurrentUser().getUserId());
-        this.setType(3);
+//      this.setOwner(Services.getCurrentUser().getUserId());
+        this.setType(1);
     }
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);

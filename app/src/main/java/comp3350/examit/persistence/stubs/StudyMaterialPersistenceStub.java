@@ -84,4 +84,9 @@ public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
     public boolean deleteStudyMaterial(StudyMaterial material) {
         return false;
     }
+
+    @Override
+    public StudyMaterial getStudyMaterialById(String materialId) {
+        return null;
+    }
 }

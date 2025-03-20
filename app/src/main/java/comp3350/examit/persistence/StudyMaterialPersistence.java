@@ -7,4 +7,5 @@ public interface StudyMaterialPersistence {
     boolean insertStudyMaterial(StudyMaterial material);
     boolean updateStudyMaterial(StudyMaterial material);
     boolean deleteStudyMaterial(StudyMaterial material);
+    public StudyMaterial getStudyMaterialById(String materialId)
 }
