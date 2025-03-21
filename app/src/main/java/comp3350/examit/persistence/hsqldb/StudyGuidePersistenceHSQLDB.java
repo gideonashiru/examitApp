@@ -213,6 +213,28 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
 
     @Override
     public StudyGuide getStudyGuideByUserId(String owner) {
-        return null;
+        StudyGuide guide = null;
+        String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
+                "FROM studyGuides sg " +
+                "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
+                "WHERE sm.owner = ? AND sm.materialType = 2";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, owner);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String materialId = rs.getString("materialId");
+                    String title = rs.getString("title");
+                    String content = rs.getString("content");
+                    // Here, 'sm.owner' is already joined from the users table (or stored as the owner id).
+                    String ownerName = rs.getString("owner");
+                    guide = new StudyGuide(materialId, ownerName, title, content);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving StudyGuide by owner: " + owner, e);
+        }
+        return guide;
     }
+
 }
