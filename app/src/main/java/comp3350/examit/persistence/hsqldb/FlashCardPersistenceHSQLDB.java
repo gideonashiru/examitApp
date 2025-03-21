@@ -51,6 +51,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
     // Retrieves flashcards belonging to a specific set by setId.
     @Override
     public ArrayList<FlashCard> getList(int setId) {
+
         ArrayList<FlashCard> flashcards = new ArrayList<>();
         String sql = "SELECT * FROM flashcards WHERE setId = ?";
         try (Connection conn = connection();

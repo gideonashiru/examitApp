@@ -34,7 +34,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
         List<Mocktest> mocktestList = new ArrayList<>();
         String query = "SELECT testId, testName, testResult, materialId, owner FROM mockTests mts " +
-                "JOIN studyMaterial sm ON testId = materialId";
+                "JOIN studyMaterial sm ON mts.testId = sm.materialId";
 
         try (Connection conn = connection();
                 PreparedStatement stmt = conn.prepareStatement(query);
