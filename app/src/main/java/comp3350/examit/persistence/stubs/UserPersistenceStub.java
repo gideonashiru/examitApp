@@ -1,7 +1,10 @@
 package comp3350.examit.persistence.stubs;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+
+import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.UserPersistence;
 
@@ -39,5 +42,10 @@ public class UserPersistenceStub implements UserPersistence {
             }
         }
         return false;
+    }
+
+    @Override
+    public List<StudyMaterial> getStudyMaterialsForUser(String userId) {
+        return Collections.emptyList();
     }
 }

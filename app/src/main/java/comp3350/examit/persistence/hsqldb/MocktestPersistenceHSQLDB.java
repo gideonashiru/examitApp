@@ -1,11 +1,6 @@
 package comp3350.examit.persistence.hsqldb;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,156 +22,145 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
+    @Override
+    public Mocktest getMocktestById(String materialId) {
+        Mocktest test = null;
+        String sql = "SELECT mt.testId, mt.testName, mt.testResult, sm.owner " +
+                "FROM mockTests mt " +
+                "JOIN studyMaterial sm ON mt.testId = sm.materialId " +
+                "WHERE mt.testId = ? AND sm.materialType = 3"; // assuming 3 indicates a mock test
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, materialId);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String testName = rs.getString("testName");
+                    double testResult = rs.getDouble("testResult");
+                    String owner = rs.getString("owner");
+                    // Construct a new Mocktest. Adjust constructor as needed.
+                    test = new Mocktest(materialId, owner, 3, testName, testResult);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving Mocktest by materialId: " + materialId, e);
+        }
+        return test;
+    }
 
     @Override
     public List<Mocktest> getMocktestList() {
-        // Fetch all mock tests from the database
-
         List<Mocktest> mocktestList = new ArrayList<>();
-        String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.owner FROM mockTests mts " +
+        String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.owner " +
+                "FROM mockTests mts " +
                 "JOIN studyMaterial sm ON mts.testId = sm.materialId";
-
         try (Connection conn = connection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
-
             while (rs.next()) {
-                int testId = rs.getInt("testId");
+                String testId = rs.getString("testId"); // Use getString for VARCHAR testId.
                 String testName = rs.getString("testName");
                 double testResult = rs.getDouble("testResult");
-
-                Mocktest test = new Mocktest(testName);
+                String owner = rs.getString("owner");
+                // Construct a new Mocktest.
+                // You may adjust this constructor as needed.
+                Mocktest test = new Mocktest(testId, owner, 3, testName, testResult);
                 mocktestList.add(test);
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving mock test list", e);
         }
-
         return Collections.unmodifiableList(mocktestList);
     }
-
 
     @Override
     public void insertMockTest(Mocktest test) {
         Connection conn = null;
-
         try {
             conn = connection();
             conn.setAutoCommit(false);
-            // Step 1: Insert into studyMaterial table with materialType = 1 (flashcard set)
-            String sqlStudy = "INSERT INTO studyMaterial (owner, materialType) VALUES (?, ?)";
-            PreparedStatement pstStudy = conn.prepareStatement(sqlStudy, Statement.RETURN_GENERATED_KEYS);
-
-            pstStudy.setString(1, test.getOwner()); // Ensure mocktest has a getOwner() method.
-            pstStudy.setInt(2, 1); // 1 indicates flashcard set.
-
-            int affected = pstStudy.executeUpdate();
-            if (affected == 0) {
-                conn.rollback();
-                return;
-            }
-
-            int generatedId = 0;
-            try (ResultSet rs = pstStudy.getGeneratedKeys()) {
-                if (rs.next()) {
-                    generatedId = rs.getInt(1);
-                } else {
+            // Step 1: Insert into studyMaterial table with materialType = 3 for mock tests.
+            String sqlStudy = "INSERT INTO studyMaterial (materialId, owner, title, materialType) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement pstStudy = conn.prepareStatement(sqlStudy)) {
+                // In this design, you should provide a testId (e.g., a UUID) in test.getID()
+                pstStudy.setString(1, test.getID());
+                pstStudy.setString(2, test.getOwner());
+                pstStudy.setString(3, test.getTestName());
+                pstStudy.setInt(4, 3); // 3 indicates a mock test.
+                int affected = pstStudy.executeUpdate();
+                if (affected == 0) {
                     conn.rollback();
-                    return;
+                    throw new PersistenceException("Failed to insert study material for mock test", null);
                 }
             }
 
-            // Step 2: Insert into mocktest table with the generated ID.
-            String query = "INSERT INTO mockTests (testId, testName, testResult) VALUES (?, ?,?)";
-
-            PreparedStatement stmt = conn.prepareStatement(query);
-
-            stmt.setInt(1, generatedId);
-            stmt.setString(2, test.getTestName());
-            stmt.setDouble(3, test.getTestResult());
-
-            if (stmt.executeUpdate() == 0) {
-                conn.rollback();
-                return;
+            // Step 2: Insert into mockTests table.
+            String query = "INSERT INTO mockTests (testId, testName, testResult) VALUES (?, ?, ?)";
+            try (PreparedStatement stmt = conn.prepareStatement(query)) {
+                stmt.setString(1, test.getID());
+                stmt.setString(2, test.getTestName());
+                stmt.setDouble(3, test.getTestResult());
+                if (stmt.executeUpdate() == 0) {
+                    conn.rollback();
+                    throw new PersistenceException("Failed to insert mock test details", null);
+                }
             }
             conn.commit();
-
-            // Get generated testId
-//                try (ResultSet rs = stmt.getGeneratedKeys()) {
-//                    if (rs.next()) {
-//                        test.setTestId(rs.getInt(1));
-//                    }
-//                }
-
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
+            throw new PersistenceException("Error inserting mock test", e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
-
     }
 
+    @Override
     public void insertTestQuestion(MockQuestion q, Mocktest test) {
-        //GET THE TEST ID FIRST
-        int testId = -1;
+        // Get the test ID (as a String) from the mockTests table.
+        String testId = null;
         String query = "SELECT testId FROM mockTests WHERE testName = ?";
-
         try (Connection connection = connection();
              PreparedStatement stmt = connection.prepareStatement(query)) {
-
             stmt.setString(1, test.getTestName());
-
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
-                    testId = rs.getInt("testId"); // Return the found testId
+                    testId = rs.getString("testId");
                 }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving test ID for test: " + test.getTestName(), e);
         }
 
-
+        if (testId == null) {
+            throw new PersistenceException("Test ID not found for test: " + test.getTestName(), null);
+        }
 
         query = "INSERT INTO mockQuestions (testId, question, answer, userAnswer) VALUES (?, ?, ?, ?)";
-
         try (Connection connection = connection();
              PreparedStatement stmt = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
-
-            stmt.setInt(1, testId);
+            stmt.setString(1, testId);
             stmt.setString(2, q.getQuestion());
             stmt.setString(3, q.getAnswer());
             stmt.setString(4, q.getUserAnswer());
             stmt.executeUpdate();
-
-            // Get generated questionId
-//            try (ResultSet rs = stmt.getGeneratedKeys()) {
-//                if (rs.next()) {
-//                    q.setQuestionId(rs.getInt(1));
-//                }
-//            }
-
-            // Add question to test object
-//            test.addTestQuestion(q);  IDK BRAHH
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error inserting test question for test ID: " + testId, e);
         }
     }
 
+    @Override
     public void insertFlashcardToTest(FlashCard f, Mocktest test) {
         MockQuestion mockQuestion = new MockQuestion(f.getQuestion(), f.getAnswer(), null);
         insertTestQuestion(mockQuestion, test);
@@ -184,35 +168,26 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
     @Override
     public boolean isTestNameValid(String name) {
-
         List<String> testNames = new ArrayList<>();
-
         String query = "SELECT testName FROM mockTests";
         try (Connection connection = connection();
              PreparedStatement stmt = connection.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
-
             while (rs.next()) {
-                testNames.add(rs.getString("testName")); // Add test name to the list
+                testNames.add(rs.getString("testName"));
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error checking test names", e);
         }
-
         boolean result = true;
         int index = 0;
-
         while (index < testNames.size()) {
             if (testNames.get(index).equals(name)) {
                 result = false;
-                index = testNames.size() + 1;
+                break;
             }
             index++;
         }
-
         return result;
-
     }
-
 }

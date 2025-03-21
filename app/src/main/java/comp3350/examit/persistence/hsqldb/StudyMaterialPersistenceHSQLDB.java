@@ -13,19 +13,22 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
     }
 
     // Establish a connection to the HSQLDB database.
-    private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+    private Connection connection() {
+        try {
+            return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        } catch (SQLException e) {
+            throw new PersistenceException("Error connecting to database", e);
+        }
     }
 
     /**
      * Converts a ResultSet row into a StudyMaterial object.
-     * materialId is retrieved as a string because it is stored as VARCHAR in the DB.
+     * materialId is retrieved as a String because it is stored as VARCHAR in the DB.
      */
     private StudyMaterial studyMaterialFromResultSet(final ResultSet rs) throws SQLException {
         // Retrieve the materialId as a String.
         String materialId = rs.getString("materialId");
-        // Retrieve the owner ID from the studyMaterial table,
-        // then look up the username from the users table.
+        // Retrieve the owner from studyMaterial table, then look up the username from the users table.
         String ownerId = rs.getString("owner");
         String owner = "";
         String sql = "SELECT username FROM users WHERE userId = ?";
@@ -33,7 +36,7 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
              PreparedStatement pst = conn.prepareStatement(sql)) {
             pst.setString(1, ownerId);
             try (ResultSet userQuery = pst.executeQuery()){
-                if(userQuery.next()){
+                if (userQuery.next()){
                     owner = userQuery.getString("username");
                 }
             }
@@ -50,11 +53,11 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         try (Connection conn = connection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
-            while(rs.next()){
+            while (rs.next()){
                 materials.add(studyMaterialFromResultSet(rs));
             }
-        } catch(SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving study materials", e);
         }
         return materials;
     }
@@ -70,9 +73,8 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
             pst.setInt(4, material.getType());
             int affected = pst.executeUpdate();
             return affected > 0;
-        } catch(SQLException e) {
-            e.printStackTrace();
-            return false;
+        } catch (SQLException e) {
+            throw new PersistenceException("Error inserting study material", e);
         }
     }
 
@@ -87,9 +89,8 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
             pst.setString(4, material.getID());
             int affected = pst.executeUpdate();
             return affected > 0;
-        } catch(SQLException e) {
-            e.printStackTrace();
-            return false;
+        } catch (SQLException e) {
+            throw new PersistenceException("Error updating study material with ID: " + material.getID(), e);
         }
     }
 
@@ -101,14 +102,13 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
             pst.setString(1, material.getID());
             int affected = pst.executeUpdate();
             return affected > 0;
-        } catch(SQLException e) {
-            e.printStackTrace();
-            return false;
+        } catch (SQLException e) {
+            throw new PersistenceException("Error deleting study material with ID: " + material.getID(), e);
         }
     }
 
     /**
-     * New Method: Retrieve a StudyMaterial by its unique ID.
+     * Retrieves a StudyMaterial by its unique ID.
      *
      * @param materialId the unique identifier of the study material (as a String)
      * @return the corresponding StudyMaterial object, or null if not found.
@@ -125,8 +125,8 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
                     material = studyMaterialFromResultSet(rs);
                 }
             }
-        } catch(SQLException e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving study material by ID: " + materialId, e);
         }
         return material;
     }

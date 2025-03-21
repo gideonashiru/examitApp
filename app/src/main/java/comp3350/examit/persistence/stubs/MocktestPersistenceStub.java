@@ -42,6 +42,11 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     @Override
+    public Mocktest getMocktestById(String materialId) {
+        return null;
+    }
+
+    @Override
     public List<Mocktest> getMocktestList() {
         return Collections.unmodifiableList(this.mocktestList);
     }

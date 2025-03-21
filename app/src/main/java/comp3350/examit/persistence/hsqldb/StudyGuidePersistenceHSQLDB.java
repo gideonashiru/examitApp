@@ -15,39 +15,63 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
     }
 
     // Retrieves a connection to the HSQLDB database.
-    private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+    private Connection connection() {
+        try {
+            return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        } catch (SQLException e) {
+            throw new PersistenceException("Error connecting to database", e);
+        }
     }
 
-    // Retrieves all StudyGuide records by joining studyGuides and studyMaterial.
+    @Override
+    public StudyGuide getStudyGuideById(String materialId) {
+        StudyGuide guide = null;
+        String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
+                "FROM studyGuides sg " +
+                "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
+                "WHERE sg.materialId = ? AND sm.materialType = 2";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, materialId);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String title = rs.getString("title");
+                    String content = rs.getString("content");
+                    String owner = rs.getString("owner");
+                    // Assume the StudyGuide constructor: StudyGuide(String id, String owner, String title, String content)
+                    guide = new StudyGuide(materialId, owner, title, content);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving StudyGuide by materialId: " + materialId, e);
+        }
+        return guide;
+    }
+
     @Override
     public List<StudyGuide> getAllStudyGuides() {
         List<StudyGuide> guides = new ArrayList<>();
         String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
                 "FROM studyGuides sg " +
                 "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
-                "WHERE sm.materialType = 2";  // 2 indicates a StudyGuide
+                "WHERE sm.materialType = 2";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql);
              ResultSet rs = pst.executeQuery()) {
             while (rs.next()) {
-                // Retrieve the materialId as a String.
                 String materialId = rs.getString("materialId");
                 String title = rs.getString("title");
                 String content = rs.getString("content");
                 String owner = rs.getString("owner");
-
-                // Create a StudyGuide using the constructor: (id, owner, title, content)
                 StudyGuide guide = new StudyGuide(materialId, owner, title, content);
                 guides.add(guide);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving all StudyGuides", e);
         }
         return guides;
     }
 
-    // Inserts a new StudyGuide into the database.
     @Override
     public StudyGuide insertStudyGuide(StudyGuide guide) {
         Connection conn = null;
@@ -56,7 +80,7 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
             conn.setAutoCommit(false);
 
             // Step 1: Insert into studyMaterial table.
-            // materialType = 2 for StudyGuide. We now include materialId and title.
+            // materialType = 2 indicates a StudyGuide.
             String sqlMaterial = "INSERT INTO studyMaterial (materialId, owner, title, materialType) VALUES (?, ?, ?, ?)";
             try (PreparedStatement pstMat = conn.prepareStatement(sqlMaterial)) {
                 pstMat.setString(1, guide.getID());
@@ -66,7 +90,7 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 int affected = pstMat.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
-                    return null;
+                    throw new PersistenceException("Failed to insert study material for StudyGuide", null);
                 }
             }
 
@@ -79,42 +103,40 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 int affectedRows = pstGuide.executeUpdate();
                 if (affectedRows == 0) {
                     conn.rollback();
-                    return null;
+                    throw new PersistenceException("Failed to insert StudyGuide details", null);
                 }
             }
             conn.commit();
             return guide;
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
-            return null;
+            throw new PersistenceException("Error inserting StudyGuide", e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
 
-    // Updates an existing StudyGuide.
     @Override
     public StudyGuide updateStudyGuide(StudyGuide oldGuide, StudyGuide newGuide) {
-        String materialId = oldGuide.getID();  // Use the ID as a string.
+        String materialId = oldGuide.getID();
         Connection conn = null;
         try {
             conn = connection();
             conn.setAutoCommit(false);
 
-            // Update studyGuides table.
             String sql = "UPDATE studyGuides SET title = ?, content = ? WHERE materialId = ?";
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setString(1, newGuide.getTitle());
@@ -123,37 +145,34 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 int affected = pst.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
-                    return null;
+                    throw new PersistenceException("No rows updated for StudyGuide with ID: " + materialId, null);
                 }
             }
             conn.commit();
-            // Update oldGuide's fields.
             oldGuide.setTitle(newGuide.getTitle());
             oldGuide.setContent(newGuide.getContent());
             return oldGuide;
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
-            return null;
+            throw new PersistenceException("Error updating StudyGuide with ID: " + materialId, e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
 
-    // Deletes a StudyGuide from the database.
-    // We delete from studyMaterial; ON DELETE CASCADE will remove the related studyGuides.
     @Override
     public void deleteStudyGuide(StudyGuide guide) {
         String materialId = guide.getID();
@@ -168,20 +187,21 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
             }
             conn.commit();
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
+            throw new PersistenceException("Error deleting StudyGuide with ID: " + materialId, e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }

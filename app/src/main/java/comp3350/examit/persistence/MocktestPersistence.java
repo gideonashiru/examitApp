@@ -7,6 +7,7 @@ import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.MockQuestion;
 
 public interface MocktestPersistence {
+    Mocktest getMocktestById(String materialId);
     List<Mocktest> getMocktestList();
     public void insertMockTest(Mocktest test);
     public boolean isTestNameValid(String name);

@@ -39,4 +39,6 @@ public interface TagPersistence {
      * @return true if the update was successful, false otherwise
      */
     boolean deleteTag(int tagId);
+
+
 }

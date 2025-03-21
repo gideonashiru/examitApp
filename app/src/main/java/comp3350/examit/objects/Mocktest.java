@@ -29,7 +29,7 @@ public class Mocktest extends StudyMaterial {
         this.testResult = -1;
     }
 
-    public Mocktest(String SID ,String username ,int type ,String name) {
+    public Mocktest(String SID ,String username ,int type ,String name, Double testResult) {
         //force users to name deck
         super(SID,username,name,type);
         this.mockQuestionList = new ArrayList<>();
@@ -38,8 +38,8 @@ public class Mocktest extends StudyMaterial {
     }
     private void setSuperVariables(){
         this.setTitle(this.testName);
-        this.setOwner("stubOwner");
-//        this.setOwner(Services.getCurrentUser().getUserId());
+    //  this.setOwner("stubOwner");
+        this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(3);
     }
     public void addTestQuestion(MockQuestion question) {

@@ -18,6 +18,11 @@ public class StudyGuidePersistenceStub implements StudyGuidePersistence {
     }
 
     @Override
+    public StudyGuide getStudyGuideById(String materialId) {
+        return null;
+    }
+
+    @Override
     public List<StudyGuide> getAllStudyGuides() {
         return new ArrayList<>(studyGuides);
     }

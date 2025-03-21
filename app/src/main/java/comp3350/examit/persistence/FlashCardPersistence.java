@@ -8,7 +8,6 @@ import comp3350.examit.business.FlashCardSet;
 
 public interface FlashCardPersistence {
 
-
     // ************** REQUIRED DB METHODS TO USE ***************//
     FlashCardSet getFlashCardSetById(String setId); // get a flashCardSet by giving an ID
     ArrayList<FlashCard> getList(String setId); // get List of FlashCards by giving the setId
