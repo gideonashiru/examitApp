@@ -155,12 +155,12 @@ public class UserPersistenceHSQLDB implements UserPersistence {
 
     // Converts a ResultSet row into a StudyMaterial object
     private StudyMaterial studyMaterialFromResultSet(final ResultSet rs) throws SQLException {
-        int materialId = rs.getInt("materialId");
+        String materialId = rs.getString("materialId");
         String owner = rs.getString("owner");
         int materialType = rs.getInt("materialType");
         String title = rs.getString("title");
 
-        // Convert materialId to String using String.valueOf(...)
-        return new StudyMaterial(String.valueOf(materialId), owner, title, materialType);
+        return new StudyMaterial(materialId, owner, title, materialType);
     }
+
 }
