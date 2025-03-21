@@ -25,7 +25,6 @@ public class FlashCardSet extends StudyMaterial {
         this.deckName = name;
         setSuperVariables();
         this.flashCardDeck = new ArrayList<>();
-
     }
 
     public FlashCardSet(String SID ,String username ,int type ,String name) {
@@ -38,8 +37,8 @@ public class FlashCardSet extends StudyMaterial {
     // BY RAYAN, we are using the services layer in the object class, is this a SOLID violation?
     private void setSuperVariables(){
         this.setTitle(this.deckName);//
-        //this.setOwner("stubOwner");
-        this.setOwner(Services.getCurrentUser().getUserId());
+        this.setOwner("stubOwner");
+        //this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(1);
     }
     public void addFlashcard(FlashCard flashcard) {

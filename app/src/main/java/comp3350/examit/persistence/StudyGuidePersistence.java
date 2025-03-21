@@ -11,5 +11,12 @@ public interface StudyGuidePersistence {
     StudyGuide updateStudyGuide(StudyGuide oldGuide, StudyGuide newGuide);
     void deleteStudyGuide(StudyGuide guide);
 
+    StudyGuide getStudyGuideById(String owner);
+
+
+    // pass userID = ID
+    // check if the studyGuide is owned by the userID passed
+
+
 
 }

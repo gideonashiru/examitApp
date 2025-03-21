@@ -3,6 +3,7 @@ package comp3350.examit.persistence.hsqldb;
 import java.sql.*;
 import java.util.ArrayList;
 import comp3350.examit.objects.StudyMaterial;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
 public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence {
@@ -130,4 +131,26 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
         }
         return material;
     }
+
+    @Override
+    public ArrayList<Tag> getTagsByMaterialId(String materialId) {
+        ArrayList<Tag> tags = new ArrayList<>();
+        String sql = "SELECT * FROM materialTags WHERE materialId = ?";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, materialId);
+            try (ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    int tagId = rs.getInt("tagId");
+                    String matId = rs.getString("materialId");
+                    String tagText = rs.getString("tag");
+                    tags.add(new Tag(tagId, matId, tagText));
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving tags for materialId: " + materialId, e);
+        }
+        return tags;
+    }
+
 }

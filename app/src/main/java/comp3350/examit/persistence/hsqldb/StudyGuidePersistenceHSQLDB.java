@@ -72,6 +72,8 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
         return guides;
     }
 
+
+
     @Override
     public StudyGuide insertStudyGuide(StudyGuide guide) {
         Connection conn = null;

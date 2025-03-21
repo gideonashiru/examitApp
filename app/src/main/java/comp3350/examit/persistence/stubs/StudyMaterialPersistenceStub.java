@@ -74,19 +74,20 @@ public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
     public boolean insertStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
     public boolean updateStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
     public boolean deleteStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
     public StudyMaterial getStudyMaterialById(String materialId) {
+        return null;
+    }
+    @Override
+    public ArrayList<Tag> getTagsByMaterialId(String materialId) {
         return null;
     }
 }

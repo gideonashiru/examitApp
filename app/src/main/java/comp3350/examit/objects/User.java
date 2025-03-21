@@ -50,8 +50,7 @@ public abstract class User {
             studyMaterials.add(material);
         }
     }
-
-    // Optionally, you can add a method to remove a StudyMaterial
+    
     public boolean removeStudyMaterial(StudyMaterial material) {
         return studyMaterials.remove(material);
     }

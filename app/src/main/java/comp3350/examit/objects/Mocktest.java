@@ -36,6 +36,7 @@ public class Mocktest extends StudyMaterial {
         this.testName = name;
         this.testResult = -1;
     }
+
     private void setSuperVariables(){
         this.setTitle(this.testName);
     //  this.setOwner("stubOwner");
