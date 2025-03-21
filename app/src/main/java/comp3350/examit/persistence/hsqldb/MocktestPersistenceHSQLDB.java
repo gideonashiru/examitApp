@@ -80,6 +80,30 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         return Collections.unmodifiableList(mocktestList);
     }
 
+    public Mocktest getMocktestById(String materialId) {
+        Mocktest test = null;
+        String sql = "SELECT mt.testId, mt.testName, mt.testResult, sm.owner " +
+                "FROM mockTests mt " +
+                "JOIN studyMaterial sm ON mt.testId = sm.materialId " +
+                "WHERE mt.testId = ? AND sm.materialType = 3"; // assuming 3 indicates a mock test
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, materialId);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String testName = rs.getString("testName");
+                    double testResult = rs.getDouble("testResult");
+                    String owner = rs.getString("owner");
+                    // Construct a new Mocktest. Adjust constructor as needed.
+                    test = new Mocktest(materialId, owner, 3, testName, testResult);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving Mocktest by materialId: " + materialId, e);
+        }
+        return test;
+    }
+
     @Override
     //For inserting new mock tests into DB
     public void insertMockTest(Mocktest test) {
