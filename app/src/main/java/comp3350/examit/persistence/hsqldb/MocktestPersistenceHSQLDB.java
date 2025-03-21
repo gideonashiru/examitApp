@@ -62,7 +62,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                             String answer = rs2.getString("answer"); // Example column
                             String userAnswer = rs2.getString("userAnswer");
 
-                            MockQuestion mQ = new MockQuestion(question, answer, userAnswer);
+                            MockQuestion mQ = new MockQuestion(question, answer);
                             test.addTestQuestion(mQ);
                         }
                     }
@@ -213,7 +213,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
 
     public void insertFlashcardToTest(FlashCard f, Mocktest test) {
-        MockQuestion mockQuestion = new MockQuestion(f.getQuestion(), f.getAnswer(), null);
+        MockQuestion mockQuestion = new MockQuestion(f.getQuestion(), f.getAnswer());
         insertTestQuestion(mockQuestion, test);
     }
 

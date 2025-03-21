@@ -88,7 +88,7 @@ public class MockTestManager {
         List<MockQuestion> temp = new ArrayList<>();
 
         for (MockQuestion object : mockQuestionList) {
-            if (object != currentQuestion) temp.add(object.cloneMockQuestion());
+            if (object != currentQuestion) temp.add( cloneMockQuestion(object) );
         }
 
         Collections.shuffle(temp);
@@ -104,4 +104,9 @@ public class MockTestManager {
         return answers;
     }
 
+    private MockQuestion cloneMockQuestion(MockQuestion original) {
+        MockQuestion copy = new MockQuestion(original.getQuestion() ,original.getAnswer() );
+        copy.setUserAnswer(original.getUserAnswer());
+        return  copy;
+    }
 }
