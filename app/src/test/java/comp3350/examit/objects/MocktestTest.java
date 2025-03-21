@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 
+import comp3350.examit.business.MockTestManager;
+
 public class MocktestTest {
 
     private Mocktest mocktest;
@@ -22,7 +24,7 @@ public class MocktestTest {
         question2 = new MockQuestion("What is the capital of France?", "Paris");
         card1 = new FlashCard("What is Java?", "A programming language");
 
-        mocktest = new Mocktest("Math and Geo Test");
+     //  mocktest = MockTestManager. new Mocktest("Math and Geo Test");
 
     }
 

@@ -4,6 +4,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
@@ -36,7 +37,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 String deckName = rs.getString("deckName");
                 String owner = rs.getString("owner");
                 // Create a FlashCardSet object.
-                FlashCardSet set = new FlashCardSet(deckName);
+                FlashCardSet set =  new FlashCardSet(deckName);
                 // Optionally, if you have setters, update the set with its ID and owner.
                 // e.g., set.setID(setId); set.setOwner(owner);
                 sets.add(set);

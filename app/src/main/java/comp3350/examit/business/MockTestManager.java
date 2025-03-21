@@ -53,6 +53,10 @@ public class MockTestManager {
         mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
     }
 
+    public Mocktest createNewMocktest(String testName){
+        return new Mocktest(testName, Services.getCurrentUser().getUserId() );
+    }
+
     public int gradeQuestions(List<MockQuestion> test) {
         int score = 0;
         for (int i = 0; i < test.size(); i++) {

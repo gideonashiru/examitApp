@@ -5,7 +5,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
@@ -21,11 +23,20 @@ public class FlashCardSet extends StudyMaterial {
 
         //force users to name deck
         super();
-        setSuperVariables();
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
+        setSuperVariables();
     }
 
+    public FlashCardSet(String name, String owner) {
+        //force users to name deck
+        super();
+        this.flashCardDeck = new ArrayList<>();
+        this.deckName = name;
+        this.setOwner(owner);
+
+        setSuperVariables();
+    }
 
     public FlashCardSet(String SID ,String username ,int type ,String name) {
         //force users to name deck
@@ -35,10 +46,9 @@ public class FlashCardSet extends StudyMaterial {
     }
     private void setSuperVariables(){
         this.setTitle(this.deckName);
-        this.setOwner("stubOwner");
-//   temporary       this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(1);
     }
+
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);
     }

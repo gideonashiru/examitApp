@@ -6,6 +6,7 @@ import android.widget.Toast;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.Mocktest;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.application.Services;
 
@@ -16,6 +17,10 @@ public class FlashCardManager {
     public FlashCardManager(Context context) {
         this.context = context;
         this.allFlashcards = Services.getFlashCardPersistence();
+    }
+
+    public FlashCardSet createNewCardSet(String setName){
+        return new FlashCardSet(setName, Services.getCurrentUser().getUserId() );
     }
 
     public List<FlashCardSet> getFlashCardSets() {
@@ -30,9 +35,11 @@ public class FlashCardManager {
         if (newSetName.isEmpty()) {
             showToast("Card set name cannot be empty!");
         } else if (allFlashcards.isSetNameValid(newSetName)) {
-            allFlashcards.insertCardSet(new FlashCardSet(newSetName));
+
+            allFlashcards.insertCardSet(createNewCardSet(newSetName));
             showToast("Your flashcard '" + newSetName + "' is created!");
             result = true;
+
         } else {
             showToast("You already have a flashcard named '" + newSetName + "', please choose another name!");
         }

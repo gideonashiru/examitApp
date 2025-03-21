@@ -11,20 +11,15 @@ public class Mocktest extends StudyMaterial {
     private double testResult;
 
 
-    public Mocktest(List<MockQuestion> questionsAndAnswers, String testName) {
-        super();
-        setSuperVariables();
-        this.mockQuestionList = questionsAndAnswers;
-        this.testName = testName;
-        this.testResult = -1;
-    }
 
-    public Mocktest(String testName) {
+    public Mocktest(String testName, String owner) {
         super();
-        setSuperVariables();
         this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
+        this.setOwner(owner);
+
+        setSuperVariables();
     }
 
     public Mocktest(String SID, String owner, int type, String name, double testResult) {
@@ -37,8 +32,6 @@ public class Mocktest extends StudyMaterial {
 
     private void setSuperVariables() {
         this.setTitle(this.testName);
-        this.setOwner("stubOwner");
-//  temporary      this.setOwner(Services.getCurrentUser().getUserId());
         this.setType(3);
     }
 
@@ -49,9 +42,11 @@ public class Mocktest extends StudyMaterial {
     public void addflashcardtotest(FlashCard card) {
         this.mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
     }
+
     public void removeQuestion(MockQuestion q) {
         this.mockQuestionList.remove(q);
     }
+
     public String getTestName() {
         return this.testName;
     }
@@ -59,17 +54,18 @@ public class Mocktest extends StudyMaterial {
     public String getID() {
         return super.getID();
     }
+
     public double getTestResult() {
         return this.testResult;
     }
-    public void setTestResult(double result){
+
+    public void setTestResult(double result) {
         this.testResult = result;
     }
+
     public List<MockQuestion> getMocktestQuestions() {
         return Collections.unmodifiableList(this.mockQuestionList);
     }
-
-
 
 
 }

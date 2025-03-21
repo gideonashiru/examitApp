@@ -31,9 +31,10 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     public List<Mocktest> getMocktestList() {
         // Fetch all mock tests from the database
         System.out.println("started but was empty");
+
         List<Mocktest> mocktestList = new ArrayList<>();
-        String query = "SELECT mts.testId, mts.testName, mts.testResult, sm.materialId, sm.owner FROM mockTests mts " +
-                "JOIN studyMaterial sm ON mts.testId = sm.materialId";
+        String query = "SELECT testId, testName, testResult, materialId, owner FROM mockTests mts " +
+                "JOIN studyMaterial sm ON testId = materialId";
 
         try (Connection conn = connection();
                 PreparedStatement stmt = conn.prepareStatement(query);
@@ -41,10 +42,10 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
             while (rs.next()) {
 
-                String testId = rs.getString("mts.testId");
-                String testName = rs.getString("mts.testName");
-                double testResult = rs.getDouble("mts.testResult");
-                String owner = rs.getString("sm.owner");
+                String testId = rs.getString("testId");
+                String testName = rs.getString("testName");
+                double testResult = rs.getDouble("testResult");
+                String owner = rs.getString("owner");
                 Mocktest test = new Mocktest(testId, owner, 3, testName, testResult); // creates mock test
 
                 // now get and add its questions

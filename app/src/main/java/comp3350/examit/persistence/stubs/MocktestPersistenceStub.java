@@ -24,7 +24,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         countryCapitalQuestions.add(new MockQuestion("What is the capital of Australia?", "Canberra"));
         countryCapitalQuestions.add(new MockQuestion("What is the capital of Brazil?", "Brasília"));
 
-        Mocktest countryCapitalTest = new Mocktest(countryCapitalQuestions, "Country and Capital Test");
+       // Mocktest countryCapitalTest = new Mocktest(countryCapitalQuestions, "Country and Capital Test");
 
         List<MockQuestion> mathQuestions = new ArrayList<>();
 
@@ -34,11 +34,11 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         mathQuestions.add(new MockQuestion("What is 81 / 9?", "9"));
         mathQuestions.add(new MockQuestion("What is the square root of 64?", "8"));
 
-        Mocktest mathTest = new Mocktest(mathQuestions, "Simple Math Test");
+        //Mocktest mathTest = new Mocktest(mathQuestions, "Simple Math Test");
 
 
-        this.mocktestList.add(countryCapitalTest);
-        this.mocktestList.add(mathTest);
+//        this.mocktestList.add(countryCapitalTest);
+//        this.mocktestList.add(mathTest);
     }
 
     @Override

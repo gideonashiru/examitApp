@@ -64,7 +64,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
             if (!testName.isEmpty() && mocktestManager.isTestNameValid(testName)) {
 
-                mocktest = new Mocktest(testName);
+                mocktest = mocktestManager.createNewMocktest(testName);
                 Toast.makeText(CreateMocktestActivity.this, "Your mock test '" + testName + "' is created!", Toast.LENGTH_LONG).show();
             } else {
                 showError("Mocktest Name Error", "Invalid or duplicate test name.", true);
