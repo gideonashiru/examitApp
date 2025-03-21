@@ -175,6 +175,8 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
         }
     }
 
+
+
     @Override
     public void deleteStudyGuide(StudyGuide guide) {
         String materialId = guide.getID();
@@ -207,5 +209,10 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 }
             }
         }
+    }
+
+    @Override
+    public StudyGuide getStudyGuideByUserId(String owner) {
+        return null;
     }
 }

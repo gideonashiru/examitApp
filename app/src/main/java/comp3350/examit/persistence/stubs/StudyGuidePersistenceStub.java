@@ -53,4 +53,9 @@ public class StudyGuidePersistenceStub implements StudyGuidePersistence {
             studyGuides.remove(index);
         }
     }
+
+    @Override
+    public StudyGuide getStudyGuideByUserId(String owner) {
+        return null;
+    }
 }

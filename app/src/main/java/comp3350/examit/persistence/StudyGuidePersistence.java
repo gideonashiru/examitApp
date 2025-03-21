@@ -10,13 +10,8 @@ public interface StudyGuidePersistence {
     StudyGuide insertStudyGuide(StudyGuide guide);
     StudyGuide updateStudyGuide(StudyGuide oldGuide, StudyGuide newGuide);
     void deleteStudyGuide(StudyGuide guide);
+    public StudyGuide getStudyGuideByUserId(String owner);
 
-    StudyGuide getStudyGuideById(String owner);
-
-
-    // pass userID = ID
     // check if the studyGuide is owned by the userID passed
-
-
 
 }
