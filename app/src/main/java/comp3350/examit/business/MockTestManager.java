@@ -20,7 +20,7 @@ public class MockTestManager {
 
 
     public MockTestManager(Context context) {
-        this.allMocktests = Services.getMocktestPersistence(); //can change this from db to stub
+        this.allMocktests = Services.getMtPersistence(); //can change this from db to stub
         this.context = context;
     }
 
@@ -31,7 +31,6 @@ public class MockTestManager {
     public List<Mocktest> getMocktests() {
         return allMocktests.getMocktestList();
     }
-
 
     //write method to delete a mocktest?
 

@@ -67,7 +67,7 @@ public class MocktestActivity extends AppCompatActivity {
 
                 Mocktest test = mocktestList.get(position);
                 text1.setText(test.getTestName());
-                text2.setText("Latest test result: " + (test.getTestResult() == -1 ? "Not taken yet" : test.getTestResult() + "%"));
+                text2.setText("Latest test result: " + (test.getTestResult() == -1.00 ? "Not taken yet" : test.getTestResult() + "%"));
 
                 return view;
             }
@@ -139,6 +139,8 @@ public class MocktestActivity extends AppCompatActivity {
 
         int grade = mocktestManager.gradeQuestions(questions);
         mocktestManager.calculateTestResult(test, grade, questions.size());
+//        mocktestList = mocktestManager.getMocktests();
+//        setupTestListView();
         testArrayAdapter.notifyDataSetChanged();
 
         new AlertDialog.Builder(this)
@@ -167,6 +169,7 @@ public class MocktestActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         mocktestList = mocktestManager.getMocktests();
-        testArrayAdapter.notifyDataSetChanged();
+        setupTestListView();
+        //testArrayAdapter.notifyDataSetChanged();
     }
 }

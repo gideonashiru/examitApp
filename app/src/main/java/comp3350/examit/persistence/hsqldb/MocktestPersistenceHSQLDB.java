@@ -68,6 +68,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 }
 
                 mocktestList.add(test); // add created test to List of all tests
+
             }
 
         } catch (SQLException e) {
@@ -109,9 +110,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             conn = connection();
 
             // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
-            String sqlStudy = "INSERT INTO studyMaterial " + //
-                    "VALUES (?, ?, ?, ?);";
-//          PreparedStatement pstStudy = conn.prepareStatement(sqlStudy, Statement.RETURN_GENERATED_KEYS);
+            String sqlStudy = "INSERT INTO studyMaterial VALUES (?, ?, ?, ?);";
             PreparedStatement pstStudy = conn.prepareStatement(sqlStudy);
             pstStudy.setString(1, test.getID());
             pstStudy.setString(2, test.getOwner()); // Ensure mocktest has a getOwner() method.
@@ -164,15 +163,19 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
     public void updateTestResult(Mocktest test){
 
-        String query = "UPDATE PUBLIC.mockTests SET testResult = ? WHERE testId = ?";
+        String query = "UPDATE mockTests SET testResult = ? WHERE testId = ?";
 
         try ( Connection conn = connection();
               PreparedStatement preparedStatement = conn.prepareStatement(query)) {
 
-            preparedStatement.setDouble(1, test.getTestResult());
+            System.out.println("test result - "+test.getTestResult());
+            preparedStatement.setDouble(1, test.getTestResult() );
             preparedStatement.setString(2, test.getTestID()); // Set the testId parameter
 
-             preparedStatement.executeUpdate();
+            int rowsAffected = preparedStatement.executeUpdate(); //NOT UPDATING
+            if (rowsAffected == 0) {
+                System.out.println("No rows updated. Check if testId exists.");
+            }
 
 
         }catch (SQLException e) {

@@ -17,7 +17,7 @@ public class Mocktest extends StudyMaterial {
         this.testID = UUID.randomUUID().toString();
         this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
-        this.testResult = -1;
+        this.testResult = -1.00;
         this.setOwner(owner);
 
         setSuperVariables();
