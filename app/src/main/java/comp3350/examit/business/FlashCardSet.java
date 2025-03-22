@@ -2,12 +2,10 @@ package comp3350.examit.business;
 
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-import comp3350.examit.application.Services;
+
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
