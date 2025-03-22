@@ -14,22 +14,22 @@ import comp3350.examit.objects.Mocktest;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MockTestManager {
-    private final MocktestPersistence allMocktests;
+    private final MocktestPersistence mocktestPersistence;
     private final Context context;
     private int questionId = 0;
 
 
     public MockTestManager(Context context) {
-        this.allMocktests = Services.getMtPersistence(); //can change this from db to stub
+        this.mocktestPersistence = Services.getMtPersistence(); //can change this from db to stub
         this.context = context;
     }
 
     public void addMocktest(Mocktest test){
-        allMocktests.insertMockTest(test);
+        mocktestPersistence.insertMockTest(test);
         questionId = 0;
     }
     public List<Mocktest> getMocktests() {
-        return allMocktests.getMocktestList();
+        return mocktestPersistence.getMocktestList();
     }
 
     //write method to delete a mocktest?
@@ -39,7 +39,7 @@ public class MockTestManager {
     }
 
     public boolean isTestNameValid(String name) {
-        List<Mocktest> mocktestList = allMocktests.getMocktestList();
+        List<Mocktest> mocktestList = mocktestPersistence.getMocktestList();
         boolean result = true;
 
         for (int i = 0; i < mocktestList.size(); i++) {
@@ -83,7 +83,7 @@ public class MockTestManager {
         }
 
         test.setTestResult(res);
-        allMocktests.updateTestResult(test); //specific method for DB implementation (saves test result in db)
+        mocktestPersistence.updateTestResult(test); //specific method for DB implementation (saves test result in db)
     }
 
 

@@ -9,15 +9,16 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.application.Services;
-import comp3350.examit.persistence.stubs.MocktestPersistenceStub;
 
 public class FlashCardManager {
-    private final FlashCardPersistence allFlashcards;
+    private final FlashCardPersistence flashCardPersistence;
     private final Context context ;
+    private List<FlashCardSet> allCardSets;
 
     public FlashCardManager(Context context) {
         this.context = context;
-        this.allFlashcards = Services.getFlashCardPersistence();
+        this.flashCardPersistence = Services.getFlashCardPersistence();
+        this.allCardSets = flashCardPersistence.getFlashCardSets();
     }
 
 
@@ -26,7 +27,8 @@ public class FlashCardManager {
     }
 
     public List<FlashCardSet> getFlashCardSets() {
-        return allFlashcards.getFlashCardSets();
+        this.allCardSets = flashCardPersistence.getFlashCardSets();
+        return this.allCardSets;
     }
 
     //for activity create flashcard activity
@@ -36,9 +38,9 @@ public class FlashCardManager {
 
         if (newSetName.isEmpty()) {
             showToast("Card set name cannot be empty!");
-        } else if (allFlashcards.isSetNameValid(newSetName)) {
+        } else if (flashCardPersistence.isSetNameValid(newSetName)) {
 
-            allFlashcards.insertCardSet(createNewCardSet(newSetName));
+            flashCardPersistence.insertCardSet(createNewCardSet(newSetName));
             showToast("Your flashcard '" + newSetName + "' is created!");
             result = true;
 
@@ -49,6 +51,21 @@ public class FlashCardManager {
      return result;
     }
 
+    public boolean isSetNameValid(String name) {
+
+        boolean result = true;
+        int index = 0;
+
+        while (index < this.allCardSets.size()) {
+            if (this.allCardSets.get(index).getDeckName().equals(name)) {
+                result = false;
+                index = this.allCardSets.size() + 1;
+            }
+            index++;
+        }
+
+        return result;
+    }
     public boolean saveFlashcard(String question, String answer, int selectedPosition, List<FlashCardSet> flashcardSets) {
         if (question.isEmpty() || answer.isEmpty() || selectedPosition == -1) {
             showToast("Make sure the prompts are filled, also make sure you selected a set to add it to.");
@@ -56,7 +73,7 @@ public class FlashCardManager {
         }
 
         FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
-        allFlashcards.insertFlashcard(new FlashCard(question, answer), selectedSet);
+        flashCardPersistence.insertFlashcard(new FlashCard(question, answer), selectedSet);
         showToast("New flashcard added to " + selectedSet.getDeckName());
         return true;
     }
@@ -64,7 +81,7 @@ public class FlashCardManager {
     //for activity flashcard activity
     public void deleteFlashCardSet(FlashCardSet cardSet) {
         if (cardSet != null) {
-            allFlashcards.removeCardSet(cardSet);
+            flashCardPersistence.removeCardSet(cardSet);
         }
     }
 
