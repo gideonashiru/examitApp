@@ -21,6 +21,13 @@ public abstract class User {
         this.password = password;
         this.studyMaterials = new ArrayList<>();      // Initialize the studyMaterials list
     }
+    public User(String uID, String username, String email, String password) {
+        this.userId = uID; // Generates unique ID
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.studyMaterials = new ArrayList<>();      // Initialize the studyMaterials list
+    }
 
     // Getters
     public String getUserId() {

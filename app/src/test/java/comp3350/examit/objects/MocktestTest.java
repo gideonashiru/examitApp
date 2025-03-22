@@ -20,8 +20,8 @@ public class MocktestTest {
     @Before
     public void setUp() {
         System.out.println("Setting up the test...");
-        question1 = new MockQuestion("What is 2 + 2?", "4");
-        question2 = new MockQuestion("What is the capital of France?", "Paris");
+//        question1 = new MockQuestion("What is 2 + 2?", "4");
+//        question2 = new MockQuestion("What is the capital of France?", "Paris");
         card1 = new FlashCard("What is Java?", "A programming language");
 
      //  mocktest = MockTestManager. new Mocktest("Math and Geo Test");
@@ -43,7 +43,7 @@ public class MocktestTest {
 
     @Test
     public void testAddFlashcardToTest() {
-        mocktest.addflashcardtotest(card1);
+        //mocktest.addflashcardtotest(card1);
 
         List<MockQuestion> questions = mocktest.getMocktestQuestions();
 

@@ -111,7 +111,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
     private void doneCreatingTest() {
         if (mocktest != null && mocktest.getMocktestQuestions().size() >= 5) {
-            mocktestManager.saveMocktest(mocktest);
+            mocktestManager.addMocktest(mocktest);
             onBackPressed();
         } else {
             showError("Test Minimum Requirement", "A minimum of 5 flashcards is required.", false);
@@ -121,10 +121,6 @@ public class CreateMocktestActivity extends AppCompatActivity {
     private void turnSetToTest(FlashCardSet cardSet) {
 
         if (cardSet != null) {
-
-//            for (FlashCard card : cardSet.getFlashCardsSets()) {
-//                mocktestManager.addCardtoTest(mocktest, card);
-//            }
 
             for (int i = 0; i < cardSet.getFlashCardsSets().size(); i++) {
                 FlashCard card = cardSet.getFlashCardsSets().get(i);
@@ -171,9 +167,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
                 SparseBooleanArray checkedItems = flashcardsList.getCheckedItemPositions();
                 for (int i = 0; i < flashCards.size(); i++) {
                     if (checkedItems.get(i)) {
-
                         mocktestManager.addCardtoTest( mocktest, flashCards.get(i) );
-                        //mocktest.addflashcardtotest( flashCards.get(i)  );
                     }
                 }
                 viewSetsLayout.setVisibility(View.VISIBLE);
@@ -213,13 +207,12 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+
         if (viewCardsLayout.getVisibility() == View.VISIBLE) {
 
             viewCardsLayout.setVisibility(View.GONE);
             viewSetsLayout.setVisibility(View.VISIBLE);
         } else {
-            viewCardsLayout.setVisibility(View.VISIBLE);
-            viewSetsLayout.setVisibility(View.GONE);
             super.onBackPressed();
         }
 

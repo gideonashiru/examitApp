@@ -37,9 +37,9 @@ public class UserPersistenceHSQLDB implements UserPersistence {
 
         if ("Teacher".equals(userType)) {
             // Create a Teacher object. (Assumes your Teacher class uses the constructor that accepts username, email, and password.)
-            return new Teacher(username, email, passwordHash);
+            return new Teacher(userId,username, email, passwordHash);
         } else if ("Student".equals(userType)) {
-            return new Student(username, email, passwordHash);
+            return new Student(userId,username, email, passwordHash);
         }
         return null;
     }
@@ -92,11 +92,11 @@ public class UserPersistenceHSQLDB implements UserPersistence {
     }
 
     @Override
-    public User getUserByEmail(String userId) {
+    public User getUserByEmail(String email) {
         try (final Connection conn = connection();
              final PreparedStatement pst = conn.prepareStatement("SELECT * FROM users WHERE email = ?")) {
-            System.out.println("Here it is");
-            pst.setString(1, userId);
+
+            pst.setString(1, email);
             try (ResultSet rs = pst.executeQuery()) {
                 if (rs.next()) {
                     return fromResultSet(rs);

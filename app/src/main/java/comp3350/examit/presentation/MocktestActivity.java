@@ -55,6 +55,7 @@ public class MocktestActivity extends AppCompatActivity {
     }
 
     private void setupTestListView() {
+
         testArrayAdapter = new ArrayAdapter<Mocktest>(this, android.R.layout.simple_list_item_activated_2, android.R.id.text1, mocktestList) {
             @SuppressLint("SetTextI18n")
             @NonNull
@@ -94,6 +95,7 @@ public class MocktestActivity extends AppCompatActivity {
 
         testNameView.setText(test.getTestName());
         List<MockQuestion> questions = mocktestManager.getMocktestQuestions(test);
+
 
         ArrayAdapter<MockQuestion> testQuestionArrayAdapter = new ArrayAdapter<MockQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
             @NonNull

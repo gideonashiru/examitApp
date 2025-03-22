@@ -1,5 +1,6 @@
 package comp3350.examit.business;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ public class MockTestManager {
         this.context = context;
     }
 
-    public void saveMocktest(Mocktest test){
+    public void addMocktest(Mocktest test){
         allMocktests.insertMockTest(test);
         questionId = 0;
     }
@@ -31,24 +32,24 @@ public class MockTestManager {
         return allMocktests.getMocktestList();
     }
 
+
     //write method to delete a mocktest?
 
     public List<MockQuestion> getMocktestQuestions(Mocktest test) {
-        return test.getMocktestQuestions();
+        return Collections.unmodifiableList(test.getMocktestQuestions());
     }
 
     public boolean isTestNameValid(String name) {
         List<Mocktest> mocktestList = allMocktests.getMocktestList();
         boolean result = true;
-        int index = 0;
 
-        while (index < mocktestList.size()) {
-            if (mocktestList.get(index).getTestName().equals(name)) {
+        for (int i = 0; i < mocktestList.size(); i++) {
+            if (mocktestList.get(i).getTestName().equals(name)) {
                 result = false;
-                index = mocktestList.size() + 1;
+                i= mocktestList.size() ;
             }
-            index++;
         }
+
         return result;
     }
     public void addCardtoTest(Mocktest test, FlashCard card) {
@@ -58,6 +59,7 @@ public class MockTestManager {
     }
 
     public Mocktest createNewMocktest(String testName){
+        //return new Mocktest(testName, "f7e36138-66f7-453a-8913-0f3ff4e23a04");
         return new Mocktest(testName, Services.getCurrentUser().getUserId() );
     }
 
@@ -72,12 +74,17 @@ public class MockTestManager {
         return score;
     }
 
+    @SuppressLint("DefaultLocale")
     public void calculateTestResult(Mocktest test, int score, int total) {
+        double res = -1;
 
-        if (total == 0) throw new IllegalArgumentException("Total cannot be zero");
+        if(total != 0) {
+            res = ((double) score / total) * 100;
+            res = Double.parseDouble(String.format("%.2f", res)); // Round to 2 decimal places
+        }
 
-        double res = ((double) score / total) * 100;
         test.setTestResult(res);
+        allMocktests.updateTestResult(test); //specific method for DB implementation (saves test result in db)
     }
 
 

@@ -5,9 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
@@ -109,12 +107,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         Connection conn = null;
         try {
             conn = connection();
-            conn.setAutoCommit(false);
-            // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
-            String sqlStudy = "INSERT INTO PUBLIC.studyMaterial " + //
-                    "VALUES (?, ?, ?, ?);";
-            PreparedStatement pstStudy = conn.prepareStatement(sqlStudy, Statement.RETURN_GENERATED_KEYS);
 
+            // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
+            String sqlStudy = "INSERT INTO studyMaterial " + //
+                    "VALUES (?, ?, ?, ?);";
+//          PreparedStatement pstStudy = conn.prepareStatement(sqlStudy, Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement pstStudy = conn.prepareStatement(sqlStudy);
             pstStudy.setString(1, test.getID());
             pstStudy.setString(2, test.getOwner()); // Ensure mocktest has a getOwner() method.
             pstStudy.setString(3, test.getTestName());
@@ -125,13 +123,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 conn.rollback();
                 return;
             }
-
             // Step 2: Insert into mocktest table with the generated ID.
             String query = "INSERT INTO mockTests VALUES (?, ?, ?, ?)";
 
             PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setString(1, test.getTestUniqueID()); //
-            stmt.setString(2, test.getID());
+            stmt.setString(1, test.getTestID()); //
+            stmt.setString(2, test.getID()); //gets the study material id
             stmt.setString(3, test.getTestName());
             stmt.setDouble(4, test.getTestResult());
 
@@ -143,14 +140,15 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             //Step 3: insert into mock questions table
             List<MockQuestion> questions = test.getMocktestQuestions();
             for (int i = 0; i < questions.size() ; i++) {
-                query = "INSERT INTO PUBLIC.mockQuestions VALUES (?, ?, ?, ?)";
+                query = "INSERT INTO mockQuestions VALUES (?, ?, ?, ?,?)";
 
                 try ( PreparedStatement preparedStatement = conn.prepareStatement(query)) {
 
-                    preparedStatement.setString(1, test.getID());
-                    preparedStatement.setString(2, questions.get(i).getQuestion());
-                    preparedStatement.setString(3, questions.get(i).getAnswer());
-                    preparedStatement.setString(4, questions.get(i).getUserAnswer()); // Assuming user hasn't answered yet
+                    preparedStatement.setInt(1, questions.get(i).getQuestionId());
+                    preparedStatement.setString(2, test.getTestID());
+                    preparedStatement.setString(3, questions.get(i).getQuestion());
+                    preparedStatement.setString(4, questions.get(i).getAnswer());
+                    preparedStatement.setString(5, questions.get(i).getUserAnswer()); // Assuming user hasn't answered yet
 
                     preparedStatement.executeUpdate();
 
@@ -159,33 +157,41 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
                 }
             }
 
-
-            //COMMITING QUERIES HERE!!
-            conn.commit();
-
         } catch (SQLException e) {
             e.printStackTrace();
-
-            try {
-                if (conn != null)
-                    conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
-            }
-
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(true);
-                    conn.close();
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                }
-            }
         }
 
     }
+    public void updateTestResult(Mocktest test){
 
+        String query = "UPDATE PUBLIC.mockTests SET testResult = ? WHERE testId = ?";
+
+        try ( Connection conn = connection();
+              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
+
+            preparedStatement.setDouble(1, test.getTestResult());
+            preparedStatement.setString(2, test.getTestID()); // Set the testId parameter
+
+             preparedStatement.executeUpdate();
+
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+
+    }
+
+
+    @Override
+    public boolean isTestNameValid(String name) {
+        return false;
+    }
+
+    @Override
+    public void insertTestQuestion(MockQuestion q, Mocktest test) {
+
+    }
 
 
 //    //For inserting single questions into already existing mock tests

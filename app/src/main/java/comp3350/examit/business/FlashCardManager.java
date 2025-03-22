@@ -9,15 +9,17 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.application.Services;
+import comp3350.examit.persistence.stubs.MocktestPersistenceStub;
 
 public class FlashCardManager {
     private final FlashCardPersistence allFlashcards;
-    private final Context context;
+    private final Context context ;
 
     public FlashCardManager(Context context) {
         this.context = context;
         this.allFlashcards = Services.getFlashCardPersistence();
     }
+
 
     public FlashCardSet createNewCardSet(String setName){
         return new FlashCardSet(setName, Services.getCurrentUser().getUserId() );

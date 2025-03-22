@@ -21,6 +21,7 @@ public class StudyMaterial {
     }
 
     // Overloaded constructor for when an ID is provided
+
     public StudyMaterial(String nSID, String creator, String title, int type) {
         SID = nSID;
         owner = creator;

@@ -9,7 +9,9 @@ import comp3350.examit.objects.MockQuestion;
 public interface MocktestPersistence {
     List<Mocktest> getMocktestList();
     public void insertMockTest(Mocktest test);
+    public void updateTestResult(Mocktest test);
     public boolean isTestNameValid(String name);
     public void insertTestQuestion(MockQuestion q, Mocktest test);
     public void insertFlashcardToTest(FlashCard f, Mocktest test);
+
 }
