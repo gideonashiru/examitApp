@@ -3,17 +3,19 @@ package comp3350.examit.objects;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
 public class Mocktest extends StudyMaterial {
 
     private final List<MockQuestion> mockQuestionList;
     private final String testName;
     private double testResult;
-
-
+    private final String testUniqueID;
 
     public Mocktest(String testName, String owner) {
         super();
+
+        this.testUniqueID = UUID.randomUUID().toString();
         this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
         this.testResult = -1;
@@ -25,6 +27,8 @@ public class Mocktest extends StudyMaterial {
     public Mocktest(String SID, String owner, int type, String name, double testResult) {
         //force users to name deck
         super(SID, owner, name, type);
+
+        this.testUniqueID = UUID.randomUUID().toString();
         this.mockQuestionList = new ArrayList<>();
         this.testName = name;
         this.testResult = testResult;
@@ -39,14 +43,15 @@ public class Mocktest extends StudyMaterial {
         this.mockQuestionList.add(question);
     }
 
-    public void addflashcardtotest(FlashCard card) {
-        this.mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
-    }
+//    public void addflashcardtotest(FlashCard card) {
+//        this.mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
+//    }
 
     public void removeQuestion(MockQuestion q) {
         this.mockQuestionList.remove(q);
     }
 
+    public String getTestUniqueID(){return this.testUniqueID;}
     public String getTestName() {
         return this.testName;
     }
@@ -64,7 +69,7 @@ public class Mocktest extends StudyMaterial {
     }
 
     public List<MockQuestion> getMocktestQuestions() {
-        return Collections.unmodifiableList(this.mockQuestionList);
+        return this.mockQuestionList;
     }
 
 

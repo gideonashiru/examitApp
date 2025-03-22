@@ -66,7 +66,7 @@ public class FlashCardSet extends StudyMaterial {
     }
 
     public List<FlashCard> getFlashCardsSets() {
-        return Collections.unmodifiableList(this.flashCardDeck);
+        return this.flashCardDeck;
     }
 
 

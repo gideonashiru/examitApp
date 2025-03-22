@@ -29,6 +29,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
     private MockTestManager mocktestManager;
     private Mocktest mocktest;
 
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -118,10 +119,18 @@ public class CreateMocktestActivity extends AppCompatActivity {
     }
 
     private void turnSetToTest(FlashCardSet cardSet) {
+
         if (cardSet != null) {
-            for (FlashCard card : cardSet.getFlashCardsSets()) {
-                mocktestManager.addCardtoTest(mocktest, card);
+
+//            for (FlashCard card : cardSet.getFlashCardsSets()) {
+//                mocktestManager.addCardtoTest(mocktest, card);
+//            }
+
+            for (int i = 0; i < cardSet.getFlashCardsSets().size(); i++) {
+                FlashCard card = cardSet.getFlashCardsSets().get(i);
+                mocktestManager.addCardtoTest( mocktest, card);
             }
+
             showMessage("Flashcards Added", "All cards from " + cardSet.getDeckName() + " added to the mock test.");
         } else {
             showError("No Set Selected", "Please select a flashcard set.", false);
@@ -162,7 +171,9 @@ public class CreateMocktestActivity extends AppCompatActivity {
                 SparseBooleanArray checkedItems = flashcardsList.getCheckedItemPositions();
                 for (int i = 0; i < flashCards.size(); i++) {
                     if (checkedItems.get(i)) {
-                        mocktest.addflashcardtotest(flashCards.get(i));
+
+                        mocktestManager.addCardtoTest( mocktest, flashCards.get(i) );
+                        //mocktest.addflashcardtotest( flashCards.get(i)  );
                     }
                 }
                 viewSetsLayout.setVisibility(View.VISIBLE);

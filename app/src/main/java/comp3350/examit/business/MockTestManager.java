@@ -15,14 +15,17 @@ import comp3350.examit.persistence.MocktestPersistence;
 public class MockTestManager {
     private final MocktestPersistence allMocktests;
     private final Context context;
+    private int questionId = 0;
+
 
     public MockTestManager(Context context) {
-        this.allMocktests = Services.getMtPersistence(); //can change this from db to stub
+        this.allMocktests = Services.getMocktestPersistence(); //can change this from db to stub
         this.context = context;
     }
 
     public void saveMocktest(Mocktest test){
         allMocktests.insertMockTest(test);
+        questionId = 0;
     }
     public List<Mocktest> getMocktests() {
         return allMocktests.getMocktestList();
@@ -50,7 +53,8 @@ public class MockTestManager {
     }
     public void addCardtoTest(Mocktest test, FlashCard card) {
         List<MockQuestion> mockQuestionList = test.getMocktestQuestions();
-        mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer()));
+        mockQuestionList.add(new MockQuestion(card.getQuestion(), card.getAnswer(), questionId ));
+        questionId++;
     }
 
     public Mocktest createNewMocktest(String testName){
@@ -105,8 +109,9 @@ public class MockTestManager {
     }
 
     private MockQuestion cloneMockQuestion(MockQuestion original) {
-        MockQuestion copy = new MockQuestion(original.getQuestion() ,original.getAnswer() );
+        MockQuestion copy = new MockQuestion(original.getQuestion() ,original.getAnswer(), original.getQuestionId() );
         copy.setUserAnswer(original.getUserAnswer());
-        return  copy;
+
+        return copy;
     }
 }

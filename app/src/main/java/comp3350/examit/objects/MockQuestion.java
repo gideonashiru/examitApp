@@ -5,11 +5,14 @@ public class MockQuestion {
     private final String question;
     private final String answer;
     private String userAnswer;
+    private int questionId ;
 
-    public MockQuestion(String question, String answer) {
+    public MockQuestion(String question, String answer, int id) {
+
         this.question = question;
         this.answer = answer;
         this.userAnswer = "";
+        this.questionId = id;
     }
 
     public void setUserAnswer(String input) {
@@ -19,7 +22,6 @@ public class MockQuestion {
     public String getUserAnswer() {
         return this.userAnswer;
     }
-
     public boolean checkAnswer() {
         return this.userAnswer.equals(this.answer);
     }
@@ -35,6 +37,9 @@ public class MockQuestion {
     public String getAnswer() {
         return this.answer;
     }
-
+    public void setQuestionId(int id){
+       this.questionId = questionId;
+    }
+    public int getQuestionId(){return this.questionId;}
 
 }
