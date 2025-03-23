@@ -10,7 +10,7 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
 
-    private List<FlashCardSet> flashcardSets;
+    private final List<FlashCardSet> flashcardSets;
 
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
@@ -48,14 +48,13 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets.add(deckTwo);
         flashcardSets.add(deckThree);
         flashcardSets.add(deckFour);
-
     }
 
     public List<FlashCardSet> getFlashCardSets(){
         return this.flashcardSets;
     }
 
-    public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
+    public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 
     }
@@ -64,24 +63,24 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
 
     //Checks if the input name, is a name of an already created Flashcard set
-    public boolean isSetNameValid(String name) {
 
-        boolean result = true;
-        int index = 0;
-
-        while (index < flashcardSets.size()) {
-            if (flashcardSets.get(index).getDeckName().equals(name)) {
-                result = false;
-                index = flashcardSets.size() + 1;
-            }
-            index++;
-        }
-
-        return result;
+    @Override
+    public void deleteFlashCard(FlashCardSet set, FlashCard card) {
+        set.removeFlashcard(card);
     }
 
+
+    @Override
+    public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a) {
+        //do nothing
+    }
     public void removeCardSet(FlashCardSet cardSet) {
         this.flashcardSets.remove(cardSet);
+    }
+
+    @Override
+    public void updateSetName(FlashCardSet cardSet, String name) {
+
     }
 
     @Override
@@ -89,20 +88,7 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         return null;
     }
 
-    @Override
-    public boolean insertFlashCard(FlashCard flashCard, int setId) {
-        return false;
-    }
 
-    @Override
-    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
-        return false;
-    }
-
-    @Override
-    public boolean deleteFlashCard(int flashcardId) {
-        return false;
-    }
 
 
 

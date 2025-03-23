@@ -23,6 +23,7 @@ public class Mocktest extends StudyMaterial {
         setSuperVariables();
     }
 
+
     public Mocktest(String SID, String owner, int type, String name, double testResult) {
         //force users to name deck
         super(SID, owner, name, type);

@@ -2,7 +2,6 @@ package comp3350.examit.presentation;
 
 import static comp3350.examit.R.id.viewFlipper;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -28,17 +27,18 @@ import comp3350.examit.R;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.persistence.FlashCardPersistence;
 
 
 public class FlashCardActivity extends AppCompatActivity {
 
     private List<FlashCardSet> listOfCardSets;
+
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
     private Button btndeleteFlashcard, btnEditFlashcard, btndeckName ;
     private LinearLayout homeLayout, viewCardLayout;
     private ArrayAdapter<FlashCard> cardSetAdapter;
     private FlashCardManager flashCardManager;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,8 +108,10 @@ public class FlashCardActivity extends AppCompatActivity {
 
 
     public void createFlashCard() {
+
         Intent intent = new Intent(this, CreateFlashCardActivity.class);
         startActivity(intent);
+
     }
 
     public void deleteCardSet(FlashCardSet cardSet) {
@@ -118,13 +120,11 @@ public class FlashCardActivity extends AppCompatActivity {
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Are you sure you want to delete '" + cardSet.getDeckName() + "' flashcard set?");
-
             builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
 
-                    flashCardManager.deleteFlashCardSet(cardSet);
-                    listOfCardSets = flashCardManager.getFlashCardSets();
+                    flashCardManager.deleteFlashCardSet( listOfCardSets ,cardSet);
                     flashCardSetArrayAdapter.notifyDataSetChanged();
                 }
             });
@@ -149,7 +149,7 @@ public class FlashCardActivity extends AppCompatActivity {
             homeLayout.setVisibility(View.GONE);
             viewCardLayout.setVisibility(View.VISIBLE);
 
-            List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
+            List<FlashCard> listOfCards = cardSet.getflashCards();
 
             //displays the name of the cardSet
             btndeckName = findViewById(R.id.cardTitle);
@@ -217,8 +217,7 @@ public class FlashCardActivity extends AppCompatActivity {
 
                         flashCardManager.renameDeck(cardSet,deckName.getText().toString()  );
                         btndeckName.setText(cardSet.getDeckName());
-                        cardSetAdapter.notifyDataSetChanged();
-                        flashCardSetArrayAdapter.notifyDataSetChanged();
+
                     }
                 }
             });
@@ -233,7 +232,6 @@ public class FlashCardActivity extends AppCompatActivity {
         }
 
     }
-
 
     public void editFlashcard(FlashCard card, FlashCardSet cardSet) {
         if (card != null) {
@@ -268,7 +266,7 @@ public class FlashCardActivity extends AppCompatActivity {
                     if (!inputAnswer.getText().toString().isEmpty() && !inputQuestion.getText().toString().isEmpty()) {
 
                         // Edit the card with new inputs
-                        flashCardManager.editFlashCard(card, inputQuestion.getText().toString(), inputAnswer.getText().toString());
+                        flashCardManager.editFlashCard(cardSet,card, inputQuestion.getText().toString(), inputAnswer.getText().toString());
 
                         // Notify the adapter of data change
                         cardSetAdapter.notifyDataSetChanged();
@@ -323,12 +321,15 @@ public class FlashCardActivity extends AppCompatActivity {
         }
     }
 
+
     @Override
     public void onBackPressed() {
 
         if (viewCardLayout.getVisibility() == View.VISIBLE) {
+            flashCardSetArrayAdapter.notifyDataSetChanged();
             homeLayout.setVisibility(View.VISIBLE);
             viewCardLayout.setVisibility(View.GONE);
+
         } else {
             super.onBackPressed();
         }

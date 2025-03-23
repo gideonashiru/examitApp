@@ -122,8 +122,8 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
         if (cardSet != null) {
 
-            for (int i = 0; i < cardSet.getFlashCardsSets().size(); i++) {
-                FlashCard card = cardSet.getFlashCardsSets().get(i);
+            for (int i = 0; i < cardSet.getflashCards().size(); i++) {
+                FlashCard card = cardSet.getflashCards().get(i);
                 mocktestManager.addCardtoTest( mocktest, card);
             }
 
@@ -141,7 +141,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
             viewCardsLayout.setVisibility(View.VISIBLE);
             Button btnAddCardToTest = findViewById(R.id.addCardsToMocktest);
 
-            List<FlashCard> flashCards = cardSet.getFlashCardsSets();
+            List<FlashCard> flashCards = cardSet.getflashCards();
             TextView deckName = findViewById(R.id.cardSetName);
             deckName.setText(cardSet.getDeckName());
 

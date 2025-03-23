@@ -16,6 +16,7 @@ public class FlashCardSet extends StudyMaterial {
 
     private final List<FlashCard> flashCardDeck;
     private String deckName;
+    private int cardID;
 
     public FlashCardSet(String name) {
 
@@ -24,21 +25,23 @@ public class FlashCardSet extends StudyMaterial {
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
         setSuperVariables();
+        this.cardID = -1;
     }
 
-    public FlashCardSet(String name, String owner) {
+    public FlashCardSet(String deckName, String owner) {
         //force users to name deck
         super();
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
+        this.deckName = deckName;
         this.setOwner(owner);
 
+        this.cardID = -1;
         setSuperVariables();
     }
 
-    public FlashCardSet(String SID ,String username ,int type ,String name) {
+    public FlashCardSet(String SID ,String owner ,int type ,String name) {
         //force users to name deck
-        super(SID,username,name,type);
+        super(SID,owner,name,type);
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
     }
@@ -47,6 +50,9 @@ public class FlashCardSet extends StudyMaterial {
         this.setType(1);
     }
 
+    public int incrementCardID(){
+        return this.cardID++;
+    }
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);
     }
@@ -63,7 +69,7 @@ public class FlashCardSet extends StudyMaterial {
         this.deckName = name;
     }
 
-    public List<FlashCard> getFlashCardsSets() {
+    public List<FlashCard> getflashCards() {
         return this.flashCardDeck;
     }
 

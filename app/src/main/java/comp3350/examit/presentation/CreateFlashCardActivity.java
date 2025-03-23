@@ -74,10 +74,14 @@ public class CreateFlashCardActivity extends AppCompatActivity {
 
         builder.setPositiveButton("OK", (dialog, which) -> {
             String newSetName = input.getText().toString().trim();
-            if (flashCardManager.createFlashcardSet(newSetName)) {
-                flashcardSets = flashCardManager.getFlashCardSets();
+
+            if (!newSetName.isEmpty() && flashCardManager.isSetNameValid(newSetName) ) {
+
+                flashCardManager.createFlashcardSet(flashcardSets, newSetName);
                 flashCardSetArrayAdapter.notifyDataSetChanged();
-            }
+            } else
+                showError("Flashcard  Error","You already have a flashcard named '" + newSetName + "', please choose another name!",true);
+
         });
 
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
@@ -94,5 +98,17 @@ public class CreateFlashCardActivity extends AppCompatActivity {
             questionInput.setText("");
             answerInput.setText("");
         }
+
+    }
+
+    private void showError(String title, String message, boolean exitOnDismiss) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    if (exitOnDismiss) onBackPressed();
+                })
+                .setCancelable(false)
+                .show();
     }
 }

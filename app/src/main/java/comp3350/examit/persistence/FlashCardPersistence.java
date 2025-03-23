@@ -14,9 +14,12 @@ public interface FlashCardPersistence {
     public void insertCardSet(final FlashCardSet cardSet);
 
     ArrayList<FlashCard> getList(int setId); // Retrieves flashcards by flashcard set ID.
-    boolean insertFlashCard(FlashCard flashCard, int setId);
-    boolean updateFlashCard(FlashCard flashCard, int flashcardId);
-    boolean deleteFlashCard(int flashcardId);
-    public boolean isSetNameValid(String name);
+
+    // Deletes a flashcard by its ID.
+    public void deleteFlashCard(FlashCardSet set, FlashCard card);
+
     public void removeCardSet(final FlashCardSet cardSet);
+
+    public void updateSetName(FlashCardSet cardSet, String name);
+    public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a);
 }
