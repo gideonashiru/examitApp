@@ -56,10 +56,6 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         this.mocktestList.add(mathTest);
     }
 
-    public Mocktest getMocktestById(String materialId) {
-        return null;
-    }
-
     @Override
     public Mocktest getMocktestById(String materialId) {
         return null;

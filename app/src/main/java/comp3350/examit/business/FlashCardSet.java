@@ -43,7 +43,8 @@ public class FlashCardSet extends StudyMaterial {
     }
 
     public int incrementCardID(){
-        return this.cardID++;
+        this.cardID++;
+        return this.cardID;
     }
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);
