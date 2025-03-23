@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import comp3350.examit.application.Services;
-import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.business.MockTestManager;
+
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.MockQuestion;
@@ -36,7 +34,6 @@ public class MocktestPersistenceStub implements MocktestPersistence {
 
         id++;
         countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of Brazil?", "Brasília", id));
-        id++;
 
         Mocktest mathTest = new Mocktest("Simple Math Test", "f7e36138-66f7-453a-8913-0f3ff4e23a04");
         id = 0;
