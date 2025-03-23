@@ -164,7 +164,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         StringBuilder markdown = new StringBuilder();
         markdown.append("\n\n## Flashcard Set: ").append(flashCardSet.getDeckName()).append("\n\n");
 
-        List<FlashCard> cards = flashCardSet.getFlashCardsSets();
+        List<FlashCard> cards = flashCardSet.getflashCards();
         for (int i = 0; i < cards.size(); i++) {
             FlashCard card = cards.get(i);
             markdown.append("### Card ").append(i + 1).append("\n\n");

@@ -5,33 +5,41 @@ public class MockQuestion {
     private final String question;
     private final String answer;
     private String userAnswer;
+    private int questionId ;
 
-    public MockQuestion(String question, String answer){
+    public MockQuestion(String question, String answer, int id) {
+
         this.question = question;
         this.answer = answer;
         this.userAnswer = "";
+        this.questionId = id;
     }
 
-    public MockQuestion(String question, String answer, String userAnswer) {
-        this.question = question;
-        this.answer = answer;
-        this.userAnswer = userAnswer;
-    }
-
-    public void setUserAnswer(String input){
+    public void setUserAnswer(String input) {
         this.userAnswer = input;
     }
-    public String getUserAnswer(){return this.userAnswer;}
-    public boolean checkAnswer(){
+
+    public String getUserAnswer() {
+        return this.userAnswer;
+    }
+    public boolean checkAnswer() {
         return this.userAnswer.equals(this.answer);
     }
-    protected MockQuestion cloneMockQuestion() {
-        return  new MockQuestion(this.question,this.answer, this.userAnswer);
+
+    public void resetUserAnswer() {
+        this.userAnswer = "";
     }
 
-    public void resetUserAnswer(){this.userAnswer = "";}
-    public String getQuestion(){return this.question;}
-    public String getAnswer(){return this.answer;}
+    public String getQuestion() {
+        return this.question;
+    }
 
+    public String getAnswer() {
+        return this.answer;
+    }
+    public void setQuestionId(int id){
+       this.questionId = questionId;
+    }
+    public int getQuestionId(){return this.questionId;}
 
 }

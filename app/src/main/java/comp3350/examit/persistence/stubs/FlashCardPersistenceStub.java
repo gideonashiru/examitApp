@@ -1,7 +1,7 @@
 package comp3350.examit.persistence.stubs;
 
 import java.util.ArrayList;
-import java.util.Collections;
+
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
@@ -10,16 +10,16 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
 
-    private List<FlashCardSet> flashcardSets;
+    private final List<FlashCardSet> flashcardSets;
 
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet("sun");
-        FlashCardSet deckTwo = new FlashCardSet("ad");
-        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm");
-        FlashCardSet deckFour = new FlashCardSet("Comp sci");
+        FlashCardSet deckOne = new FlashCardSet("sun", "me");
+        FlashCardSet deckTwo = new FlashCardSet("ad", "me");
+        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm", "me");
+        FlashCardSet deckFour = new FlashCardSet("Comp sci", "me");
 
         deckOne.addFlashcard(new FlashCard("What is the capital of France?", "Paris"));
         deckOne.addFlashcard(new FlashCard("What is the largest planet in our solar system?", "Jupiter"));
@@ -48,14 +48,13 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets.add(deckTwo);
         flashcardSets.add(deckThree);
         flashcardSets.add(deckFour);
-
     }
 
     public List<FlashCardSet> getFlashCardSets(){
-        return Collections.unmodifiableList(this.flashcardSets);
+        return this.flashcardSets;
     }
 
-    public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
+    public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 
     }
@@ -64,40 +63,32 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
 
     //Checks if the input name, is a name of an already created Flashcard set
-    public boolean isSetNameValid(String name) {
 
-        boolean result = true;
-        int index = 0;
-
-        while (index < flashcardSets.size()) {
-            if (flashcardSets.get(index).getDeckName().equals(name)) {
-                result = false;
-                index = flashcardSets.size() + 1;
-            }
-            index++;
-        }
-
-        return result;
+    @Override
+    public void deleteFlashCard(FlashCardSet set, FlashCard card) {
+        set.removeFlashcard(card);
     }
 
+
+    @Override
+    public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a) {
+        //do nothing
+    }
     public void removeCardSet(FlashCardSet cardSet) {
         this.flashcardSets.remove(cardSet);
     }
 
     @Override
-    public FlashCardSet getFlashCardSetById(String setId) {
-        return null;
+    public void updateSetName(FlashCardSet cardSet, String name) {
+
     }
 
     @Override
-    public ArrayList<FlashCard> getList(String setId) {
+    public ArrayList<FlashCard> getList(int setId) {
         return null;
     }
 
-    @Override
-    public boolean removeFlashCard(int flashcardId) {
-        return false;
-    }
+
 
 
 

@@ -12,6 +12,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
@@ -19,7 +20,7 @@ import comp3350.examit.R;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 
-public class CreateFlashCardActivity extends Activity {
+public class CreateFlashCardActivity extends AppCompatActivity {
 
     private EditText questionInput, answerInput;
     private ListView flashcardSetList;
@@ -72,11 +73,15 @@ public class CreateFlashCardActivity extends Activity {
         builder.setView(input);
 
         builder.setPositiveButton("OK", (dialog, which) -> {
-            String newCardsetName = input.getText().toString().trim();
-            if (flashCardManager.createFlashcardSet(newCardsetName)) {
-                flashcardSets = flashCardManager.getFlashCardSets();
+            String newSetName = input.getText().toString().trim();
+
+            if (!newSetName.isEmpty() && flashCardManager.isSetNameValid(newSetName) ) {
+
+                flashCardManager.createFlashcardSet(flashcardSets, newSetName);
                 flashCardSetArrayAdapter.notifyDataSetChanged();
-            }
+            } else
+                showError("Flashcard  Error","You already have a flashcard named '" + newSetName + "', please choose another name!",true);
+
         });
 
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
@@ -93,5 +98,17 @@ public class CreateFlashCardActivity extends Activity {
             questionInput.setText("");
             answerInput.setText("");
         }
+
+    }
+
+    private void showError(String title, String message, boolean exitOnDismiss) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    if (exitOnDismiss) onBackPressed();
+                })
+                .setCancelable(false)
+                .show();
     }
 }

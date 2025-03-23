@@ -209,7 +209,7 @@ public class FolderActivity extends Activity {
             String B = "Title: " + ((FlashCardSet)material).getDeckName();
             materialTitle.setText(B);
             String showMessage = "";
-            List<FlashCard> flashCardDeck =((FlashCardSet)material).getFlashCardsSets();
+            List<FlashCard> flashCardDeck =((FlashCardSet)material).getflashCards();
             for(int i=0;i< flashCardDeck.size();i++){
                 String question = flashCardDeck.get(i).getQuestion();
                 String ans = flashCardDeck.get(i).getAnswer();

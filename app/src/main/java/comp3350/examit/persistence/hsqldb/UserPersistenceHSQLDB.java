@@ -36,10 +36,10 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         String userType = rs.getString("userType");
 
         if ("Teacher".equals(userType)) {
-            // Assumes your Teacher class uses a constructor that accepts username, email, and password.
-            return new Teacher(username, email, passwordHash);
+            // Create a Teacher object. (Assumes your Teacher class uses the constructor that accepts username, email, and password.)
+            return new Teacher(userId,username, email, passwordHash);
         } else if ("Student".equals(userType)) {
-            return new Student(username, email, passwordHash);
+            return new Student(userId,username, email, passwordHash);
         }
         return null;
     }

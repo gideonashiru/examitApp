@@ -11,7 +11,7 @@ public class MockQuestionTest {
 
     @Before
     public void setUp() {
-        mockQuestion = new MockQuestion("What is 2 + 2?", "4");
+      //  mockQuestion = new MockQuestion("What is 2 + 2?", "4");
     }
 
     @Test
