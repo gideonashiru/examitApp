@@ -18,17 +18,13 @@ public class FlashCardManager {
     public FlashCardManager(Context context) {
         this.context = context;
         this.flashCardPersistence = Services.getFcPersistence();
-
     }
-
 
     public List<FlashCardSet> getFlashCardSets() {
         return this.flashCardPersistence.getFlashCardSets();
     }
 
-
     public void createFlashcardSet(List<FlashCardSet> sets, String newSetName) {
-
             FlashCardSet newSet = new FlashCardSet(newSetName, Services.getCurrentUser().getUserId() );
             sets.add(newSet);
             flashCardPersistence.insertCardSet(newSet);
@@ -36,7 +32,6 @@ public class FlashCardManager {
     }
 
     public boolean isSetNameValid(String name) {
-
         List<FlashCardSet> allCardSets = flashCardPersistence.getFlashCardSets();
         boolean result = true;
         int index = 0;
@@ -61,6 +56,7 @@ public class FlashCardManager {
         FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
         FlashCard card = new FlashCard(question, answer, selectedSet.incrementCardID());
         selectedSet.addFlashcard(card);
+
         flashCardPersistence.insertFlashcard(card, selectedSet);
         showToast("New flashcard added to " + selectedSet.getDeckName());
         return true;
@@ -68,16 +64,13 @@ public class FlashCardManager {
 
 
     public void deleteFlashCardSet(List<FlashCardSet> allSets, FlashCardSet cardSet) {
-
-        if (cardSet != null) {
-            allSets.remove(cardSet);
-            flashCardPersistence.removeCardSet(cardSet);
-        }
+        allSets.remove(cardSet);
+        flashCardPersistence.removeCardSet(cardSet);
     }
 
     public void deleteFlashCard(FlashCardSet cardSet, FlashCard card) {
-       cardSet.removeFlashcard(card);
        flashCardPersistence.deleteFlashCard(cardSet, card); // for database
+       cardSet.removeFlashcard(card);
     }
 
     public void renameDeck(FlashCardSet cardSet, String newDeckName) {

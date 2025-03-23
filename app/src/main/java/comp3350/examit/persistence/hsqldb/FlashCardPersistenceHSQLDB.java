@@ -199,7 +199,8 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
     // Inserts a new flashcard set.
     @Override
-    public void insertCardSet(final FlashCardSet cardSet) {
+    public void insertCardSet(FlashCardSet cardSet) {
+
         Connection conn = null;
         try {
             conn = connection();

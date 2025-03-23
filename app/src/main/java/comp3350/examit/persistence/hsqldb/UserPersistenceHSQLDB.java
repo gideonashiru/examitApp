@@ -49,7 +49,7 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         try (final Connection conn = connection()) {
             // Insert into the users table
             String sqlUser = "INSERT INTO users (userId, username, email, passwordHash, userType) VALUES (?, ?, ?, ?, ?)";
-            System.out.println("Here it is");
+
             try (PreparedStatement pst = conn.prepareStatement(sqlUser)) {
                 pst.setString(1, user.getUserId()); // The user should have a UUID already generated in its constructor
                 pst.setString(2, user.getUsername());

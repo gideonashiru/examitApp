@@ -1,5 +1,6 @@
 package comp3350.examit.objects;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -56,8 +57,8 @@ public class Mocktest extends StudyMaterial {
         return super.getID();
     }
 
-    public double getTestResult() {
-        return this.testResult;
+    public BigDecimal getTestResult() {
+        return BigDecimal.valueOf(this.testResult);
     }
 
     public void setTestResult(double result) {

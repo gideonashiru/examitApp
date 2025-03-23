@@ -102,13 +102,16 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
     @Override
     public void deleteMockTest(Mocktest test){
-        String sql = "DELETE FROM mockTests WHERE materialId = ?";
+
+        String sql = "DELETE FROM studyMaterial WHERE materialId = ?";
 
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
+           // System.out.println("id is "+test.getTestID());
             pst.setString(1, test.getID());
 
-            pst.executeUpdate();
+            int x = pst.executeUpdate();
+           // System.out.println("x is "+x);
         } catch (SQLException e) {
             e.printStackTrace();
 
@@ -143,7 +146,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             stmt.setString(1, test.getTestID()); //
             stmt.setString(2, test.getID()); //gets the study material id
             stmt.setString(3, test.getTestName());
-            stmt.setDouble(4, test.getTestResult());
+            stmt.setBigDecimal(4, test.getTestResult());
 
             if (stmt.executeUpdate() == 0) {
                 conn.rollback();
@@ -183,8 +186,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         try (Connection conn = connection();
              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
 
-            System.out.println("test result - " + test.getTestResult());
-            preparedStatement.setDouble(1, test.getTestResult());
+            preparedStatement.setBigDecimal(1, test.getTestResult());
             preparedStatement.setString(2, test.getTestID()); // Set the testId parameter
 
             int rowsAffected = preparedStatement.executeUpdate(); //NOT UPDATING

@@ -15,13 +15,11 @@ import comp3350.examit.persistence.MocktestPersistence;
 
 public class MockTestManager {
     private final MocktestPersistence mocktestPersistence;
-    private final Context context;
     private int questionId = 0;
 
 
     public MockTestManager(Context context) {
         this.mocktestPersistence = Services.getMtPersistence(); //can change this from db to stub
-        this.context = context;
     }
 
     public void addMocktest(Mocktest test){
@@ -31,8 +29,6 @@ public class MockTestManager {
     public List<Mocktest> getMocktests() {
         return mocktestPersistence.getMocktestList();
     }
-
-    //write method to delete a mocktest?
 
     public List<MockQuestion> getMocktestQuestions(Mocktest test) {
         return Collections.unmodifiableList(test.getMocktestQuestions());

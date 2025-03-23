@@ -20,6 +20,7 @@ import android.widget.ViewFlipper;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -34,10 +35,11 @@ public class FlashCardActivity extends AppCompatActivity {
     private List<FlashCardSet> listOfCardSets;
 
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
-    private Button btndeleteFlashcard, btnEditFlashcard, btndeckName ;
+    private Button btndeleteFlashcard, btnEditFlashcard, btndeckName;
     private LinearLayout homeLayout, viewCardLayout;
     private ArrayAdapter<FlashCard> cardSetAdapter;
     private FlashCardManager flashCardManager;
+    private ListView flashcardsListview, cardSetsListView;
 
 
     @Override
@@ -72,7 +74,6 @@ public class FlashCardActivity extends AppCompatActivity {
                 public View getView(int position, View convertView, @NonNull ViewGroup parent) {
                     View view = super.getView(position, convertView, parent);
 
-                    //fc = flashcard
                     TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
                     fcSetName.setText(listOfCardSets.get(position).getDeckName());
 
@@ -81,14 +82,14 @@ public class FlashCardActivity extends AppCompatActivity {
 
             };
 
-            final ListView listView = (ListView) findViewById(R.id.listflashcardsets);
-            listView.setAdapter(flashCardSetArrayAdapter);
-            listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+            cardSetsListView = (ListView) findViewById(R.id.listflashcardsets);
+            cardSetsListView.setAdapter(flashCardSetArrayAdapter);
+            cardSetsListView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
             AtomicReference<FlashCardSet> cardSet = new AtomicReference<>();
 
             //User chooses a flashcard set they want to either add to or look at it's contents
-            listView.setOnItemClickListener((parent, view, position, id) -> {
+            cardSetsListView.setOnItemClickListener((parent, view, position, id) -> {
 
                 cardSet.set(listOfCardSets.get(position));
                 Toast.makeText(this, "Selected: " + cardSet.get().getDeckName(), Toast.LENGTH_SHORT).show();
@@ -111,7 +112,7 @@ public class FlashCardActivity extends AppCompatActivity {
 
         Intent intent = new Intent(this, CreateFlashCardActivity.class);
         startActivity(intent);
-
+        //finish();
     }
 
     public void deleteCardSet(FlashCardSet cardSet) {
@@ -124,7 +125,7 @@ public class FlashCardActivity extends AppCompatActivity {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
 
-                    flashCardManager.deleteFlashCardSet( listOfCardSets ,cardSet);
+                    flashCardManager.deleteFlashCardSet(listOfCardSets, cardSet);
                     flashCardSetArrayAdapter.notifyDataSetChanged();
                 }
             });
@@ -172,7 +173,7 @@ public class FlashCardActivity extends AppCompatActivity {
                 }
             };
 
-            ListView flashcardsListview = findViewById(R.id.flashcards);
+            flashcardsListview = findViewById(R.id.flashcards);
             flashcardsListview.setAdapter(cardSetAdapter);
             flashcardsListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
@@ -215,7 +216,7 @@ public class FlashCardActivity extends AppCompatActivity {
 
                     if (!deckName.getText().toString().isEmpty()) {
 
-                        flashCardManager.renameDeck(cardSet,deckName.getText().toString()  );
+                        flashCardManager.renameDeck(cardSet, deckName.getText().toString());
                         btndeckName.setText(cardSet.getDeckName());
 
                     }
@@ -266,7 +267,7 @@ public class FlashCardActivity extends AppCompatActivity {
                     if (!inputAnswer.getText().toString().isEmpty() && !inputQuestion.getText().toString().isEmpty()) {
 
                         // Edit the card with new inputs
-                        flashCardManager.editFlashCard(cardSet,card, inputQuestion.getText().toString(), inputAnswer.getText().toString());
+                        flashCardManager.editFlashCard(cardSet, card, inputQuestion.getText().toString(), inputAnswer.getText().toString());
 
                         // Notify the adapter of data change
                         cardSetAdapter.notifyDataSetChanged();
@@ -337,9 +338,23 @@ public class FlashCardActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
-        super.onResume();
-        listOfCardSets = flashCardManager.getFlashCardSets();
+
+        if (flashcardsListview != null) {
+            flashcardsListview.clearChoices();
+            flashcardsListview.requestLayout();
+        }
+
+        if(cardSetsListView != null) {
+            cardSetsListView.clearChoices();
+            cardSetsListView.requestLayout();
+        }
+
+        listOfCardSets.clear();
+        listOfCardSets.addAll(flashCardManager.getFlashCardSets());
         flashCardSetArrayAdapter.notifyDataSetChanged();
+        super.onResume();
+
+
     }
 
 

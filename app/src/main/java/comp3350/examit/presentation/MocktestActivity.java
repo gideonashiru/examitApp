@@ -12,9 +12,11 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import comp3350.examit.R;
@@ -24,12 +26,13 @@ import comp3350.examit.objects.MockQuestion;
 
 public class MocktestActivity extends AppCompatActivity {
 
-    private ListView testsList;
+    private ListView testsList, testQuestionsListview;
     private List<Mocktest> mocktestList;
     private ArrayAdapter<Mocktest> testArrayAdapter;
     private LinearLayout testHomelayout, takeTestLayout;
     private MockTestManager mocktestManager;
     private Mocktest selectedTest = null;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,11 +57,11 @@ public class MocktestActivity extends AppCompatActivity {
 
         btnTaketest.setOnClickListener(v -> takeTest(selectedTest));
         btnCreatetest.setOnClickListener(v -> createTest());
-        btnDeletetest.setOnClickListener(v -> deleteTest(selectedTest) );
+        btnDeletetest.setOnClickListener(v -> deleteTest(selectedTest));
     }
 
     private void deleteTest(Mocktest selectedTest) {
-        mocktestManager.deleteMockTest(selectedTest , mocktestList);
+        mocktestManager.deleteMockTest(selectedTest, mocktestList);
         testArrayAdapter.notifyDataSetChanged();
     }
 
@@ -75,7 +78,9 @@ public class MocktestActivity extends AppCompatActivity {
 
                 Mocktest test = mocktestList.get(position);
                 text1.setText(test.getTestName());
-                text2.setText("Latest test result: " + (test.getTestResult() == -1.00 ? "Not taken yet" : test.getTestResult() + "%"));
+                text2.setText("Latest test result: " +
+                        (test.getTestResult().compareTo(new BigDecimal("-1.00")) == 0 ?
+                                "Not taken yet" : test.getTestResult().toPlainString() + "%"));
 
                 return view;
             }
@@ -98,7 +103,7 @@ public class MocktestActivity extends AppCompatActivity {
         takeTestLayout.setVisibility(View.VISIBLE);
 
         TextView testNameView = findViewById(R.id.testName);
-        ListView testListview = findViewById(R.id.tests);
+        testQuestionsListview = findViewById(R.id.tests);
         Button submit = findViewById(R.id.btnSubmitTest);
 
         testNameView.setText(test.getTestName());
@@ -114,9 +119,9 @@ public class MocktestActivity extends AppCompatActivity {
                 return view;
             }
         };
-        testListview.setAdapter(testQuestionArrayAdapter);
-        testListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-        testListview.setOnItemClickListener((parent, view, position, id) -> askQuestion(questions.get(position), test, position));
+        testQuestionsListview.setAdapter(testQuestionArrayAdapter);
+        testQuestionsListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        testQuestionsListview.setOnItemClickListener((parent, view, position, id) -> askQuestion(questions.get(position), test, position));
 
         submit.setOnClickListener(v -> submitTest(test, questions));
     }
@@ -173,9 +178,18 @@ public class MocktestActivity extends AppCompatActivity {
 
     @Override
     protected void onResume() {
+
+        if (testsList != null) {
+            testsList.clearChoices();
+            testsList.requestLayout();
+        }
+
+        mocktestList.clear();
+        mocktestList.addAll(mocktestManager.getMocktests());
+
+        testArrayAdapter.notifyDataSetChanged();
+        //setupTestListView();
         super.onResume();
-        mocktestList = mocktestManager.getMocktests();
-        setupTestListView();
-        //testArrayAdapter.notifyDataSetChanged();
+
     }
 }
