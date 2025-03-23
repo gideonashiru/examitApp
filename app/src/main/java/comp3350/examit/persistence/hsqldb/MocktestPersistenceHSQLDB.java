@@ -100,6 +100,20 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         }
         return test;
     }
+    @Override
+    public void deleteMockTest(Mocktest test){
+        String sql = "DELETE FROM mockTests WHERE materialId = ?";
+
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, test.getID());
+
+            pst.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+        }
+    }
 
     @Override
     //For inserting a mock test into the DB

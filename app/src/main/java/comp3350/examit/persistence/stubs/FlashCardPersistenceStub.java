@@ -16,10 +16,10 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet("sun");
-        FlashCardSet deckTwo = new FlashCardSet("ad");
-        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm");
-        FlashCardSet deckFour = new FlashCardSet("Comp sci");
+        FlashCardSet deckOne = new FlashCardSet("sun", "me");
+        FlashCardSet deckTwo = new FlashCardSet("ad", "me");
+        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm", "me");
+        FlashCardSet deckFour = new FlashCardSet("Comp sci", "me");
 
         deckOne.addFlashcard(new FlashCard("What is the capital of France?", "Paris"));
         deckOne.addFlashcard(new FlashCard("What is the largest planet in our solar system?", "Jupiter"));

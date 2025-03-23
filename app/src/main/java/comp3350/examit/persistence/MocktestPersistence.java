@@ -8,6 +8,9 @@ import comp3350.examit.objects.MockQuestion;
 
 public interface MocktestPersistence {
     List<Mocktest> getMocktestList();
+
+    void deleteMockTest(Mocktest test);
+
     public void insertMockTest(Mocktest test);
     public void updateTestResult(Mocktest test);
     public boolean isTestNameValid(String name);

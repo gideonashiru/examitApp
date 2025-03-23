@@ -18,16 +18,6 @@ public class FlashCardSet extends StudyMaterial {
     private String deckName;
     private int cardID;
 
-    public FlashCardSet(String name) {
-
-        //force users to name deck
-        super();
-        this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
-        setSuperVariables();
-        this.cardID = -1;
-    }
-
     public FlashCardSet(String deckName, String owner) {
         //force users to name deck
         super();
@@ -44,6 +34,8 @@ public class FlashCardSet extends StudyMaterial {
         super(SID,owner,name,type);
         this.flashCardDeck = new ArrayList<>();
         this.deckName = name;
+        this.cardID = -1;
+        setSuperVariables();
     }
     private void setSuperVariables(){
         this.setTitle(this.deckName);

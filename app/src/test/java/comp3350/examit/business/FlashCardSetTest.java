@@ -16,7 +16,7 @@ public class FlashCardSetTest {
         FlashCard flashCard2 = new FlashCard("HIIII","hello");
 
 
-        cardSet = new FlashCardSet("COMP 3350 MIDTERM");
+        cardSet = new FlashCardSet("COMP 3350 MIDTERM", "me");
         assertEquals(cardSet.getDeckName(), "COMP 3350 MIDTERM");
 
         cardSet.addFlashcard(flashCard1);

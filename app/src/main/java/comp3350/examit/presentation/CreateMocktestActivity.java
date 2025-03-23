@@ -127,7 +127,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
                 mocktestManager.addCardtoTest( mocktest, card);
             }
 
-            showMessage("Flashcards Added", "All cards from " + cardSet.getDeckName() + " added to the mock test.");
+            showMessage("Flashcards Added", "All "+ cardSet.getflashCards().size() +" cards in <" + cardSet.getDeckName() + "> added to the mock test.");
         } else {
             showError("No Set Selected", "Please select a flashcard set.", false);
         }

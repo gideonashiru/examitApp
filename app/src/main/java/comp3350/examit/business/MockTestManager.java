@@ -58,8 +58,12 @@ public class MockTestManager {
     }
 
     public Mocktest createNewMocktest(String testName){
-        //return new Mocktest(testName, "f7e36138-66f7-453a-8913-0f3ff4e23a04");
         return new Mocktest(testName, Services.getCurrentUser().getUserId() );
+    }
+
+    public void deleteMockTest(Mocktest test, List<Mocktest> listOfTests){
+        listOfTests.remove(test);
+        mocktestPersistence.deleteMockTest(test);//delete in db
     }
 
     public int gradeQuestions(List<MockQuestion> test) {

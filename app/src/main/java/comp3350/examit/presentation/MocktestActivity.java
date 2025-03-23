@@ -41,6 +41,8 @@ public class MocktestActivity extends AppCompatActivity {
 
         Button btnTaketest = findViewById(R.id.btnTakeMocktest);
         Button btnCreatetest = findViewById(R.id.btnCreateMocktest);
+        Button btnDeletetest = findViewById(R.id.btnDeleteMocktest);
+
         testsList = findViewById(R.id.mocktests);
         testHomelayout = findViewById(R.id.seeAlltests);
         takeTestLayout = findViewById(R.id.takeAtest);
@@ -52,6 +54,12 @@ public class MocktestActivity extends AppCompatActivity {
 
         btnTaketest.setOnClickListener(v -> takeTest(selectedTest));
         btnCreatetest.setOnClickListener(v -> createTest());
+        btnDeletetest.setOnClickListener(v -> deleteTest(selectedTest) );
+    }
+
+    private void deleteTest(Mocktest selectedTest) {
+        mocktestManager.deleteMockTest(selectedTest , mocktestList);
+        testArrayAdapter.notifyDataSetChanged();
     }
 
     private void setupTestListView() {
@@ -139,8 +147,6 @@ public class MocktestActivity extends AppCompatActivity {
 
         int grade = mocktestManager.gradeQuestions(questions);
         mocktestManager.calculateTestResult(test, grade, questions.size());
-//        mocktestList = mocktestManager.getMocktests();
-//        setupTestListView();
         testArrayAdapter.notifyDataSetChanged();
 
         new AlertDialog.Builder(this)

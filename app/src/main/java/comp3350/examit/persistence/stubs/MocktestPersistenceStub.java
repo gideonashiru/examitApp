@@ -66,6 +66,11 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     @Override
+    public void deleteMockTest(Mocktest test) {
+        mocktestList.remove(test);
+    }
+
+    @Override
     public void insertMockTest(Mocktest test) {
         mocktestList.add(test);
     }
@@ -80,8 +85,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     public void insertFlashcardToTest(FlashCard f, Mocktest test) {
-        //   MockTestManager manager = new MockTestManager();
-        //manager.addCardtoTest(test,f);
+    //do nothing
     }
 
     @Override
