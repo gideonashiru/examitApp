@@ -1,6 +1,6 @@
 package comp3350.examit.objects;
 
-import comp3350.examit.objects.FlashCard;
+
 import org.junit.Before;
 import org.junit.Test;
 
