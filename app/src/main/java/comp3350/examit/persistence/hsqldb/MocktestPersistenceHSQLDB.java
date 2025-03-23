@@ -43,13 +43,17 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             while (rs.next()) {
 
                 String testId = rs.getString("testId");
+                String materialId = rs.getString("materialId");
                 String testName = rs.getString("testName");
                 double testResult = rs.getDouble("testResult");
                 String owner = rs.getString("owner");
-                Mocktest test = new Mocktest(testId, owner, 3, testName, testResult); // creates mock test
+
+                Mocktest test = new Mocktest(testId, materialId, owner, 3, testName, testResult); // creates mock test
 
                 // now get and add its questions
                 String questionQuery = "SELECT * FROM mockQuestions WHERE testId = ?";
+
+                System.out.println("curr test own id - "+test.getTestID());
 
                 try (PreparedStatement stmt2 = conn.prepareStatement(questionQuery)) {
                     stmt2.setString(1, testId); // Set the testId parameter
@@ -88,11 +92,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             pst.setString(1, materialId);
             try (ResultSet rs = pst.executeQuery()) {
                 if (rs.next()) {
+                    String testId = rs.getString("testId");
                     String testName = rs.getString("testName");
                     double testResult = rs.getDouble("testResult");
                     String owner = rs.getString("owner");
                     // Construct a new Mocktest. Adjust constructor as needed.
-                    test = new Mocktest(materialId, owner, 3, testName, testResult);
+                    test = new Mocktest(testId, materialId, owner, 3, testName, testResult);
                 }
             }
         } catch (SQLException e) {
@@ -102,16 +107,13 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
     @Override
     public void deleteMockTest(Mocktest test){
-
         String sql = "DELETE FROM studyMaterial WHERE materialId = ?";
 
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
-           // System.out.println("id is "+test.getTestID());
             pst.setString(1, test.getID());
 
-            int x = pst.executeUpdate();
-           // System.out.println("x is "+x);
+            pst.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
 
@@ -191,7 +193,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
             int rowsAffected = preparedStatement.executeUpdate(); //NOT UPDATING
             if (rowsAffected == 0) {
-                System.out.println("No rows updated. Check if testId exists.");
+                System.out.println("No rows updated. Check if testId exists.id -" + test.getTestID());
             }
 
 

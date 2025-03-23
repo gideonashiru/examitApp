@@ -58,8 +58,8 @@ public class MockTestManager {
     }
 
     public void deleteMockTest(Mocktest test, List<Mocktest> listOfTests){
-        listOfTests.remove(test);
         mocktestPersistence.deleteMockTest(test);//delete in db
+        listOfTests.remove(test);
     }
 
     public int gradeQuestions(List<MockQuestion> test) {

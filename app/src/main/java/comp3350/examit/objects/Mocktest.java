@@ -25,11 +25,11 @@ public class Mocktest extends StudyMaterial {
     }
 
 
-    public Mocktest(String SID, String owner, int type, String name, double testResult) {
+    public Mocktest(String testID, String SID, String owner, int type, String name, double testResult) {
         //force users to name deck
         super(SID, owner, name, type);
 
-        this.testID = UUID.randomUUID().toString();
+        this.testID = testID;
         this.mockQuestionList = new ArrayList<>();
         this.testName = name;
         this.testResult = testResult;
