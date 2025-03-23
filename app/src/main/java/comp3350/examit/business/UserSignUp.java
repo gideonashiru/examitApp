@@ -16,48 +16,37 @@ public class UserSignUp {
 
 
     public String registerUser(String username, String email, String password, String userType) {
+        String errorMessage = "";
+
         // Basic field validation
         if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            return "All fields are required.";
+            errorMessage = "All fields are required.";
+        } else if (!isValidEmail(email)) {
+            errorMessage = "Invalid email format. Please enter a valid email address.";
+        } else if (!isValidUsername(username)) {
+            errorMessage = "Username can only contain letters, digits, underscores (3–15 chars).";
+        } else if (!isValidPassword(password)) {
+            errorMessage = "Password must be at least 6 characters long, contain at least one digit.";
+        } else if (userDatabase.checkUsernameExists(username)) {
+            errorMessage = "Username is already taken.";
+        } else if (userDatabase.checkUserExists(email)) {
+            errorMessage = "Email is already registered.";
+        } else if (!userType.equalsIgnoreCase("Student") && !userType.equalsIgnoreCase("Teacher")) {
+            errorMessage = "Error: Invalid user type.";
         }
 
-        // Improved email check
-        if (!isValidEmail(email)) {
-            return "Invalid email format. Please enter a valid email address.";
+        // If any validation failed, return the error message.
+        if (!errorMessage.isEmpty()) {
+            return errorMessage;
         }
 
-        // Improved username check
-        if (!isValidUsername(username)) {
-            return "Username can only contain letters, digits, underscores (3–15 chars).";
-        }
-
-        // Improved password check
-        if (!isValidPassword(password)) {
-            return "Password is too weak. It must be at least 8 characters long, " +
-                    "contain at least one uppercase letter, one lowercase letter, " +
-                    "one digit, and one special character.";
-        }
-
-        // Check if the username is already taken
-        if (userDatabase.checkUsernameExists(username)) {
-            return "Username is already taken.";
-        }
-
-        // Check if the email is already registered
-        if (userDatabase.checkUserExists(email)) {
-            return "Email is already registered.";
-        }
-
-        // Hash the password before storing
+        // Hash the password before storing.
         String hashedPassword = PasswordManager.hashPassword(password);
-
         User newUser;
         if (userType.equalsIgnoreCase("Student")) {
             newUser = new Student(username, email, hashedPassword);
-        } else if (userType.equalsIgnoreCase("Teacher")) {
-            newUser = new Teacher(username, email, hashedPassword);
         } else {
-            return "Error: Invalid user type.";
+            newUser = new Teacher(username, email, hashedPassword);
         }
 
         boolean success = userDatabase.addUser(newUser);
@@ -82,9 +71,9 @@ public class UserSignUp {
         return username.matches("^[A-Za-z0-9_]{3,15}$");
     }
 
-    // At least 8 characters, 1 digit, 1 uppercase, 1 lowercase, 1 special char
+    // At least 6 characters, 1 digit, 1 lowercase,
     private boolean isValidPassword(String password) {
-        String passwordRegex = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$";
+        String passwordRegex = "^(?=.*[0-9])(?=.*[a-z]).{6,}$";
         return password.matches(passwordRegex);
     }
 }

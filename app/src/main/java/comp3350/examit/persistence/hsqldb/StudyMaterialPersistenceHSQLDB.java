@@ -7,6 +7,7 @@ import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
 public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence {
+
     private final String dbPath;
 
     public StudyMaterialPersistenceHSQLDB(String dbPath) {
