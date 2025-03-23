@@ -26,7 +26,7 @@ public class UserSignUp {
         } else if (!isValidUsername(username)) {
             errorMessage = "Username can only contain letters, digits, underscores (3–15 chars).";
         } else if (!isValidPassword(password)) {
-            errorMessage = "Password must be at least 6 characters long, contain at least one digit.";
+            errorMessage = "Password must be at least 6 characters long and should contain at least one digit.";
         } else if (userDatabase.checkUsernameExists(username)) {
             errorMessage = "Username is already taken.";
         } else if (userDatabase.checkUserExists(email)) {
