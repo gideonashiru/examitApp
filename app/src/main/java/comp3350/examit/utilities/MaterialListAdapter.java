@@ -1,4 +1,4 @@
-package comp3350.examit.objects;
+package comp3350.examit.utilities;
 
 import android.content.Context;
 import android.widget.ArrayAdapter;
@@ -8,6 +8,8 @@ import androidx.annotation.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import comp3350.examit.objects.StudyMaterial;
 
 public class MaterialListAdapter extends ArrayAdapter<StudyMaterial> {
 

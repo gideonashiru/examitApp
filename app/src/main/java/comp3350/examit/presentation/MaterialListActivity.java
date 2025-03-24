@@ -19,9 +19,8 @@ import android.widget.TextView;
 import java.util.List;
 
 import comp3350.examit.R;
-import comp3350.examit.objects.MaterialListAdapter;
+import comp3350.examit.utilities.MaterialListAdapter;
 import comp3350.examit.persistence.StudyMaterialPersistence;
-import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
