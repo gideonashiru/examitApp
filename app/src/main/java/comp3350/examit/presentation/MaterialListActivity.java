@@ -54,7 +54,7 @@ public class MaterialListActivity extends Activity {
             materialList = studyMaterialDB.getList();
             //For now, I want this part to be done in getList() instead
             for (StudyMaterial sm: materialList) {
-                sm.addTags(tagDB.getTagsByMaterialId(sm.getID()));
+                SMAccess.getTags(sm, tagDB);
             }
             //materialList.add(testItem1);
             //materialList.add(testItem2);
