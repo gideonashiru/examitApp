@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.application.Services;
@@ -27,6 +28,7 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.R;
+import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
 public class ViewContentActivity extends Activity {
@@ -36,6 +38,8 @@ public class ViewContentActivity extends Activity {
     private LinearLayout homeLayout, viewCardLayout, viewGuideLayout;
 
     private StudyMaterialPersistence studyMaterialDB;
+
+    private FlashCardPersistence flashcardDB;
 
 
     @Override
@@ -66,6 +70,21 @@ public class ViewContentActivity extends Activity {
             case 1:
                 //Flashcards
                 //viewFlashcards((FlashCardSet) studyMaterial);
+                flashcardDB = Services.getFlashCardPersistence();
+                List<FlashCardSet> listOfSets = flashcardDB.getFlashCardSets();
+                FlashCardSet target = null;
+                for (FlashCardSet oneSet: listOfSets
+                     ) {
+                    if(Objects.equals(oneSet.getID(), studyMaterialID)){
+                        target = oneSet;
+                        System.out.println("Found");
+                        break;
+                    }
+                }
+
+                if(target != null){
+                    viewFlashcards(target);
+                }
                 break;
             case 2:
                 //Study Guide
@@ -90,7 +109,7 @@ public class ViewContentActivity extends Activity {
             homeLayout.setVisibility(View.GONE);
             viewCardLayout.setVisibility(View.VISIBLE);
 
-            List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
+            List<FlashCard> listOfCards = cardSet.getflashCards();
 
             //displays the name of the cardSet
             Button btndeckName = findViewById(R.id.cardTitle);
