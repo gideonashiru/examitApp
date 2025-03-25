@@ -22,4 +22,10 @@ public interface FlashCardPersistence {
 
     public void updateSetName(FlashCardSet cardSet, String name);
     public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a);
+
+    boolean insertFlashCard(FlashCard flashCard, int setId);
+
+    boolean updateFlashCard(FlashCard flashCard, int flashcardId);
+
+    boolean deleteFlashCard(int flashcardId);
 }

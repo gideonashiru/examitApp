@@ -175,6 +175,21 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
     }
 
+    @Override
+    public boolean insertFlashCard(FlashCard flashCard, int setId) {
+        return false;
+    }
+
+    @Override
+    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
+        return false;
+    }
+
+    @Override
+    public boolean deleteFlashCard(int flashcardId) {
+        return false;
+    }
+
 
     // Deletes a flashcard by its ID.
     @Override
