@@ -23,6 +23,8 @@ import comp3350.examit.utilities.MaterialListAdapter;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
+import comp3350.examit.utilities.SMAccess;
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 
@@ -63,7 +65,7 @@ public class MaterialListActivity extends Activity {
 
                     text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
-                    text3.setText(materialList.get(position).tagInOne());
+                    text3.setText(SMAccess.tagInOne(materialList.get(position)));
 
                     return view;
                 }
