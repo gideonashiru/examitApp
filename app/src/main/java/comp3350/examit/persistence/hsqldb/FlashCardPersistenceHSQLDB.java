@@ -38,7 +38,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
             ResultSet rs = preparedStatement.executeQuery();
 
             while (rs.next()) {
-
+                System.out.println("FlashcardPersistenceHSQLDB functioning");
                 String setId = rs.getString("setId");
                 String deckName = rs.getString("deckName");
                 String owner = rs.getString("owner");
