@@ -10,6 +10,7 @@ public interface FlashCardPersistence {
 
     List<FlashCardSet> getCurrentUserFlashCardSets(String currentUserID);
 
+    public FlashCardSet getFlashCardSetById(String setId);
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet);
     public void insertCardSet(final FlashCardSet cardSet);
 

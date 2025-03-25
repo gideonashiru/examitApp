@@ -47,7 +47,7 @@ public class ViewContentActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_content);
         studyMaterialDB = Services.getScPersistence();
-
+        flashcardDB = Services.getFcPersistence();
         Intent intent = getIntent();
         String studyMaterialID = intent.getStringExtra("studyMaterial");
         System.out.println(studyMaterialID);
@@ -68,25 +68,13 @@ public class ViewContentActivity extends Activity {
 
         switch (studyMaterialType){
             case 1:
-                System.out.println("Running");
+
                 //Flashcards
                 //viewFlashcards((FlashCardSet) studyMaterial);
-                flashcardDB = Services.getFlashCardPersistence();
-                List<FlashCardSet> listOfSets = flashcardDB.getFlashCardSets();
-                System.out.println(listOfSets.size());
-                FlashCardSet target = null;
-                for (FlashCardSet oneSet: listOfSets
-                     ) {
 
-                    if(Objects.equals(oneSet.getID(), studyMaterialID)){
-                        target = oneSet;
-                        System.out.println("Found");
-                        break;
-                    }
-                }
-
-                if(target != null){
-                    viewFlashcards(target);
+                studyMaterial = flashcardDB.getFlashCardSetById(studyMaterialID);
+                if(studyMaterial != null){
+                    viewFlashcards((FlashCardSet) studyMaterial);
                 }
                 break;
             case 2:
