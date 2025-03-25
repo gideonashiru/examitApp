@@ -1,7 +1,7 @@
 package comp3350.examit.persistence.stubs;
 
 import java.util.ArrayList;
-
+import java.util.Collections;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
@@ -10,16 +10,16 @@ import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardPersistenceStub implements FlashCardPersistence {
 
-    private final List<FlashCardSet> flashcardSets;
+    private List<FlashCardSet> flashcardSets;
 
     public FlashCardPersistenceStub(){
         flashcardSets = new ArrayList<>();
 
         //5 temporary flashcards sets
-        FlashCardSet deckOne = new FlashCardSet("sun", "me");
-        FlashCardSet deckTwo = new FlashCardSet("ad", "me");
-        FlashCardSet deckThree = new FlashCardSet("Chemistry midterm", "me");
-        FlashCardSet deckFour = new FlashCardSet("Comp sci", "me");
+        FlashCardSet deckOne = new FlashCardSet("123","someone",1,"Set 1");
+        FlashCardSet deckTwo = new FlashCardSet("1234","someone",1,"Set 2");
+        FlashCardSet deckThree = new FlashCardSet("12345","someone",1,"Set 3");
+        FlashCardSet deckFour = new FlashCardSet("123456","someone",1,"Set 4");
 
         deckOne.addFlashcard(new FlashCard("What is the capital of France?", "Paris"));
         deckOne.addFlashcard(new FlashCard("What is the largest planet in our solar system?", "Jupiter"));
@@ -48,13 +48,14 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets.add(deckTwo);
         flashcardSets.add(deckThree);
         flashcardSets.add(deckFour);
+
     }
 
-    public List<FlashCardSet> getFlashCardSets(){
-        return this.flashcardSets;
+    public List<FlashCardSet> getFlashCardsSets(){
+        return Collections.unmodifiableList(this.flashcardSets);
     }
 
-    public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
+    public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 
     }
@@ -63,24 +64,24 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
 
     //Checks if the input name, is a name of an already created Flashcard set
+    public boolean isSetNameValid(String name) {
 
-    @Override
-    public void deleteFlashCard(FlashCardSet set, FlashCard card) {
-        set.removeFlashcard(card);
+        boolean result = true;
+        int index = 0;
+
+        while (index < flashcardSets.size()) {
+            if (flashcardSets.get(index).getDeckName().equals(name)) {
+                result = false;
+                index = flashcardSets.size() + 1;
+            }
+            index++;
+        }
+
+        return result;
     }
 
-
-    @Override
-    public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a) {
-        //do nothing
-    }
     public void removeCardSet(FlashCardSet cardSet) {
         this.flashcardSets.remove(cardSet);
-    }
-
-    @Override
-    public void updateSetName(FlashCardSet cardSet, String name) {
-
     }
 
     @Override
@@ -88,7 +89,20 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         return null;
     }
 
+    @Override
+    public boolean insertFlashCard(FlashCard flashCard, int setId) {
+        return false;
+    }
 
+    @Override
+    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
+        return false;
+    }
+
+    @Override
+    public boolean deleteFlashCard(int flashcardId) {
+        return false;
+    }
 
 
 
