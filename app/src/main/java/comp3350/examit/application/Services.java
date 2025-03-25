@@ -5,10 +5,12 @@ import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.MocktestPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.TagPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.persistence.stubs.MocktestPersistenceStub;
@@ -21,6 +23,8 @@ public class Services {
     private static UserPersistence userPersistence = null;
     private static MocktestPersistence mocktestPersistence = null;
     private static User CurrentUser = null ;
+
+    private static TagPersistence tagPersistence = null;
 
     public static synchronized FlashCardPersistence getFlashCardPersistence() {
         if (flashCardPersistence == null)
@@ -76,6 +80,14 @@ public class Services {
             userPersistence = new UserPersistenceHSQLDB(Main.getDBPathName());  // Create instance only once
         }
         return userPersistence;
+    }
+
+    public static TagPersistence getTagPersistence() {
+        if (tagPersistence == null) {
+
+            tagPersistence = new TagPersistenceHSQLDB(Main.getDBPathName());  // Create instance only once
+        }
+        return tagPersistence;
     }
     public static void setCurrentUser(User theCurrentUser){
         CurrentUser = theCurrentUser;
