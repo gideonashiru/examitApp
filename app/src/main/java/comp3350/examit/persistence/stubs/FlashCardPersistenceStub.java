@@ -60,6 +60,11 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         return Collections.emptyList();
     }
 
+    @Override
+    public FlashCardSet getFlashCardSetById(String setId) {
+        return null;
+    }
+
     public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 

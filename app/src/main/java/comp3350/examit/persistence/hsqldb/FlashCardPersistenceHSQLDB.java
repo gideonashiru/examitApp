@@ -23,6 +23,54 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
+    @Override
+    public FlashCardSet getFlashCardSetById(String setId) {
+        FlashCardSet set = null;
+        String sql = "SELECT setId, deckName, owner FROM flashCardSets fcs " +
+                "JOIN studyMaterial sm ON fcs.setId = sm.materialId WHERE sm.materialId = ?";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, setId);
+            try (ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    String deckName = rs.getString("deckName");
+                    String owner = rs.getString("owner");
+                    // Create a FlashCardSet using an appropriate constructor.
+                    // For example, if your FlashCardSet has a constructor that takes (setId, owner, deckName):
+                    set = new FlashCardSet(setId, owner, 1, deckName);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving flashcard set by id: " + setId, e);
+        }
+        if(set != null){
+            ArrayList<FlashCard> flashcards = new ArrayList<>();
+            sql = "SELECT * FROM flashcards WHERE setId = ?";
+            try (Connection conn = connection();
+                 PreparedStatement pst = conn.prepareStatement(sql)) {
+                pst.setString(1, set.getID());
+                try (ResultSet rs = pst.executeQuery()) {
+                    while (rs.next()) {
+                        String question = rs.getString("question");
+                        String answer = rs.getString("answer");
+                        int cardId = rs.getInt("flashcardId");
+                        flashcards.add(new FlashCard(question, answer, cardId));
+                    }
+                }
+
+                for (FlashCard oneCard: flashcards
+                     ) {
+                    set.addFlashcard(oneCard);
+                }
+
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return set;
+    }
+
     // Retrieves all flashcard sets from the database.
     @Override
     public List<FlashCardSet> getFlashCardSets() {
