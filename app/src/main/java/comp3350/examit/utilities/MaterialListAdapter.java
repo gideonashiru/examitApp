@@ -39,7 +39,7 @@ public class MaterialListAdapter extends ArrayAdapter<StudyMaterial> {
             final FilterResults results = new FilterResults();
             final String prefixString = prefix.toString().toLowerCase();
 
-            if (prefixString == null || prefix.length() == 0) {
+            if (prefix.length() == 0) {
 
                 ArrayList<StudyMaterial> list = new ArrayList<StudyMaterial>(original);
 

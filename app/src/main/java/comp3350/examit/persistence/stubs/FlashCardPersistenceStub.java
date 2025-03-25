@@ -55,6 +55,11 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         return Collections.unmodifiableList(this.flashcardSets);
     }
 
+    @Override
+    public List<FlashCardSet> getFlashCardSets() {
+        return Collections.emptyList();
+    }
+
     public void  insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 
@@ -85,8 +90,23 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
     }
 
     @Override
+    public void updateSetName(FlashCardSet cardSet, String name) {
+
+    }
+
+    @Override
+    public void updateFlashCard(FlashCardSet set, FlashCard flashCard, String q, String a) {
+
+    }
+
+    @Override
     public ArrayList<FlashCard> getList(int setId) {
         return null;
+    }
+
+    @Override
+    public void deleteFlashCard(FlashCardSet set, FlashCard card) {
+
     }
 
     @Override
