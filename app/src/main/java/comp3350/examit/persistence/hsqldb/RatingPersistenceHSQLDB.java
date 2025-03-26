@@ -10,10 +10,11 @@ import java.util.List;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
 
-//table name : Rating
+//table name : rating
+//auto id
 // forgin key :  SMID
-// second colomn :rate
-// third colomn recording the  people  that rate the study material : ratedPeople
+// third  colomn :rate
+// forth colomn recording the  people  that rate the study material : ratedPeople
 public class RatingPersistenceHSQLDB {
 
     private final String dbPath;
@@ -26,9 +27,9 @@ public class RatingPersistenceHSQLDB {
     }
 
     //if return rating =0 , thats mean no one rate this study material before
-    public int getRating(String StudyMaterialID){
-        int rating =0 ;
-        String query = "SELECT rate FROM Rating where SMID = ?";
+    public double getRating(String StudyMaterialID){
+        double rating =0 ;
+        String query = "SELECT rate FROM rating where SMID = ?";
 
         try (Connection conn = connection();
              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
@@ -49,7 +50,7 @@ public class RatingPersistenceHSQLDB {
     //get number people that rated  the studyMaterial
     public int getRatingPeople(String StudyMaterialID){
         int ratedPeople =0 ;
-        String query = "SELECT ratedPeople FROM Rating where SMID = ?";
+        String query = "SELECT ratedPeople FROM rating where SMID = ?";
 
         try (Connection conn = connection();
              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
@@ -68,13 +69,13 @@ public class RatingPersistenceHSQLDB {
         return ratedPeople;
     }
 
-    public void updateRating(int newRate , String StudyMaterialID) {
+    public void updateRating(double newRate , String StudyMaterialID) {
 
-        String query = "UPDATE Rating SET rate = ? WHERE SMID = ?";
+        String query = "UPDATE rating SET rate = ? WHERE SMID = ?";
         try (Connection conn = connection();
              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
 
-            preparedStatement.setInt(1, newRate);
+            preparedStatement.setDouble(1, newRate);
             preparedStatement.setString(2,StudyMaterialID); // Set the testId parameter
 
             int rowsAffected = preparedStatement.executeUpdate(); //NOT UPDATING
@@ -87,7 +88,7 @@ public class RatingPersistenceHSQLDB {
     }
     public void updateRatingPeople(int newCountPeople , String StudyMaterialID) {
 
-        String query = "UPDATE Rating SET ratedPeople = ? WHERE SMID = ?";
+        String query = "UPDATE rating SET ratedPeople = ? WHERE SMID = ?";
         try (Connection conn = connection();
              PreparedStatement preparedStatement = conn.prepareStatement(query)) {
 
@@ -103,16 +104,16 @@ public class RatingPersistenceHSQLDB {
         }
     }
 
-    public void insertRatingData(String StudyMaterialID , int rating , int newCountPeople){
+    public void insertRatingData(String StudyMaterialID , double rating , int newCountPeople){
         Connection conn;
         try {
             conn = connection();
 
             // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
-            String sqlRating = "INSERT INTO Rating VALUES ( ?, ?, ?);";
+            String sqlRating = "INSERT INTO  rating (SMID, rate, ratedPeople) VALUES ( ?, ?, ?);";
             PreparedStatement ratingIn = conn.prepareStatement(sqlRating);
             ratingIn.setString(1, StudyMaterialID);
-            ratingIn.setInt(2, rating); // Ensure mocktest has a getOwner() method.
+            ratingIn.setDouble(2, rating); // Ensure mocktest has a getOwner() method.
             ratingIn.setInt(3,  newCountPeople);
 
 
@@ -127,7 +128,7 @@ public class RatingPersistenceHSQLDB {
     }
 
     public void deleteRatingData(String StudyMaterialID){
-        String sql = "DELETE FROM Rating WHERE SMID = ?";
+        String sql = "DELETE FROM rating WHERE SMID = ?";
 
         try (Connection conn = connection();
              PreparedStatement psql = conn.prepareStatement(sql)) {
