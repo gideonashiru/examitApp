@@ -2,6 +2,7 @@ package comp3350.examit.persistence.stubs;
 
 import java.util.ArrayList;
 
+import java.util.Collections;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
@@ -50,8 +51,9 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         flashcardSets.add(deckFour);
     }
 
-    public List<FlashCardSet> getFlashCardSets(){
-        return this.flashcardSets;
+    @Override
+    public List<FlashCardSet> getCurrentUserFlashCardSets(String currentUserID) {
+        return Collections.unmodifiableList(this.flashcardSets);
     }
 
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet){

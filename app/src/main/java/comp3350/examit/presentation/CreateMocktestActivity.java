@@ -44,9 +44,9 @@ public class CreateMocktestActivity extends AppCompatActivity {
         Button btnOpenFlashcardSet = findViewById(R.id.btnOpenFlashcardSet);
         Button btnDone = findViewById(R.id.btnDoneCrtgTest);
 
-        mocktestManager = new MockTestManager(this);
-        FlashCardManager flashCardManager = new FlashCardManager(this);
-        flashCardSets = flashCardManager.getFlashCardSets();
+        mocktestManager = new MockTestManager(this, Services.getMtPersistence());
+        FlashCardManager flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        flashCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
 
         promptMocktestName();
@@ -55,28 +55,44 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
     private void promptMocktestName() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Please, enter a name for the mock test you want to make:");
+        builder.setTitle("Enter a name for the mock test and an optional #tag:");
 
-        final EditText input = new EditText(this);
-        builder.setView(input);
+        // Create a LinearLayout to hold the inputs
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 20, 50, 20);
+
+        // Mock test name input
+        final EditText inputName = new EditText(this);
+        inputName.setHint("Mock Test Name");
+        layout.addView(inputName);
+
+        // Tag input (optional)
+        final EditText inputTag = new EditText(this);
+        inputTag.setHint("#Tag (Optional)");
+        layout.addView(inputTag);
+
+        builder.setView(layout);
 
         builder.setPositiveButton("OK", (dialog, which) -> {
-            String testName = input.getText().toString().trim();
+            String testName = inputName.getText().toString().trim();
+            String testTag = inputTag.getText().toString().trim();
 
-            if (!testName.isEmpty() && mocktestManager.isTestNameValid(testName)) {
+            if (!testName.isEmpty() && mocktestManager.isTestNameValid(testName, Services.getCurrentUser().getUserId())) {
+                // Create mock test with tag
+                mocktest = mocktestManager.createNewMocktest(testName, testTag, Services.getCurrentUser().getUserId());
 
-                mocktest = mocktestManager.createNewMocktest(testName);
                 Toast.makeText(CreateMocktestActivity.this, "Your mock test '" + testName + "' is created!", Toast.LENGTH_LONG).show();
             } else {
                 showError("Mocktest Name Error", "Invalid or duplicate test name.", true);
             }
-
         });
 
         builder.setNegativeButton("Cancel", (dialog, which) -> onBackPressed());
         builder.setCancelable(false);
         builder.show();
     }
+
 
     private void setupFlashcardSetList(Button btnTestFromSet, Button btnOpenFlashcardSet, Button btnDone) {
 
@@ -127,7 +143,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
                 mocktestManager.addCardtoTest( mocktest, card);
             }
 
-            showMessage("Flashcards Added", "All "+ cardSet.getflashCards().size() +" cards in <" + cardSet.getDeckName() + "> added to the mock test.");
+            showMessage("Flashcards Added", "All "+ cardSet.getflashCards().size() +" cards in < " + cardSet.getDeckName() + " > were added to the mock test.");
         } else {
             showError("No Set Selected", "Please select a flashcard set.", false);
         }
@@ -201,7 +217,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        flashCardSets = Services.getFlashCardPersistence().getFlashCardSets();
+        flashCardSets = Services.getFlashCardPersistence().getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
         cardSetArrayAdapter.notifyDataSetChanged();
     }
 

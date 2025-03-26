@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import comp3350.examit.R;
+import comp3350.examit.application.Services;
 import comp3350.examit.business.MockTestManager;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.MockQuestion;
@@ -39,8 +40,8 @@ public class MocktestActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mocktest_layout);
 
-        mocktestManager = new MockTestManager(this);
-        mocktestList = mocktestManager.getMocktests();
+        mocktestManager = new MockTestManager(this, Services.getMtPersistence());
+        mocktestList = mocktestManager.getCurrentUserMocktests(Services.getCurrentUser().getUserId());
 
         Button btnTaketest = findViewById(R.id.btnTakeMocktest);
         Button btnCreatetest = findViewById(R.id.btnCreateMocktest);
@@ -185,10 +186,9 @@ public class MocktestActivity extends AppCompatActivity {
         }
 
         mocktestList.clear();
-        mocktestList.addAll(mocktestManager.getMocktests());
+        mocktestList.addAll(mocktestManager.getCurrentUserMocktests(Services.getCurrentUser().getUserId()));
 
         testArrayAdapter.notifyDataSetChanged();
-        //setupTestListView();
         super.onResume();
 
     }

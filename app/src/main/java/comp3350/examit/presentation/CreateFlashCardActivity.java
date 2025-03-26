@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.List;
 
 import comp3350.examit.R;
+import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 
@@ -41,8 +42,8 @@ public class CreateFlashCardActivity extends AppCompatActivity {
         Button btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
 
         // Initialize FlashCardManager
-        flashCardManager = new FlashCardManager(this);
-        flashcardSets = flashCardManager.getFlashCardSets();
+        flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        flashcardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
         // Set up the list adapter
         flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, flashcardSets) {
@@ -67,26 +68,41 @@ public class CreateFlashCardActivity extends AppCompatActivity {
 
     private void showCreateFlashcardSetDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Enter a name for the flashcard set:");
+        builder.setTitle("Enter a name for the flashcard set and an optional #tag:");
 
-        final EditText input = new EditText(this);
-        builder.setView(input);
+        // Create a LinearLayout to hold both input fields
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 20, 50, 20);
+
+        // Flashcard set name input
+        final EditText inputName = new EditText(this);
+        inputName.setHint("Flashcard Set Name");
+        layout.addView(inputName);
+
+        // Flashcard set tag input
+        final EditText inputTag = new EditText(this);
+        inputTag.setHint("#Tag (Optional)");
+        layout.addView(inputTag);
+
+        builder.setView(layout);
 
         builder.setPositiveButton("OK", (dialog, which) -> {
-            String newSetName = input.getText().toString().trim();
+            String newSetName = inputName.getText().toString().trim();
+            String newInputTag = inputTag.getText().toString().trim();
 
-            if (!newSetName.isEmpty() && flashCardManager.isSetNameValid(newSetName) ) {
-
-                flashCardManager.createFlashcardSet(flashcardSets, newSetName);
+            if (!newSetName.isEmpty() && flashCardManager.isSetNameValid(newSetName, Services.getCurrentUser().getUserId())) {
+                flashCardManager.createFlashcardSet(flashcardSets, newSetName, newInputTag, Services.getCurrentUser().getUserId());
                 flashCardSetArrayAdapter.notifyDataSetChanged();
-            } else
-                showError("Flashcard  Error","You already have a flashcard named '" + newSetName + "', please choose another name!",true);
-
+            } else {
+                showError("Flashcard Error", "You already have a flashcard named '" + newSetName + "', please choose another name!", true);
+            }
         });
 
         builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
         builder.show();
     }
+
 
     //Creates a flashcard and save it here
     private void saveFlashcard() {

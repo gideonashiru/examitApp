@@ -135,7 +135,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     }
 
     private void showFlashcardSetSelection() {
-        List<FlashCardSet> flashcardSets = flashcardPersistence.getFlashCardSets();
+        List<FlashCardSet> flashcardSets = flashcardPersistence.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
         if (flashcardSets.isEmpty()) {
             Toast.makeText(this, "No flashcard sets available", Toast.LENGTH_SHORT).show();

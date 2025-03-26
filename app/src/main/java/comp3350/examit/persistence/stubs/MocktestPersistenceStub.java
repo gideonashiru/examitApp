@@ -59,7 +59,7 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     @Override
-    public List<Mocktest> getMocktestList() {
+    public List<Mocktest> getMocktestList(String currUser) {
         return Collections.unmodifiableList(this.mocktestList);
     }
 

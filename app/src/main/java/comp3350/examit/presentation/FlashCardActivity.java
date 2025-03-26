@@ -1,7 +1,5 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.viewFlipper;
-
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -15,16 +13,15 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
+import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
@@ -33,7 +30,6 @@ import comp3350.examit.objects.FlashCard;
 public class FlashCardActivity extends AppCompatActivity {
 
     private List<FlashCardSet> listOfCardSets;
-
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
     private Button btndeleteFlashcard, btnEditFlashcard, btndeckName;
     private LinearLayout homeLayout, viewCardLayout;
@@ -48,10 +44,9 @@ public class FlashCardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_flashcard_home);
 
         //gets user flashcards
-        flashCardManager = new FlashCardManager(this);
-        listOfCardSets = flashCardManager.getFlashCardSets();
+        flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        listOfCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
-        ViewFlipper flipview = findViewById(viewFlipper);
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
 
@@ -350,7 +345,7 @@ public class FlashCardActivity extends AppCompatActivity {
         }
 
         listOfCardSets.clear();
-        listOfCardSets.addAll(flashCardManager.getFlashCardSets());
+        listOfCardSets.addAll(flashCardManager.getCurrentUserFlashCardSets( Services.getCurrentUser().getUserId() ));
         flashCardSetArrayAdapter.notifyDataSetChanged();
         super.onResume();
 

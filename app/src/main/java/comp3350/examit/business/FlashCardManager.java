@@ -1,38 +1,41 @@
 package comp3350.examit.business;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.widget.Toast;
 
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.FlashCardPersistence;
-import comp3350.examit.application.Services;
 
 public class FlashCardManager {
     private final FlashCardPersistence flashCardPersistence;
     private final Context context ;
 
 
-    public FlashCardManager(Context context) {
+    public FlashCardManager(Context context, FlashCardPersistence fp) {
         this.context = context;
-        this.flashCardPersistence = Services.getFcPersistence();
+        this.flashCardPersistence = fp;
     }
 
-    public List<FlashCardSet> getFlashCardSets() {
-        return this.flashCardPersistence.getFlashCardSets();
+    public List<FlashCardSet> getCurrentUserFlashCardSets(String currUser) {
+        return this.flashCardPersistence.getCurrentUserFlashCardSets(currUser);
     }
 
-    public void createFlashcardSet(List<FlashCardSet> sets, String newSetName) {
-            FlashCardSet newSet = new FlashCardSet(newSetName, Services.getCurrentUser().getUserId() );
+    public void createFlashcardSet(List<FlashCardSet> sets, String newSetName, String tag, String userID ) {
+
+            FlashCardSet newSet = new FlashCardSet(newSetName, userID );
+            Tag newTag = new Tag(newSet.getID(), tag);
+            newSet.addTag(newTag);
+
             sets.add(newSet);
             flashCardPersistence.insertCardSet(newSet);
             showToast("Your flashcard '" + newSetName + "' is created!");
     }
 
-    public boolean isSetNameValid(String name) {
-        List<FlashCardSet> allCardSets = flashCardPersistence.getFlashCardSets();
+    public boolean isSetNameValid(String name, String currUserID) {
+        List<FlashCardSet> allCardSets = getCurrentUserFlashCardSets(currUserID );
         boolean result = true;
         int index = 0;
 

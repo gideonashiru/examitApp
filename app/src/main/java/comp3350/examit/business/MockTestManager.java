@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MockTestManager {
@@ -18,24 +18,24 @@ public class MockTestManager {
     private int questionId = 0;
 
 
-    public MockTestManager(Context context) {
-        this.mocktestPersistence = Services.getMtPersistence(); //can change this from db to stub
+    public MockTestManager(Context context, MocktestPersistence mp) {
+        this.mocktestPersistence = mp;//can change this from db to stub
     }
 
     public void addMocktest(Mocktest test){
         mocktestPersistence.insertMockTest(test);
         questionId = 0;
     }
-    public List<Mocktest> getMocktests() {
-        return mocktestPersistence.getMocktestList();
+    public List<Mocktest> getCurrentUserMocktests(String currUserID) {
+        return mocktestPersistence.getMocktestList(currUserID);
     }
 
     public List<MockQuestion> getMocktestQuestions(Mocktest test) {
         return Collections.unmodifiableList(test.getMocktestQuestions());
     }
 
-    public boolean isTestNameValid(String name) {
-        List<Mocktest> mocktestList = mocktestPersistence.getMocktestList();
+    public boolean isTestNameValid(String name, String currUser) {
+        List<Mocktest> mocktestList = mocktestPersistence.getMocktestList(currUser);
         boolean result = true;
 
         for (int i = 0; i < mocktestList.size(); i++) {
@@ -53,8 +53,12 @@ public class MockTestManager {
         questionId++;
     }
 
-    public Mocktest createNewMocktest(String testName){
-        return new Mocktest(testName, Services.getCurrentUser().getUserId() );
+    public Mocktest createNewMocktest(String testName,String testTag, String currUser){
+
+        Mocktest mocktest = new Mocktest(testName, currUser);
+        Tag newTag = new Tag(mocktest.getID(), testTag);
+        mocktest.addTag(newTag);
+        return mocktest;
     }
 
     public void deleteMockTest(Mocktest test, List<Mocktest> listOfTests){

@@ -8,7 +8,7 @@ import comp3350.examit.objects.MockQuestion;
 
 public interface MocktestPersistence {
     Mocktest getMocktestById(String materialId);
-    List<Mocktest> getMocktestList();
+    List<Mocktest> getMocktestList(String currUserID);
 
     void deleteMockTest(Mocktest test);
 
