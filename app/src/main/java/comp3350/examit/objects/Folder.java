@@ -3,6 +3,7 @@ package comp3350.examit.objects;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
+import comp3350.examit.utilities.StudyMaterialManager;
 public class Folder {
 
 
@@ -27,34 +28,11 @@ public class Folder {
     //add study material into the folder
     public void FavourtingStudyMaterial(String filename , StudyMaterial materialSID) {
         // have the folder
-        if (Folders.containsKey(filename)){
-            if(Folders.get(filename)!=null){
-                List<StudyMaterial> folderList = Folders.get(filename);
-                if(materialSID !=null){
-                    assert folderList != null;
-                    folderList.add(materialSID);
-                }
-
-            }
-        }
-        else{
-            System.out.print("Folder not found");
-        }
+        StudyMaterialManager.FavouringStudyMaterial( Folders,  filename ,  materialSID);
     }
     //remove study material into the folder
     public void UnfavourtingStudyMaterial(String filename ,  String materialSID) {
-        if (Folders.containsKey(filename)){
-
-            List<StudyMaterial> folderList = Folders.get(filename);
-            if(materialSID !=null){
-                assert folderList != null;
-                folderList.remove(materialSID);
-            }
-
-
-        }else{
-            System.out.print("Folder not found");
-        }
+        StudyMaterialManager.UnfavouringStudyMaterial( Folders,  filename ,  materialSID);
     }
     //remove folder
     public void removefolder(String filename ) {
