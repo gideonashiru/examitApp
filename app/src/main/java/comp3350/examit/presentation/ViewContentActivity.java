@@ -108,7 +108,7 @@ public class ViewContentActivity extends Activity {
 
             //displays the cards contents in  cardSet in a list
 //            cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCards) {
-            ArrayAdapter<FlashCard> cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, listOfCards) {
+            ArrayAdapter<FlashCard> cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_1, android.R.id.text1, listOfCards) {
 
                 @NonNull
                 @Override
