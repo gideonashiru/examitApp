@@ -73,7 +73,11 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
         return ratedPeople;
     }
     //update rating and ratedPeople
-    public void updateRatingAndRatedPeople(double newRate , String StudyMaterialID) {
+    //return boolean
+    // if false than no rating record of that studymaterial  or  the sm does not exist
+    //if true successfully implement
+
+    public boolean updateRatingAndRatedPeople(double newRate , String StudyMaterialID) {
 
         String query = "UPDATE rating SET rate = ? WHERE SMID = ?";
         try (Connection conn = connection();
@@ -84,7 +88,8 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
 
             int rowsAffected = preparedStatement.executeUpdate(); //NOT UPDATING
             if (rowsAffected == 0) {
-                throw new PersistenceException("No rows updated. Check if StudyMaterialID exist -" + StudyMaterialID, null);
+                //throw new PersistenceException("No rows updated. Check if StudyMaterialID exist -" + StudyMaterialID, null);
+                return false;
             }
         } catch (SQLException e) {
             throw new PersistenceException("Error updating rating result for: "+newRate, e);
@@ -108,7 +113,7 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
         //query2return
         updateRatingPeople(query2return+1,StudyMaterialID);
 
-
+        return true;
     }
     // update rated user count by study material id
     private void updateRatingPeople(int newCountPeople , String StudyMaterialID) {

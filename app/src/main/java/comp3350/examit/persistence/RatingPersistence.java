@@ -8,7 +8,7 @@ public interface RatingPersistence {
     //get current rated user count by study material id
     public int getRatingPeople(String StudyMaterialID);
     // update rating by study  material id
-    public void updateRatingAndRatedPeople(double newRate , String StudyMaterialID) ;
+    public boolean updateRatingAndRatedPeople(double newRate , String StudyMaterialID) ;
     //insert new rating data
     public void insertRatingData(String StudyMaterialID , double rating , int newCountPeople );
     //delete exist rating  data
