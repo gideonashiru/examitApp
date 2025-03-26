@@ -35,6 +35,7 @@ import comp3350.examit.objects.Tag;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.StudyMaterialPersistence;
+import comp3350.examit.persistence.TagPersistence;
 //or get userStub ,getUserPersistence()
 import comp3350.examit.application.Services;
 
@@ -62,6 +63,7 @@ public class FolderActivity extends Activity {
         //currently empty
         StudyMaterialPersistence SM = Services.getScPersistence();
         //get current user
+        //study  material of the owner will be implement  in the user persistence , so  this current loop may not need it
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
         if( isFirstLoad ) {
@@ -79,15 +81,20 @@ public class FolderActivity extends Activity {
 
 
 
+
+
+
+
         // Folder setup
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = new ArrayList<>();
         // Call the correct method (with a lowercase 't')
         ArrayList<Tag> tagObjects = A.tagsInDB();
         // Convert Tag objects to String names
-        for (Tag t : tagObjects) {
-            FoldersNameList.add(t.getTag());
-        }
+            for (Tag t : tagObjects) {
+                FoldersNameList.add(t.getTag());
+            }
+
         MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();
@@ -115,6 +122,7 @@ public class FolderActivity extends Activity {
 
             listView.setOnItemClickListener((parent, view, position, id) -> {
                 //display foldername(tag)
+
                 Thefolder.set(FoldersNameList.get(position));
                 Toast.makeText(this, "Selected: " + Thefolder.get(), Toast.LENGTH_SHORT).show();
             });
