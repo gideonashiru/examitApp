@@ -47,7 +47,7 @@ public class RatingHelper {
         //second call the helper class to calculate new avg rating
         double resultArray[] = AvgRating.caculateNewAvgRating(NewAvgRating,oldAvgRating,OldPeopleCount);
         double newRating = resultArray[0];
-        int newNumOfPeople = (int)resultArray[1];
+        //this line is not needed, since updateRatingAndRatedPeople will auto update the count of people : int newNumOfPeople = (int)resultArray[1];
         //finally update data in the db
         boolean isThereRecord = RatingInstance.updateRatingAndRatedPeople(newRating,smID);
         //if it return false thats mean there is not rating record of the studyMaterial

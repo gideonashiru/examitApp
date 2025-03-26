@@ -8,7 +8,7 @@ public class AvgRating {
         int numOfPeople = oldNumberOfPeople;
         ratingaccumulate = ratingaccumulate(oldRating,numOfPeople);
         double newCurrentRating =(ratingaccumulate+ newRating)/(numOfPeople+1);
-        double[] returnArray = new double[]{newCurrentRating,numOfPeople};
+        double[] returnArray = new double[]{newCurrentRating,numOfPeople+1};
         return returnArray;
     }
     private static double ratingaccumulate(double avgRate, int numOFPeople){
