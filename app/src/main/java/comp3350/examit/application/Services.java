@@ -22,7 +22,7 @@ public class Services {
     private static MocktestPersistence mocktestPersistence = null;
     private static User CurrentUser = null ;
 
-    public static synchronized FlashCardPersistence getFlashCardPersistence() {
+    public static synchronized FlashCardPersistence getFlashCardStubPersistence() {
         if (flashCardPersistence == null)
             flashCardPersistence = new FlashCardPersistenceStub();
 
@@ -38,7 +38,7 @@ public class Services {
         return studyGuidePersistence;
     }
 
-    public static synchronized FlashCardPersistence getFcPersistence() {
+    public static synchronized FlashCardPersistence getFlashCardDBPersistence() {
 
         if (flashCardPersistence == null)
             flashCardPersistence = new FlashCardPersistenceHSQLDB(Main.getDBPathName());
@@ -55,14 +55,14 @@ public class Services {
         return studyMaterialPersistence;
     }
 
-    public static synchronized MocktestPersistence getMtPersistence() {
+    public static synchronized MocktestPersistence getMocktestDBPersistence() {
 
         if (mocktestPersistence == null) {
             mocktestPersistence = new MocktestPersistenceHSQLDB(Main.getDBPathName());
         }
         return mocktestPersistence;
     }
-    public static synchronized MocktestPersistence getMocktestPersistence() {
+    public static synchronized MocktestPersistence getMocktestStubPersistence() {
 
         if (mocktestPersistence == null) {
             mocktestPersistence = new MocktestPersistenceStub();

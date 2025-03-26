@@ -40,7 +40,7 @@ public class MocktestActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mocktest_layout);
 
-        mocktestManager = new MockTestManager(this, Services.getMtPersistence());
+        mocktestManager = new MockTestManager(this, Services.getMocktestDBPersistence());
         mocktestList = mocktestManager.getCurrentUserMocktests(Services.getCurrentUser().getUserId());
 
         Button btnTaketest = findViewById(R.id.btnTakeMocktest);

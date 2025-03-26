@@ -42,7 +42,7 @@ public class CreateFlashCardActivity extends AppCompatActivity {
         Button btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
 
         // Initialize FlashCardManager
-        flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
         flashcardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
         // Set up the list adapter

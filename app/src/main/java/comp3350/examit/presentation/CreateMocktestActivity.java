@@ -44,8 +44,8 @@ public class CreateMocktestActivity extends AppCompatActivity {
         Button btnOpenFlashcardSet = findViewById(R.id.btnOpenFlashcardSet);
         Button btnDone = findViewById(R.id.btnDoneCrtgTest);
 
-        mocktestManager = new MockTestManager(this, Services.getMtPersistence());
-        FlashCardManager flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        mocktestManager = new MockTestManager(this, Services.getMocktestDBPersistence());
+        FlashCardManager flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
         flashCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
 
@@ -217,7 +217,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        flashCardSets = Services.getFlashCardPersistence().getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
+        flashCardSets = Services.getFlashCardDBPersistence().getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
         cardSetArrayAdapter.notifyDataSetChanged();
     }
 

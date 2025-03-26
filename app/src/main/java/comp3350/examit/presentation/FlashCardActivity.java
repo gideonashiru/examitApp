@@ -44,7 +44,7 @@ public class FlashCardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_flashcard_home);
 
         //gets user flashcards
-        flashCardManager = new FlashCardManager(this, Services.getFcPersistence());
+        flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
         listOfCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
 
         homeLayout = findViewById(R.id.homeLayout);
