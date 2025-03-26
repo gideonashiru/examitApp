@@ -41,12 +41,12 @@ public class SMAccess {
     }
 
     public static double getAvgRatingBySMID(StudyMaterial sm){
-        //return -1 mean not record
+        //return 0 mean not record
         return RatingHelper.getRatingById(sm.getID());
 
     }
     public static int getPeopleRatedBySMID(StudyMaterial sm){
-        //return -1 mean not record
+        //return 0 mean not record
         return RatingHelper.getNumOfPeopleRatedById(sm.getID());
     }
 

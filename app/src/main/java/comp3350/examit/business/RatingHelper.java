@@ -16,18 +16,18 @@ public class RatingHelper {
     }
 
     //return rating of the study material by materialID
-    // return -1 means fail
+    // return 0 means fail
     public static double getRatingById(String smID){
 
-        double returnRating = -1;
+        double returnRating = 0;
         returnRating = RatingInstance.getRating(smID);
         return returnRating;
     }
     // return people that rated the study material by materialID
-    // return -1 means fail
-    //if  it return -1 just display rating =0 user =0;
+    // return  means fail
+    //if  it return 0 just display rating =0 user =0;
     public static int getNumOfPeopleRatedById(String smID){
-        int returnNumOfPeopleRated = -1;
+        int returnNumOfPeopleRated = 0;
         returnNumOfPeopleRated = RatingInstance.getRatingPeople(smID);
         return returnNumOfPeopleRated;
     }
