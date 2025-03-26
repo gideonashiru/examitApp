@@ -1,15 +1,20 @@
 package comp3350.examit.persistence;
 
+
 public interface RatingPersistence {
 
     //get current rating by study material id
-    public int getRating(int StudyMaterialID) ;
+    public int getRating(String StudyMaterialID) ;
     //get current rated user count by study material id
-    public int getRatingPeople(int StudyMaterialID);
+    public int getRatingPeople(String StudyMaterialID);
     // update rating by study  material id
-    public void changeRating(int StudyMaterialID) ;
+    public void updateRating(int newRate , String StudyMaterialID) ;
     // update rated user count by study material id
-    public void changeRatingPeople(int StudyMaterialID);
+    public void updateRatingPeople(int newCountPeople , String StudyMaterialID);
+    //insert new rating data
+    public void insertRatingData(String StudyMaterialID , int rating , int newCountPeople );
+    //delete exist rating  data
+    public void deleteRatingData(String StudyMaterialID );
 
 
 }
