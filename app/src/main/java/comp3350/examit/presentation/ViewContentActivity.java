@@ -47,7 +47,7 @@ public class ViewContentActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_content);
         studyMaterialDB = Services.getScPersistence();
-        flashcardDB = Services.getFcPersistence();
+        flashcardDB = Services.getFlashCardDBPersistence();
         Intent intent = getIntent();
         String studyMaterialID = intent.getStringExtra("studyMaterial");
         System.out.println(studyMaterialID);
@@ -72,7 +72,7 @@ public class ViewContentActivity extends Activity {
                 //Flashcards
                 //viewFlashcards((FlashCardSet) studyMaterial);
 
-                studyMaterial = flashcardDB.getFlashCardSetById(studyMaterialID);
+                studyMaterial = flashcardDB.getFlashCardFromMatId(studyMaterialID);
                 if(studyMaterial != null){
                     viewFlashcards((FlashCardSet) studyMaterial);
                 }

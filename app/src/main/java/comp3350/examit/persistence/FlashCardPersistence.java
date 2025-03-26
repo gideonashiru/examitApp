@@ -9,6 +9,7 @@ import comp3350.examit.business.FlashCardSet;
 public interface FlashCardPersistence {
 
     List<FlashCardSet> getCurrentUserFlashCardSets(String currentUserID);
+    public FlashCardSet getFlashCardFromMatId(String materialID);
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet);
     public void insertCardSet(final FlashCardSet cardSet);
 
