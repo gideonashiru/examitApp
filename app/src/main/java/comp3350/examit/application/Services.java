@@ -6,7 +6,6 @@ import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.TagPersistence;
-import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.MocktestPersistenceHSQLDB;
