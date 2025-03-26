@@ -1,36 +1,18 @@
 package comp3350.examit.utilities;
 
 public class AvgRating {
-    //study material ID
-    String SMID;
-    int numOfPeople;
-    double currentRating;
-    //manually change currrating
-    public void setcurrentRating(double currRating ){
-        currentRating=currRating;
-    }
-    //manually change currrated people
-    public void setRatedPeople(int numOfPeople ){
-        this.numOfPeople=numOfPeople;
-    }
-    //manually change studyMaterialID
-    public void setStudyMaterialID(String studyMaterialID ){
-        SMID=studyMaterialID;
-    }
-    public void caculateNewAvgRating(int newRating ){
+
+    // u will have to change it the type of num Of people yourself
+    public static double[] caculateNewAvgRating(double newRating ,double oldRating ,int oldNumberOfPeople ){
         double ratingaccumulate;
-        numOfPeople = numOfPeople+1;
-        ratingaccumulate = ratingaccumulate(currentRating,numOfPeople);
-        currentRating =(ratingaccumulate+ newRating)/(numOfPeople);
+        int numOfPeople = oldNumberOfPeople;
+        ratingaccumulate = ratingaccumulate(oldRating,numOfPeople);
+        double newCurrentRating =(ratingaccumulate+ newRating)/(numOfPeople+1);
+        double[] returnArray = new double[]{newCurrentRating,numOfPeople};
+        return returnArray;
     }
-    private double ratingaccumulate(double avgRate , int numOFPeople){
+    private static double ratingaccumulate(double avgRate, int numOFPeople){
         return avgRate*numOFPeople;
     }
-    public double currentRating(){
-        return currentRating;
-    }
-    //might no  need it since in the hsqldb persistence  , it auto updated the data
-    public int currentRatedPeople(){
-        return numOfPeople;
-    }
+
 }
