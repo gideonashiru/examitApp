@@ -1,15 +1,10 @@
-package comp3350.examit.business;
+package comp3350.examit.utilities;
 
 public class AvgRating {
     //study material ID
     String SMID;
     int numOfPeople;
     double currentRating;
-    public AvgRating(String studyMaterialID, double currRating, int numOfPeople){
-        SMID = studyMaterialID;
-        this.numOfPeople=numOfPeople;
-        currentRating=currRating;
-    }
     //manually change currrating
     public void setcurrentRating(double currRating ){
         currentRating=currRating;
