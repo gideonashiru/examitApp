@@ -11,6 +11,7 @@ import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.persistence.hsqldb.RatingPersistenceHSQLDB;
 import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 
+//idk why it is  reading the same script
 public class rateTest {
     private RatingPersistence persistence;
     private TagPersistence persistence2;
@@ -18,7 +19,6 @@ public class rateTest {
     @Before
     public void setUp() {
         persistence = Services.getRatingPersistence();
-        persistence2 = Services.getTagPersistence();
     }
     @Test
     public void checkrating (){

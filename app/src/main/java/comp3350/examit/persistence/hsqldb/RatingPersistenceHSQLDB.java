@@ -23,7 +23,11 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
     }
 
     private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        try {
+            return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        } catch (SQLException e) {
+            throw new PersistenceException("Error connecting to database", e);
+        }
     }
 
     //if return rating =0 , thats mean no one rate this study material before
