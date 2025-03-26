@@ -41,12 +41,11 @@ public class SMAccess {
     }
 
     public static double getAvgRatingBySMID(StudyMaterial sm){
-        double avgRating = RatingHelper.getRatingById(sm.getID());
-        return avgRating;
+        return RatingHelper.getRatingById(sm.getID());
+
     }
     public static int getPeopleRatedBySMID(StudyMaterial sm){
-        int NumberOfPeopleRated = RatingHelper.getNumOfPeopleRatedById(sm.getID());
-        return NumberOfPeopleRated;
+        return RatingHelper.getNumOfPeopleRatedById(sm.getID());
     }
 
     public static void uploadRating(StudyMaterial sm , double newRating){
