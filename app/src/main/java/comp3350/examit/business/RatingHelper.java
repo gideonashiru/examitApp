@@ -56,7 +56,7 @@ public class RatingHelper {
             StudyMaterial A = StudyMaterialInstance.getStudyMaterialById(smID);
             //if  there is the studyMaterial , insert the new rating and count of rated people
             // at this case count of people =1
-            if(A.getID().equals(smID)){
+            if(A != null && A.getID().equals(smID)){
                 RatingInstance.insertRatingData(smID,NewAvgRating,1);
             }
         }
