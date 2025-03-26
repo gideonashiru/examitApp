@@ -53,11 +53,15 @@ public class MockTestManager {
         questionId++;
     }
 
-    public Mocktest createNewMocktest(String testName,String testTag, String currUser){
+    public Mocktest createNewMocktest(String testName,String testTag, String currentUser){
 
-        Mocktest mocktest = new Mocktest(testName, currUser);
-        Tag newTag = new Tag(mocktest.getID(), testTag);
-        mocktest.addTag(newTag);
+        Mocktest mocktest = new Mocktest(testName, currentUser);
+
+        // if tag string isn't empty, create and add it
+        if (!testTag.isEmpty()) {
+            Tag newTag = new Tag(mocktest.getID(), testTag);
+            mocktest.addTag(newTag);
+        }
         return mocktest;
     }
 
