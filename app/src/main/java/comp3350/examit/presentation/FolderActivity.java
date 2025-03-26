@@ -67,6 +67,7 @@ public class FolderActivity extends Activity {
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
         if( isFirstLoad ) {
+            //this line should add tags too , should fix it !!!!!!!
             List<StudyMaterial> DBSM = SM.getList();
             for (int i=0 ; i< DBSM.size();i++) {
                 StudyMaterial sm = DBSM.get(i);
