@@ -1,11 +1,13 @@
 package comp3350.examit.business;
 
+import comp3350.examit.persistence.RatingPersistence;
+
 public class avgRating {
     //study material ID
     String SMID;
     int numOfPeople;
     double currentRating;
-    avgRating(String studyMaterialID,double currRating,int numOfPeople){
+    public avgRating(String studyMaterialID,double currRating,int numOfPeople){
         SMID = studyMaterialID;
         this.numOfPeople=numOfPeople;
         currentRating=currRating;
