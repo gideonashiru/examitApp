@@ -40,14 +40,17 @@ public class SMAccess {
         studyMaterial.addTags(tagDB.getTagsByMaterialId(studyMaterial.getID()));
     }
 
-    public static double getAvgRating(StudyMaterial sm){
+    public static double getAvgRatingBySMID(StudyMaterial sm){
         double avgRating = RatingHelper.getRatingById(sm.getID());
+        return avgRating;
+    }
+    public static int getPeopleRatedBySMID(StudyMaterial sm){
         int NumberOfPeopleRated = RatingHelper.getNumOfPeopleRatedById(sm.getID());
-        //return whatever.currentRating();
+        return NumberOfPeopleRated;
     }
 
-    public static void uploadRating(StudyMaterial sm){
-        //will call RatingHelper.setRatingById(sm.getID());
+    public static void uploadRating(StudyMaterial sm , double newRating){
+        RatingHelper.setRatingById(sm.getID(), newRating);
     }
 
 

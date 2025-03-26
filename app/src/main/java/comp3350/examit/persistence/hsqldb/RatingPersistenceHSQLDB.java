@@ -72,8 +72,8 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
         }
         return ratedPeople;
     }
-
-    public void updateRating(double newRate , String StudyMaterialID) {
+    //update rating and ratedPeople
+    public void updateRatingAndRatedPeople(double newRate , String StudyMaterialID) {
 
         String query = "UPDATE rating SET rate = ? WHERE SMID = ?";
         try (Connection conn = connection();
