@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
+import  comp3350.examit.persistence.RatingPersistence;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
 
@@ -15,7 +15,7 @@ import comp3350.examit.objects.Mocktest;
 // forgin key :  SMID
 // third  colomn :rate
 // forth colomn recording the  people  that rate the study material : ratedPeople
-public class RatingPersistenceHSQLDB {
+public class RatingPersistenceHSQLDB implements RatingPersistence{
 
     private final String dbPath;
     public RatingPersistenceHSQLDB(String dbPath) {
@@ -38,7 +38,7 @@ public class RatingPersistenceHSQLDB {
 
             ResultSet rs = preparedStatement.executeQuery();
             if (rs.next()) {
-                rating = rs.getInt("rate");
+                rating = rs.getDouble("rate");
             }
 
         }
@@ -120,7 +120,6 @@ public class RatingPersistenceHSQLDB {
             int affected = ratingIn.executeUpdate();
             if (affected == 0) {
                 conn.rollback();
-                return;
             }
         } catch (SQLException e) {
             throw new PersistenceException("Error inserting Rating with studyMaterial ID: "+StudyMaterialID, e);
