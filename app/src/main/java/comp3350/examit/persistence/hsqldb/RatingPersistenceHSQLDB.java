@@ -89,8 +89,29 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
         } catch (SQLException e) {
             throw new PersistenceException("Error updating rating result for: "+newRate, e);
         }
+        String query2 = "SELECT ratedPeople FROM rating where SMID = ?";
+        int query2return = 0;
+        //update updateRatingPeople();
+        try (Connection conn = connection();
+             PreparedStatement preparedStatement = conn.prepareStatement(query2)) {
+
+            preparedStatement.setString(1,StudyMaterialID); // Set the testId parameter
+
+            ResultSet rs = preparedStatement.executeQuery();
+            if (rs.next()) {
+                query2return = rs.getInt("ratedPeople");
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error updating rating result for: "+newRate, e);
+        }
+        //update total people that rated the studymaterial
+        //query2return
+        updateRatingPeople(query2return+1,StudyMaterialID);
+
+
     }
-    public void updateRatingPeople(int newCountPeople , String StudyMaterialID) {
+    // update rated user count by study material id
+    private void updateRatingPeople(int newCountPeople , String StudyMaterialID) {
 
         String query = "UPDATE rating SET ratedPeople = ? WHERE SMID = ?";
         try (Connection conn = connection();
