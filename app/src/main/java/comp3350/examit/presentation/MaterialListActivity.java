@@ -19,10 +19,13 @@ import android.widget.TextView;
 import java.util.List;
 
 import comp3350.examit.R;
+import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.utilities.MaterialListAdapter;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
+import comp3350.examit.utilities.SMAccess;
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 
@@ -32,7 +35,7 @@ public class MaterialListActivity extends Activity {
     private int selectedItemPosition = -1;
 
     private StudyMaterialPersistence studyMaterialDB;
-
+    private TagPersistence tagDB;//For now, I want this part of job to be done in studymaterialDB
 
 
     @Override
@@ -47,7 +50,12 @@ public class MaterialListActivity extends Activity {
         try
         {
             studyMaterialDB = Services.getScPersistence();
+            tagDB = Services.getTagPersistence();
             materialList = studyMaterialDB.getList();
+            //For now, I want this part to be done in getList() instead
+            for (StudyMaterial sm: materialList) {
+                SMAccess.getTags(sm, tagDB);
+            }
             //materialList.add(testItem1);
             //materialList.add(testItem2);
             //materialList.add(testItem3);
@@ -63,7 +71,7 @@ public class MaterialListActivity extends Activity {
 
                     text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
-                    text3.setText(materialList.get(position).tagInOne());
+                    text3.setText(SMAccess.tagInOne(materialList.get(position)));
 
                     return view;
                 }

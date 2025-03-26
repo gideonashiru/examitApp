@@ -133,19 +133,6 @@ public class StudyMaterial {
         return true;
     }
 
-    // Convert all Tag objects to a single comma-separated string
-    public String tagInOne() {
-        StringBuilder result = new StringBuilder();
-        for (Tag tag : tags) {
-            result.append(tag.toString());
-            result.append(", ");
-        }
-        if (result.length() != 0) {
-            result.setLength(result.length() - 2);  // Remove trailing comma and space
-        }
-        return result.toString();
-    }
-
     // toString() method for debugging and display
     @Override
     public String toString() {
