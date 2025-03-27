@@ -29,6 +29,7 @@ import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.R;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 
 public class ViewContentActivity extends Activity {
@@ -37,17 +38,13 @@ public class ViewContentActivity extends Activity {
     private ViewFlipper flipview;
     private LinearLayout homeLayout, viewCardLayout, viewGuideLayout;
 
-    private StudyMaterialPersistence studyMaterialDB;
-
-    private FlashCardPersistence flashcardDB;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_content);
-        studyMaterialDB = Services.getScPersistence();
-        flashcardDB = Services.getFlashCardDBPersistence();
+        StudyMaterialPersistence studyMaterialDB = Services.getScPersistence();
+
         Intent intent = getIntent();
         String studyMaterialID = intent.getStringExtra("studyMaterial");
         System.out.println(studyMaterialID);
@@ -71,7 +68,7 @@ public class ViewContentActivity extends Activity {
 
                 //Flashcards
                 //viewFlashcards((FlashCardSet) studyMaterial);
-
+                FlashCardPersistence flashcardDB = Services.getFlashCardDBPersistence();
                 studyMaterial = flashcardDB.getFlashCardFromMatId(studyMaterialID);
                 if(studyMaterial != null){
                     viewFlashcards((FlashCardSet) studyMaterial);
@@ -79,11 +76,10 @@ public class ViewContentActivity extends Activity {
                 break;
             case 2:
                 //Study Guide
-                try {
-                    String content = studyMaterialDB.getStudyGuideByID(studyMaterialID);
-                    viewStudyGuide(title, content);
-                } catch (SQLException e) {
-                    throw new RuntimeException(e);
+                StudyGuidePersistence studyGuideDB = Services.getStudyGuidePersistence();
+                studyMaterial = studyGuideDB.getStudyGuideById(studyMaterialID);
+                if(studyMaterial != null){
+                    viewStudyGuide((StudyGuide) studyMaterial);
                 }
                 break;
             case 3:
@@ -148,7 +144,7 @@ public class ViewContentActivity extends Activity {
 
     }
 
-    private void viewStudyGuide(String title, String content){
+    private void viewStudyGuide(StudyGuide sg){
 
         if(title != null && content != null){
             homeLayout.setVisibility(View.GONE);
