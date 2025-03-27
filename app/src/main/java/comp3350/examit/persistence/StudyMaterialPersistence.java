@@ -9,4 +9,6 @@ public interface StudyMaterialPersistence {
     boolean updateStudyMaterial(StudyMaterial material);
     boolean deleteStudyMaterial(StudyMaterial material);
     String getStudyGuideByID(String itemID) throws SQLException;
+
+    StudyMaterial getStudyMaterialById(String materialId);
 }
