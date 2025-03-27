@@ -4,6 +4,7 @@ import static comp3350.examit.R.id.home;
 import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -25,11 +26,15 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.business.MockTestManager;
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.MockQuestion;
+import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.R;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import io.noties.markwon.Markwon;
@@ -78,16 +83,19 @@ public class ViewContentActivity extends Activity {
                 break;
             case 2:
                 //Study Guide
-                System.out.println("The switch works");
                 StudyGuidePersistence studyGuideDB = Services.getStudyGuidePersistence();
                 studyMaterial = studyGuideDB.getStudyGuideById(studyMaterialID);
                 if(studyMaterial != null){
-                    System.out.println("The object is collected");
                     viewStudyGuide((StudyGuide) studyMaterial);
                 }
                 break;
             case 3:
                 //Test
+                MocktestPersistence mockTestDB = Services.getMocktestDBPersistence();
+                studyMaterial = mockTestDB.getMocktestById(studyMaterialID);
+                if(studyMaterial != null){
+                    takeTest((Mocktest) studyMaterial);
+                }
                 break;
         }
 
@@ -156,5 +164,75 @@ public class ViewContentActivity extends Activity {
         Markwon markwon = Markwon.create(this);
         titleView.setText(sg.getTitle());
         markwon.setMarkdown(contentView, sg.getContent());
+    }
+
+    private void takeTest(Mocktest test) {
+        if (test == null) {
+            Toast.makeText(this, "Please select a test first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        LinearLayout takeTestLayout = findViewById(R.id.takeAtest);
+        MockTestManager mocktestManager = new MockTestManager(this, Services.getMocktestDBPersistence());
+
+
+
+        homeLayout.setVisibility(View.GONE);
+        takeTestLayout.setVisibility(View.VISIBLE);
+
+        TextView testNameView = findViewById(R.id.testName);
+        ListView testQuestionsListview = findViewById(R.id.tests);
+        Button submit = findViewById(R.id.btnSubmitTest);
+
+        testNameView.setText(test.getTestName());
+        List<MockQuestion> questions = mocktestManager.getMocktestQuestions(test);
+
+
+        ArrayAdapter<MockQuestion> testQuestionArrayAdapter = new ArrayAdapter<MockQuestion>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, questions) {
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                ((TextView) view.findViewById(android.R.id.text1)).setText(questions.get(position).getQuestion());
+                return view;
+            }
+        };
+        testQuestionsListview.setAdapter(testQuestionArrayAdapter);
+        testQuestionsListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+        testQuestionsListview.setOnItemClickListener((parent, view, position, id) -> askQuestion(questions.get(position), test, position, mocktestManager));
+
+        submit.setOnClickListener(v -> submitTest(test, questions, mocktestManager));
+    }
+
+    private void askQuestion(MockQuestion question, Mocktest test, int position, MockTestManager mocktestManager) {
+        List<String> choices = mocktestManager.getSubstituteAnswers(test, position);
+        final int[] selectedChoice = {-1};
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(question.getQuestion())
+                .setSingleChoiceItems(choices.toArray(new String[0]), -1, (dialog, which) -> selectedChoice[0] = which)
+                .setPositiveButton("Submit", (dialog, which) -> {
+                    if (selectedChoice[0] != -1) {
+                        question.setUserAnswer(choices.get(selectedChoice[0]));
+                    } else {
+                        Toast.makeText(this, "Select a choice to submit!", Toast.LENGTH_SHORT).show();
+                    }
+                    dialog.dismiss();
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.cancel())
+                .setCancelable(false)
+                .show();
+    }
+
+    private void submitTest(Mocktest test, List<MockQuestion> questions, MockTestManager mocktestManager) {
+
+        int grade = mocktestManager.gradeQuestions(questions);
+        mocktestManager.calculateTestResult(test, grade, questions.size());
+
+        new AlertDialog.Builder(this)
+                .setTitle("Test result")
+                .setMessage("You got " + grade + " out of " + questions.size() + " correct.")
+                .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
+                .setCancelable(false)
+                .show();
     }
 }
