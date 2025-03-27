@@ -30,6 +30,6 @@ INSERT INTO studyGuides VALUES(0, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'Biolo
 INSERT INTO mockTests VALUES('f32b22f3-07fb-47d2-a94c-e490b5ea1eac', 'cccccccc-cccc-cccc-cccc-cccccccccccc', 'Biology Practice Test')
 INSERT INTO materialTags VALUES(0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'biology')
 INSERT INTO materialTags VALUES(1, 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'study')
-INSERT INTO rating VALUES ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 4.5E0,3);
-INSERT INTO rating VALUES ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 3.22E0,10);
-INSERT INTO rating VALUES ('cccccccc-cccc-cccc-cccc-cccccccccccc', 4.93E0,20);
+INSERT INTO rating VALUES (0,'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 4.5E0,3);
+INSERT INTO rating VALUES (1,'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 3.22E0,10);
+INSERT INTO rating VALUES (2,'cccccccc-cccc-cccc-cccc-cccccccccccc', 4.93E0,20);
