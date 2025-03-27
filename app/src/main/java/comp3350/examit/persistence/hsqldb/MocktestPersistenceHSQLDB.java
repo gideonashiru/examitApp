@@ -8,8 +8,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.examit.application.Services;
-import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.persistence.MocktestPersistence;
@@ -21,7 +19,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
         this.dbPath = dbPath;
     }
 
-    private Connection connection() throws SQLException {
+    public Connection connection() throws SQLException {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
@@ -153,6 +151,7 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
             String sqlStudy = "INSERT INTO studyMaterial VALUES (?, ?, ?, ?);";
             PreparedStatement pstStudy = conn.prepareStatement(sqlStudy);
+
             pstStudy.setString(1, test.getID());
             pstStudy.setString(2, test.getOwner()); // Ensure mocktest has a getOwner() method.
             pstStudy.setString(3, test.getTestName());
@@ -219,17 +218,9 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
     }
 
 
-    @Override
-    public boolean isTestNameValid(String name) {
-        return false;
-    }
 
-    @Override
-    public void insertTestQuestion(MockQuestion q, Mocktest test) {
-    }
 
-    public void insertFlashcardToTest(FlashCard f, Mocktest test) {
-    }
+
 
 
 }

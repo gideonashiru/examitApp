@@ -29,11 +29,11 @@ public class FlashCardSet extends StudyMaterial {
         setSuperVariables();
     }
 
-    public FlashCardSet(String SID ,String owner ,int type ,String name) {
+    public FlashCardSet(String SID ,String owner ,int type ,String deckName) {
         //force users to name deck
-        super(SID,owner,name,type);
+        super(SID,owner,deckName,type);
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
+        this.deckName = deckName;
         this.cardID = -1;
         setSuperVariables();
     }

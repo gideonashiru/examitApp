@@ -1,0 +1,181 @@
+package comp3350.examit.systemTests;
+
+
+import android.content.Context;
+
+
+import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.ViewInteraction;
+import androidx.test.espresso.matcher.ViewMatchers;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+
+import org.junit.runner.RunWith;
+import org.junit.Before;
+
+import java.util.UUID;
+
+
+import java.io.File;
+import java.io.IOException;
+
+import comp3350.examit.R;
+import comp3350.examit.application.Main;
+import comp3350.examit.business.FlashCardManager;
+import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.PersistenceException;
+import comp3350.examit.presentation.HomePageActivity;
+import comp3350.examit.utils.TestUtils;
+
+import static androidx.test.espresso.Espresso.closeSoftKeyboard;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.pressBack;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.After;
+
+import static org.hamcrest.CoreMatchers.anything;
+
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
+
+@RunWith(AndroidJUnit4.class)
+public class FlashCardAcceptanceTest {
+
+    private File tempDB;
+
+
+    private FlashCardPersistenceHSQLDB flashcardDB;
+    private String currentUser;
+    FlashCardManager manager;
+    private Context context;
+
+
+    @Rule
+    public ActivityScenarioRule <HomePageActivity> activityRule = new ActivityScenarioRule<>(HomePageActivity.class);
+
+    @Before
+    public void setup() throws IOException {
+
+        this.tempDB = TestUtils.copyDB(); // Copy test DB
+
+        try {
+            // Create a temporary database for testing
+            this.tempDB = TestUtils.copyDB();
+        } catch (Exception e) {
+            throw new PersistenceException("FlashCard AcceptanceTest Failed to copy database: " + e.getMessage(), null);
+        }
+
+        context = ApplicationProvider.getApplicationContext();
+
+
+        this.flashcardDB = new FlashCardPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        currentUser = UUID.randomUUID().toString();
+
+        manager = new FlashCardManager(context, this.flashcardDB);
+    }
+
+    @After
+    public void tearDown() {
+
+        // Delete the temporary database only if it exists
+        if (tempDB != null && tempDB.exists()) {
+            tempDB.delete();
+        }
+
+        signOut();
+        activityRule.getScenario().close();
+    }
+
+    //Tests creating a flashcard set and saves a  Flashcard into the created set
+    @Test
+    public void testCreateFlashcard(){
+        loginToSystem();
+
+        //Open flashcards section
+        onView(withId(R.id.btnOpenFlashcards)).perform(click());
+
+        onView(withId(R.id.btnCreateFlashcard)).check(matches(isDisplayed())).perform(click());
+
+        //click to create new flashcard/flashcard set
+//        onView(withId(R.id.btnCreateFlashcard)).perform(click());
+
+        onView(withId(R.id.btnCreateSet)).perform(click());
+
+
+        //  Type the flashcard set name and tag (optional)
+        ViewInteraction inputName = Espresso.onView(ViewMatchers.withHint("Flashcard Set Name"));
+        inputName.perform(typeText("Sample Flashcard Set"));
+
+        ViewInteraction inputTag = Espresso.onView(ViewMatchers.withHint("#Tag (Optional)"));
+        inputTag.perform(typeText("SampleTag"));
+
+        // Confirm the dialog
+        Espresso.onView(ViewMatchers.withText("OK")).perform(click());
+
+        // Verify that the new set appears in the ListView
+        Espresso.onView(ViewMatchers.withText("Sample Flashcard Set")).check(matches(ViewMatchers.isDisplayed()));
+
+        onView(withId(R.id.editQuestion)).perform(typeText("q1"));
+        onView(withId(R.id.editAnswer)).perform(typeText("a1"));
+
+        onView(withId(R.id.btnSaveFlashcard)).perform(click());
+
+        //go back to confirm its there
+       // pressBack();
+
+
+
+
+
+
+
+
+
+    }
+
+
+    private void loginToSystem(){
+
+        onView(withId(R.id.buttonLogin)).perform(click());
+        onView(withId(R.id.editTextEmail)).perform(typeText("alice@example.com"));
+        onView(withId(R.id.editTextPassword)).perform(typeText("hashedPwd1"));
+        closeSoftKeyboard();
+        onView(withId(R.id.buttonLogin)).perform(click());
+
+        //Leads to HomeActivity
+    }
+
+    private void signOut() {
+        try {
+            // Navigate back to dashboard if needed and break once we're at the dashboard
+            while (true) {
+                // Check if we're at the dashboard
+                try {
+                    onView(withId(R.id.btnSignOut)).check(matches(isDisplayed()));
+                    break;
+                } catch (Exception e) {
+                    // Not at dashboard, continue
+                    pressBack();
+                }
+            }
+
+            //click sign out
+            onView(withId(R.id.btnSignOut)).perform(click());
+
+        } catch (RuntimeException e) {
+            throw new RuntimeException("Logout failed: ",e);
+        }
+
+    }
+
+
+}

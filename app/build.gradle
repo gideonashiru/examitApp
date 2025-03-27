@@ -26,6 +26,7 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.google.firebase:firebase-crashlytics-buildtools:3.0.3'
     implementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation 'androidx.test.espresso:espresso-contrib:3.6.1'
     implementation 'androidx.test.ext:junit:1.2.1'
     testImplementation 'junit:junit:4.13.2'
@@ -34,7 +35,7 @@ dependencies {
     implementation group: 'org.hsqldb', name: 'hsqldb', version: '2.4.1'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
     testImplementation group: 'org.mockito', name: 'mockito-core', version: '2.28.2'
-    testImplementation group: 'com.google.guava', name: 'guava', version: '25.1-jre'
+    androidTestImplementation 'com.google.guava:guava:25.1-jre'
 
     //material design 3
     implementation 'com.google.android.material:material:1.9.0'
