@@ -18,6 +18,7 @@ public class StudyGuidePersistenceTest {
 
     @Test
     public void testGetAllStudyGuides() {
+
         assertEquals(2, persistence.getAllStudyGuides().size());
     }
 

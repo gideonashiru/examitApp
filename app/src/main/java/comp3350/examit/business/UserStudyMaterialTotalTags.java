@@ -25,7 +25,6 @@ public class UserStudyMaterialTotalTags {
     public ArrayList<Tag> tagsInDB() {
         if (userStudyMaterial == null || userStudyMaterial.isEmpty()) {
             System.out.println("No study materials found for user.");
-            return null;
         }
 
         for (StudyMaterial currentSM : userStudyMaterial) {

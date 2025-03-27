@@ -3,6 +3,7 @@ package comp3350.examit.utilities;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.examit.business.RatingHelper;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.TagPersistence;
@@ -38,4 +39,20 @@ public class SMAccess {
     public static void getTags(StudyMaterial studyMaterial, TagPersistence tagDB){
         studyMaterial.addTags(tagDB.getTagsByMaterialId(studyMaterial.getID()));
     }
+
+    public static double getAvgRatingBySMID(StudyMaterial sm){
+        //return 0 mean not record
+        return RatingHelper.getRatingById(sm.getID());
+
+    }
+    public static int getPeopleRatedBySMID(StudyMaterial sm){
+        //return 0 mean not record
+        return RatingHelper.getNumOfPeopleRatedById(sm.getID());
+    }
+
+    public static void uploadRating(StudyMaterial sm , double newRating){
+        RatingHelper.setRatingById(sm.getID(), newRating);
+    }
+
+
 }
