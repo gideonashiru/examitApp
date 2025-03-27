@@ -39,7 +39,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
             ResultSet rs = preparedStatement.executeQuery();
 
             while (rs.next()) {
-                System.out.println("FlashcardPersistenceHSQLDB functioning");
+
                 String setId = rs.getString("setId");
                 String deckName = rs.getString("deckName");
                 String owner = rs.getString("owner");
@@ -173,21 +173,6 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
             throw new PersistenceException("Error updating edited flashcard: " + flashCard.getQuestion(), e);
         }
 
-    }
-
-    @Override
-    public boolean insertFlashCard(FlashCard flashCard, int setId) {
-        return false;
-    }
-
-    @Override
-    public boolean updateFlashCard(FlashCard flashCard, int flashcardId) {
-        return false;
-    }
-
-    @Override
-    public boolean deleteFlashCard(int flashcardId) {
-        return false;
     }
 
 

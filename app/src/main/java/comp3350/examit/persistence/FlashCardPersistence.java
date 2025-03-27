@@ -9,7 +9,7 @@ import comp3350.examit.business.FlashCardSet;
 public interface FlashCardPersistence {
 
     List<FlashCardSet> getCurrentUserFlashCardSets(String currentUserID);
-    public FlashCardSet getFlashCardFromMatId(String materialID);
+
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet);
     public void insertCardSet(final FlashCardSet cardSet);
 
@@ -22,10 +22,4 @@ public interface FlashCardPersistence {
 
     public void updateSetName(FlashCardSet cardSet, String name);
     public void updateFlashCard(FlashCardSet set, FlashCard flashCard,String q, String a);
-
-    boolean insertFlashCard(FlashCard flashCard, int setId);
-
-    boolean updateFlashCard(FlashCard flashCard, int flashcardId);
-
-    boolean deleteFlashCard(int flashcardId);
 }

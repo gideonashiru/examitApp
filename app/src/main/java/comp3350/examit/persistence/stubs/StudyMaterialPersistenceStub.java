@@ -1,6 +1,5 @@
 package comp3350.examit.persistence.stubs;
 
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,19 +74,20 @@ public class StudyMaterialPersistenceStub implements StudyMaterialPersistence {
     public boolean insertStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
     public boolean updateStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
     public boolean deleteStudyMaterial(StudyMaterial material) {
         return false;
     }
-
     @Override
-    public String getStudyGuideByID(String itemID) throws SQLException {
-        return "";
+    public StudyMaterial getStudyMaterialById(String materialId) {
+        return null;
+    }
+    @Override
+    public ArrayList<Tag> getTagsByMaterialId(String materialId) {
+        return null;
     }
 }
