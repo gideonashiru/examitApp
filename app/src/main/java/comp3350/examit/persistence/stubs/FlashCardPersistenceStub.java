@@ -56,6 +56,11 @@ public class FlashCardPersistenceStub implements FlashCardPersistence {
         return Collections.unmodifiableList(this.flashcardSets);
     }
 
+    @Override
+    public FlashCardSet getFlashCardFromMatId(String materialID) {
+        return null;
+    }
+
     public void insertFlashcard(final FlashCard card, final FlashCardSet cardSet){
         cardSet.addFlashcard(card);
 
