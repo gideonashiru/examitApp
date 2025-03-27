@@ -3,102 +3,103 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
+    <ViewFlipper
         android:id="@+id/viewFlipper"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <LinearLayout
-            android:id="@+id/homeLayout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:padding="16dp">
-            <!-- Layout 1 content -->
-
-            <!-- Title -->
-            <TextView
-                android:id="@+id/fcTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:text="Your Flashcard Sets"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+        android:layout_height="match_parent">
 
 
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/viewCardLayout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <!-- Layout 2 content -->
-
-            <Button
-                android:id="@+id/cardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:backgroundTint="?attr/colorSecondaryContainer"
-                android:textColor="?attr/colorOnSecondaryContainer"
-                android:padding="10dp"
-                android:shadowDx="2"
-                android:shadowDy="2"
-                android:shadowRadius="4"
-                android:text="Deck ' '" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
-                android:textStyle="bold" />
-
-            <ListView
-                android:id="@+id/flashcards"
+            <LinearLayout
+                android:id="@+id/homeLayout"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="16dp"
-                android:layout_weight="1" />
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <!-- Layout 1 content -->
+
+                <!-- Title -->
+                <TextView
+                    android:id="@+id/fcTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="Your Flashcard Sets"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
 
 
 
+            </LinearLayout>
 
-        </LinearLayout>
-
-
-
-        <LinearLayout
-            android:id="@+id/viewStudyGuideLayout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:id="@+id/textTitle"
+            <LinearLayout
+                android:id="@+id/viewCardLayout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-            <ScrollView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp">
+                <!-- Layout 2 content -->
+
+                <Button
+                    android:id="@+id/cardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:backgroundTint="?attr/colorSecondaryContainer"
+                    android:textColor="?attr/colorOnSecondaryContainer"
+                    android:padding="10dp"
+                    android:shadowDx="2"
+                    android:shadowDy="2"
+                    android:shadowRadius="4"
+                    android:text="Deck ' '" />
 
                 <TextView
-                    android:id="@+id/textContent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
+                    android:textStyle="bold" />
+
+                <ListView
+                    android:id="@+id/flashcards"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_weight="1" />
+
+
+
+
+            </LinearLayout>
+
+
+
+            <LinearLayout
+                android:id="@+id/viewStudyGuideLayout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="16sp" />
-            </ScrollView>
-        </LinearLayout>
-    </LinearLayout>
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:id="@+id/textContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp" />
+                </ScrollView>
+            </LinearLayout>
+
+    </ViewFlipper>
 </LinearLayout>
