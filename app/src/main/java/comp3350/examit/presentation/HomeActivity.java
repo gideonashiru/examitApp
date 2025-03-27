@@ -13,26 +13,37 @@ import android.widget.Button;
 public class HomeActivity extends Activity {
 
     private Button btnSignOut;
+    private Button btnProfile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        // 1. Find the Sign Out button in the layout
+        // Initialize buttons
         btnSignOut = findViewById(R.id.btnSignOut);
-        // 2. Set up the onClick listener
+        btnProfile = findViewById(R.id.btnProfile);
+
+        // Set up click listeners
         btnSignOut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 signOut();
             }
         });
+
+        btnProfile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent profileIntent = new Intent(HomeActivity.this, UserProfileActivity.class);
+                startActivity(profileIntent);
+            }
+        });
     }
 
     // Sign out logic
     private void signOut() {
-        // 1. Clear session data from SharedPreferences (if you’re storing user info there)
+        // 1. Clear session data from SharedPreferences (if you're storing user info there)
         SharedPreferences prefs = getSharedPreferences("ExamItPrefs", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         editor.clear();
@@ -59,7 +70,7 @@ public class HomeActivity extends Activity {
     }
 
     public void buttonStudyGuidesOnClick(View v) {
-        Intent userIntent = new Intent(HomeActivity.this, CreateStudyGuideActivity.class);
+        Intent userIntent = new Intent(HomeActivity.this, StudyGuideListActivity.class);
         HomeActivity.this.startActivity(userIntent);
     }
 

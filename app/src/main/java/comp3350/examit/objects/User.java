@@ -12,7 +12,13 @@ public abstract class User {
 
     // New field: a list to store the study materials that the user owns
     protected List<StudyMaterial> studyMaterials;
-    // a list to store studyMaterials
+    
+    // XP system fields
+    protected int experiencePoints;
+    protected int level;
+    protected int flashcardsCreated;
+    protected int testsCompleted;
+    protected int studyGuidesCreated;
 
     public User(String username, String email, String password) {
         this.userId = UUID.randomUUID().toString(); // Generates unique ID
@@ -20,6 +26,13 @@ public abstract class User {
         this.email = email;
         this.password = password;
         this.studyMaterials = new ArrayList<>();      // Initialize the studyMaterials list
+        
+        // Initialize XP system
+        this.experiencePoints = 0;
+        this.level = 1;
+        this.flashcardsCreated = 0;
+        this.testsCompleted = 0;
+        this.studyGuidesCreated = 0;
     }
 
     // Getters
@@ -61,5 +74,67 @@ public abstract class User {
 
     public void setUserId(String userId) {
         this.userId = userId;
+    }
+    
+    // XP System methods
+    public int getExperiencePoints() {
+        return experiencePoints;
+    }
+    
+    public void addExperiencePoints(int points) {
+        this.experiencePoints += points;
+        checkLevelUp();
+    }
+    
+    public int getLevel() {
+        return level;
+    }
+    
+    private void checkLevelUp() {
+        // Simple leveling formula: level up at 100 * current level XP
+        int xpRequiredForNextLevel = 100 * level;
+        if (experiencePoints >= xpRequiredForNextLevel) {
+            experiencePoints -= xpRequiredForNextLevel;
+            level++;
+        }
+    }
+    
+    // Stats tracking methods
+    public void incrementFlashcardsCreated() {
+        flashcardsCreated++;
+        addExperiencePoints(5); // 5 XP per flashcard
+    }
+    
+    public void incrementTestsCompleted() {
+        testsCompleted++;
+        addExperiencePoints(20); // 20 XP per test
+    }
+    
+    public void incrementStudyGuidesCreated() {
+        studyGuidesCreated++;
+        addExperiencePoints(15); // 15 XP per study guide
+    }
+    
+    public int getFlashcardsCreated() {
+        return flashcardsCreated;
+    }
+    
+    public int getTestsCompleted() {
+        return testsCompleted;
+    }
+    
+    public int getStudyGuidesCreated() {
+        return studyGuidesCreated;
+    }
+    
+    // Calculate XP needed for next level
+    public int getXpForNextLevel() {
+        return 100 * level;
+    }
+    
+    // Calculate XP progress as a percentage
+    public int getXpProgressPercent() {
+        int xpNeeded = getXpForNextLevel();
+        return (experiencePoints * 100) / xpNeeded;
     }
 }

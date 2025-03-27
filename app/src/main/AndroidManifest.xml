@@ -127,6 +127,15 @@
                 android:value="comp3350.examit.presentation.StudyGuideListActivity"/>
         </activity>
 
+        <!-- UserProfileActivity -->
+        <activity
+            android:name="comp3350.examit.presentation.UserProfileActivity"
+            android:label="Profile">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.HomeActivity" />
+        </activity>
+
     </application>
 
 </manifest>
