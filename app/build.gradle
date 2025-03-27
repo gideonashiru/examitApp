@@ -36,6 +36,7 @@ dependencies {
     implementation group: 'org.hsqldb', name: 'hsqldb', version: '2.4.1'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
     testImplementation group: 'org.mockito', name: 'mockito-core', version: '2.28.2'
+    testImplementation group: 'com.google.guava', name: 'guava', version: '25.1-jre'
     androidTestImplementation 'com.google.guava:guava:25.1-jre'
 
     //material design 3

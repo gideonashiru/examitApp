@@ -1,13 +1,12 @@
 package comp3350.examit.systemTests;
 
 
-import android.app.Activity;
+
 import android.content.Context;
 
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
-import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -17,7 +16,6 @@ import org.junit.runner.RunWith;
 import org.junit.Before;
 
 import java.util.UUID;
-
 
 import java.io.File;
 import java.io.IOException;
@@ -38,7 +36,6 @@ import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-
 import androidx.test.espresso.NoMatchingViewException;
 
 import org.junit.Rule;
@@ -75,14 +72,14 @@ public class FlashCardAcceptanceTest {
             // Create a temporary database for testing
             this.tempDB = TestUtils.copyDB();
         } catch (Exception e) {
-            throw new PersistenceException("FlashCard AcceptanceTest Failed to copy database: " + e.getMessage(), null);
+            throw new PersistenceException("FlashCardAcceptanceTest Failed to copy database: " + e.getMessage(), null);
         }
 
         context = ApplicationProvider.getApplicationContext();
 
 
         this.flashcardDB = new FlashCardPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
-        currentUser = UUID.randomUUID().toString();
+//        currentUser = Services.getCurrentUser().getUserId();
 
         manager = new FlashCardManager(context, this.flashcardDB);
     }
@@ -94,8 +91,6 @@ public class FlashCardAcceptanceTest {
         if (tempDB != null && tempDB.exists()) {
             tempDB.delete();
         }
-
-        //signOut();
         activityRule.getScenario().close();
     }
 
@@ -103,17 +98,59 @@ public class FlashCardAcceptanceTest {
     @Test
     public void testCreateFlashcard() {
         loginToSystem();
+        insertFlashcard();
+        //go back to confirm its there
+         pressBack();
+         pressBack();
+         signOut();
+    }
 
+    @Test
+    public void EditFlashcard(){
+        loginToSystem();
+        //insertFlashcard();
+
+        //Open flashcards section
+        onView(withId(R.id.btnOpenFlashcards)).perform(click());
+
+
+        onView(withText("Sample Flashcard Set")).perform(click()); //opens the flashcard set
+
+        // first click back and forth on the card then, edit the flashcard in the set
+        onView(withText("q1")).perform(click());
+        Espresso.onView(ViewMatchers.withText("a1")).check(matches(ViewMatchers.isDisplayed()));
+        onView(withText("a1")).perform(click());
+
+        //edit the card
+        onView(withId(R.id.editCard)).perform(click());
+        ViewInteraction newQ = Espresso.onView(ViewMatchers.withHint("Write question here"));
+        newQ.perform(typeText("new q1"));
+
+        ViewInteraction inputTag = Espresso.onView(ViewMatchers.withHint("Write answer here"));
+        inputTag.perform(typeText("new a1"));
+        // Confirm the dialog
+        Espresso.onView(ViewMatchers.withText("OK")).perform(click());
+
+        Espresso.onView(ViewMatchers.withText("new q1")).check(matches(ViewMatchers.isDisplayed()));
+        //confirm they got changed
+        onView(withText("new q1")).perform(click());
+        onView(withText("new a1")).perform(click());
+
+        pressBack();
+        pressBack();
+        signOut();
+
+    }
+
+    // Creates a flashcard set and Inserts a single flashcard into it
+    private void insertFlashcard(){
         //Open flashcards section
         onView(withId(R.id.btnOpenFlashcards)).perform(click());
 
         onView(withId(R.id.btnCreateFlashcard)).check(matches(isDisplayed())).perform(click());
 
         //click to create new flashcard/flashcard set
-//        onView(withId(R.id.btnCreateFlashcard)).perform(click());
-
         onView(withId(R.id.btnCreateSet)).perform(click());
-
 
         //  Type the flashcard set name and tag (optional)
         ViewInteraction inputName = Espresso.onView(ViewMatchers.withHint("Flashcard Set Name"));
@@ -121,7 +158,6 @@ public class FlashCardAcceptanceTest {
 
         ViewInteraction inputTag = Espresso.onView(ViewMatchers.withHint("#Tag (Optional)"));
         inputTag.perform(typeText("SampleTag"));
-
         // Confirm the dialog
         Espresso.onView(ViewMatchers.withText("OK")).perform(click());
 
@@ -133,14 +169,8 @@ public class FlashCardAcceptanceTest {
 
         onView(withId(R.id.btnSaveFlashcard)).perform(click());
 
-        //go back to confirm its there
-         pressBack();
-         pressBack();
-         signOut();
-
 
     }
-
 
     private void loginToSystem() {
 
