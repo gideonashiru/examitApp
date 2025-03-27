@@ -1,5 +1,4 @@
 package comp3350.examit.utils;
-
 import com.google.common.io.Files;
 
 import java.io.File;

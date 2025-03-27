@@ -1,11 +1,13 @@
 package comp3350.examit.systemTests;
 
 
+import android.app.Activity;
 import android.content.Context;
 
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.NoActivityResumedException;
 import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -21,7 +23,6 @@ import java.io.File;
 import java.io.IOException;
 
 import comp3350.examit.R;
-import comp3350.examit.application.Main;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.PersistenceException;
@@ -38,6 +39,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 
+import androidx.test.espresso.NoMatchingViewException;
+
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.After;
@@ -45,6 +48,7 @@ import org.junit.After;
 import static org.hamcrest.CoreMatchers.anything;
 
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.platform.app.InstrumentationRegistry;
 
 
 @RunWith(AndroidJUnit4.class)
@@ -60,7 +64,7 @@ public class FlashCardAcceptanceTest {
 
 
     @Rule
-    public ActivityScenarioRule <HomePageActivity> activityRule = new ActivityScenarioRule<>(HomePageActivity.class);
+    public ActivityScenarioRule<HomePageActivity> activityRule = new ActivityScenarioRule<>(HomePageActivity.class);
 
     @Before
     public void setup() throws IOException {
@@ -91,13 +95,13 @@ public class FlashCardAcceptanceTest {
             tempDB.delete();
         }
 
-        signOut();
+        //signOut();
         activityRule.getScenario().close();
     }
 
     //Tests creating a flashcard set and saves a  Flashcard into the created set
     @Test
-    public void testCreateFlashcard(){
+    public void testCreateFlashcard() {
         loginToSystem();
 
         //Open flashcards section
@@ -130,20 +134,15 @@ public class FlashCardAcceptanceTest {
         onView(withId(R.id.btnSaveFlashcard)).perform(click());
 
         //go back to confirm its there
-       // pressBack();
-
-
-
-
-
-
-
+         pressBack();
+         pressBack();
+         signOut();
 
 
     }
 
 
-    private void loginToSystem(){
+    private void loginToSystem() {
 
         onView(withId(R.id.buttonLogin)).perform(click());
         onView(withId(R.id.editTextEmail)).perform(typeText("alice@example.com"));
@@ -155,25 +154,11 @@ public class FlashCardAcceptanceTest {
     }
 
     private void signOut() {
-        try {
-            // Navigate back to dashboard if needed and break once we're at the dashboard
-            while (true) {
-                // Check if we're at the dashboard
-                try {
-                    onView(withId(R.id.btnSignOut)).check(matches(isDisplayed()));
-                    break;
-                } catch (Exception e) {
-                    // Not at dashboard, continue
-                    pressBack();
-                }
-            }
 
-            //click sign out
-            onView(withId(R.id.btnSignOut)).perform(click());
 
-        } catch (RuntimeException e) {
-            throw new RuntimeException("Logout failed: ",e);
-        }
+        // Ensure we found the sign-out button
+        onView(withId(R.id.btnSignOut)).perform(click());
+
 
     }
 
