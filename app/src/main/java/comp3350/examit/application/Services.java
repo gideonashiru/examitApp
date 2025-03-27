@@ -10,6 +10,7 @@ import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.MocktestPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.TagPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
@@ -37,7 +38,7 @@ public class Services {
 
     public static synchronized StudyGuidePersistence getStudyGuidePersistence() {
         if (studyGuidePersistence == null) {
-            studyGuidePersistence = new StudyGuidePersistenceStub();
+            studyGuidePersistence = new StudyGuidePersistenceHSQLDB(Main.getDBPathName());
         }
 
         return studyGuidePersistence;

@@ -78,9 +78,11 @@ public class ViewContentActivity extends Activity {
                 break;
             case 2:
                 //Study Guide
+                System.out.println("The switch works");
                 StudyGuidePersistence studyGuideDB = Services.getStudyGuidePersistence();
                 studyMaterial = studyGuideDB.getStudyGuideById(studyMaterialID);
                 if(studyMaterial != null){
+                    System.out.println("The object is collected");
                     viewStudyGuide((StudyGuide) studyMaterial);
                 }
                 break;
