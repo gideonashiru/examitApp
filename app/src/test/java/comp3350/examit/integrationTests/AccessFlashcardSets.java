@@ -62,7 +62,7 @@ public class AccessFlashcardSets {
         manager = new FlashCardManager(context, this.flashcardDB);
 
     }
-    //@Test
+    @Test
     public void testFlashCards(){
 
        // FlashCardSet cardSet = new FlashCardSet("testSetName", currentUser);

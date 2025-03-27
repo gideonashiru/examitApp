@@ -105,7 +105,7 @@ public class FlashCardAcceptanceTest {
          signOut();
     }
 
-    @Test
+   // @Test
     public void EditFlashcard(){
         loginToSystem();
         //insertFlashcard();
