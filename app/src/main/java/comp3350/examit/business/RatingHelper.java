@@ -1,16 +1,24 @@
 package comp3350.examit.business;
 
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.persistence.RatingPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.utilities.AvgRating;
 //using avgRating and db communcation
 public class RatingHelper {
-    static RatingPersistence RatingInstance;
-    static StudyMaterialPersistence StudyMaterialInstance;
+    private static RatingPersistence RatingInstance = initializeRating();
+    private static StudyMaterialPersistence StudyMaterialInstance = initializeStudyMaterial();
 
-    public RatingHelper (RatingPersistence RatingDB, StudyMaterialPersistence SMDB){
+    private static RatingPersistence initializeRating() {
+        return Services.getRatingPersistence();
+    }
+
+    private static StudyMaterialPersistence initializeStudyMaterial() {
+        return Services.getScPersistence();
+    }
+    public static void manuallySetDB (RatingPersistence RatingDB, StudyMaterialPersistence SMDB){
         RatingInstance =  RatingDB ;
         StudyMaterialInstance = SMDB;
     }
@@ -18,7 +26,9 @@ public class RatingHelper {
     //return rating of the study material by materialID
     // return 0 means fail
     public static double getRatingById(String smID){
-
+        if (RatingInstance == null || StudyMaterialInstance == null) {
+            throw new IllegalStateException("RatingHelper is not initialized properly. Database not set properly");
+        }
         double returnRating = 0;
         returnRating = RatingInstance.getRating(smID);
         return returnRating;
@@ -27,6 +37,9 @@ public class RatingHelper {
     // return  means fail
     //if  it return 0 just display rating =0 user =0;
     public static int getNumOfPeopleRatedById(String smID){
+        if (RatingInstance == null || StudyMaterialInstance == null) {
+            throw new IllegalStateException("RatingHelper is not initialized properly. Database not set properly");
+        }
         int returnNumOfPeopleRated = 0;
         returnNumOfPeopleRated = RatingInstance.getRatingPeople(smID);
         return returnNumOfPeopleRated;
@@ -37,6 +50,9 @@ public class RatingHelper {
     //Calculate the new avg and new number of people
     //insert it to db or update
     public static void setRatingById(String smID , double NewAvgRating){
+        if (RatingInstance == null || StudyMaterialInstance == null) {
+            throw new IllegalStateException("RatingHelper is not initialized properly. Database not set properly");
+        }
         //Access db to retrieve int: number of people, double: average, optional string: ID
 
         //Make them an object
