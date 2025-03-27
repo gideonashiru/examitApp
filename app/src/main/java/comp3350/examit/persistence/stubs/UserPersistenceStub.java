@@ -10,8 +10,7 @@ import comp3350.examit.persistence.UserPersistence;
 
 public class UserPersistenceStub implements UserPersistence {
     private final List<User> users = new ArrayList<>();
-
-    // create a public constructor, add dummy data
+    
 
     @Override
     public boolean addUser(User user) {

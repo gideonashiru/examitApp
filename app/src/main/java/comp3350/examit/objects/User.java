@@ -4,68 +4,78 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public abstract class User {
-    protected String userId;      // Auto-generated for every user
-    protected String username;
-    protected String email;
-    protected String password;
+public class User {
+    private String userId;      // Unique identifier generated via UUID.
+    private String username;
+    private String email;
+    private String password;    // Consider storing a hashed version.
+    private List<StudyMaterial> studyMaterials;
 
-    // New field: a list to store the study materials that the user owns
-    protected List<StudyMaterial> studyMaterials;
-    // a list to store studyMaterials
-
+    // Constructor for new users (auto-generates the ID)
     public User(String username, String email, String password) {
-        this.userId = UUID.randomUUID().toString(); // Generates unique ID
+        this.userId = UUID.randomUUID().toString();
         this.username = username;
         this.email = email;
         this.password = password;
-        this.studyMaterials = new ArrayList<>();      // Initialize the studyMaterials list
-    }
-    public User(String uID, String username, String email, String password) {
-        this.userId = uID; // Generates unique ID
-        this.username = username;
-        this.email = email;
-        this.password = password;
-        this.studyMaterials = new ArrayList<>();      // Initialize the studyMaterials list
+        this.studyMaterials = new ArrayList<>();
     }
 
-    // Getters
+    // Constructor for existing users (ID provided)
+    public User(String userId, String username, String email, String password) {
+        this.userId = userId;
+        this.username = username;
+        this.email = email;
+        this.password = password;
+        this.studyMaterials = new ArrayList<>();
+    }
+
+    // Getters and setters
     public String getUserId() {
         return userId;
     }
-
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
     public String getUsername() {
         return username;
     }
-
+    public void setUsername(String username) {
+        this.username = username;
+    }
     public String getEmail() {
         return email;
     }
-
+    public void setEmail(String email) {
+        this.email = email;
+    }
     public String getPassword() {
         return password;
     }
-
-    // Getter for the study materials list
+    public void setPassword(String password) {
+        this.password = password;
+    }
     public List<StudyMaterial> getStudyMaterials() {
         return studyMaterials;
     }
 
-    // Adds a StudyMaterial to the user's collection
+    // Add a study material to the user's collection
     public void addStudyMaterial(StudyMaterial material) {
         if (material != null) {
             studyMaterials.add(material);
         }
     }
-    
+
+    // Remove a study material from the user's collection
     public boolean removeStudyMaterial(StudyMaterial material) {
         return studyMaterials.remove(material);
     }
 
-    // Abstract method: subclasses must define their user type
-    public abstract String getUserType();
-
-    public void setUserId(String userId) {
-        this.userId = userId;
+    @Override
+    public String toString() {
+        return "User{" +
+                "userId='" + userId + '\'' +
+                ", username='" + username + '\'' +
+                ", email='" + email + '\'' +
+                '}';
     }
 }

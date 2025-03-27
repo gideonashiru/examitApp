@@ -16,7 +16,6 @@ import comp3350.examit.business.UserStudyMaterialTotalTags;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Folder;
 import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 //import comp3350.examit.objects.TestQuestion;
@@ -33,7 +32,7 @@ public class FolderPersistenceTest {
     private User CurrUser;
     @Before
     public void setUp() {
-        CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
+        //CurrUser = new Student("Planck", "Planck@gmail.com", "password112233");
         persistence =  Services.getScPersistence();
         //FlashCardp = Services.getFcPersistence();
     }

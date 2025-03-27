@@ -93,35 +93,6 @@
             android:inputType="textPassword"/>
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- User Type Selection -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Select User Type"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
-        
-    <RadioGroup
-        android:id="@+id/radioGroupUserType"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginBottom="20dp">
-
-        <com.google.android.material.radiobutton.MaterialRadioButton
-            android:id="@+id/radioStudent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Student"/>
-
-        <com.google.android.material.radiobutton.MaterialRadioButton
-            android:id="@+id/radioTeacher"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Teacher"
-            android:layout_marginStart="20dp"/>
-    </RadioGroup>
-
     <!-- Sign Up Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/buttonSignUp"
