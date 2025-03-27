@@ -1,5 +1,6 @@
 package comp3350.examit.presentation;
 
+import static comp3350.examit.R.id.home;
 import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
@@ -31,6 +32,7 @@ import comp3350.examit.R;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
+import io.noties.markwon.Markwon;
 
 public class ViewContentActivity extends Activity {
     private StudyMaterial studyMaterial;
@@ -56,7 +58,7 @@ public class ViewContentActivity extends Activity {
         flipview = findViewById(viewFlipper);
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
-        viewGuideLayout = findViewById(R.id.viewGuideLayout);
+        viewGuideLayout = findViewById(R.id.viewStudyGuideLayout);
 
 
         homeLayout.setVisibility(View.VISIBLE);
@@ -145,18 +147,12 @@ public class ViewContentActivity extends Activity {
     }
 
     private void viewStudyGuide(StudyGuide sg){
-
-        if(title != null && content != null){
-            homeLayout.setVisibility(View.GONE);
-            viewGuideLayout.setVisibility(View.VISIBLE);
-
-            Button btndeckName = findViewById(R.id.guideTitle);
-            btndeckName.setText(title);
-            TextView itemContent = findViewById(R.id.guideContent);
-            itemContent.setText(content);
-        }
-        else{
-            finish();
-        }
+        homeLayout.setVisibility(View.GONE);
+        viewGuideLayout.setVisibility(View.VISIBLE);
+        TextView titleView = findViewById(R.id.textTitle);
+        TextView contentView = findViewById(R.id.textContent);
+        Markwon markwon = Markwon.create(this);
+        titleView.setText(sg.getTitle());
+        markwon.setMarkdown(contentView, sg.getContent());
     }
 }

@@ -3,10 +3,11 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <ViewFlipper
+    <LinearLayout
         android:id="@+id/viewFlipper"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
         <LinearLayout
             android:id="@+id/homeLayout"
@@ -70,42 +71,35 @@
 
         </LinearLayout>
 
+
+
         <LinearLayout
-            android:id="@+id/viewGuideLayout"
+            android:id="@+id/viewStudyGuideLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <!-- Layout 3 content -->
-
-            <Button
-                android:id="@+id/guideTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:backgroundTint="?attr/colorSecondaryContainer"
-                android:textColor="?attr/colorOnSecondaryContainer"
-                android:padding="10dp"
-                android:shadowDx="2"
-                android:shadowDy="2"
-                android:shadowRadius="4"
-                android:text="Deck ' '" />
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
-                android:id="@+id/guideContent"
-                android:layout_width="wrap_content"
+                android:id="@+id/textTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text=""
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp">
 
-
-
-
-
+                <TextView
+                    android:id="@+id/textContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp" />
+            </ScrollView>
         </LinearLayout>
 
-    </ViewFlipper>
 
 </LinearLayout>
