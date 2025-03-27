@@ -15,6 +15,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import java.util.List;
 
@@ -68,11 +69,12 @@ public class MaterialListActivity extends Activity {
                     TextView text1 = (TextView) view.findViewById(R.id.textView1);
                     TextView text2 = (TextView) view.findViewById(R.id.textView2);
                     TextView text3 = (TextView) view.findViewById(R.id.textView3);
+                    RatingBar ratingBar = findViewById(R.id.ratingBar);
 
                     text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
                     text3.setText(SMAccess.tagInOne(materialList.get(position)));
-
+                    ratingBar.setRating((float)SMAccess.getAvgRatingBySMID(materialList.get(position)));
                     return view;
                 }
             };
@@ -85,22 +87,25 @@ public class MaterialListActivity extends Activity {
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
                     if (position == selectedItemPosition) {
-                        //Intent intent = new Intent(MaterialListActivity.this, something.class);
-                        //MaterialListActivity.this.startActivity(intent);
+                        Intent intent = new Intent(MaterialListActivity.this, ViewContentActivity.class);
+                        intent.putExtra("studyMaterial", materialList.get(selectedItemPosition).getID());
+                        intent.putExtra("title", materialList.get(selectedItemPosition).getTitle());
+                        intent.putExtra("type", materialList.get(selectedItemPosition).getType());
+                        MaterialListActivity.this.startActivity(intent);
 
                         //Test...
-                        TextView itemView = view.findViewById(R.id.textView1);
-                        String title = itemView.getText().toString();
-                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
-                        alertDialog.setTitle("Test!");
-                        alertDialog.setMessage(title);
-                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
-                                new DialogInterface.OnClickListener() {
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        dialog.dismiss();
-                                    }
-                                });
-                        alertDialog.show();
+//                        TextView itemView = view.findViewById(R.id.textView1);
+//                        String title = itemView.getText().toString();
+//                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
+//                        alertDialog.setTitle("Test!");
+//                        alertDialog.setMessage(title);
+//                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
+//                                new DialogInterface.OnClickListener() {
+//                                    public void onClick(DialogInterface dialog, int which) {
+//                                        dialog.dismiss();
+//                                    }
+//                                });
+//                        alertDialog.show();
                     } else {
                         listView.setItemChecked(position, true);
                         selectedItemPosition = position;

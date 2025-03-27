@@ -127,6 +127,14 @@
                 android:value="comp3350.examit.presentation.StudyGuideListActivity"/>
         </activity>
 
+        <activity
+            android:name="comp3350.examit.presentation.ViewContentActivity"
+            android:label="Examit: View Study Material">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="comp3350.examit.presentation.MaterialListActivity"/>
+        </activity>
+
     </application>
 
 </manifest>

@@ -61,14 +61,14 @@ public class RatingHelper {
         double oldAvgRating =  RatingInstance.getRating(smID);
         int OldPeopleCount  =  RatingInstance.getRatingPeople(smID);
         //second call the helper class to calculate new avg rating
-        double resultArray[] = AvgRating.calculateNewAvgRating(NewAvgRating,oldAvgRating,OldPeopleCount);
+        double[] resultArray = AvgRating.calculateNewAvgRating(NewAvgRating,oldAvgRating,OldPeopleCount);
         double newRating = resultArray[0];
         //this line is not needed, since updateRatingAndRatedPeople will auto update the count of people : int newNumOfPeople = (int)resultArray[1];
         //finally update data in the db
         boolean isThereRecord = RatingInstance.updateRatingAndRatedPeople(newRating,smID);
         //if it return false thats mean there is not rating record of the studyMaterial
         //might want to check it
-        if(isThereRecord==false){
+        if(!isThereRecord){
             StudyMaterial A = StudyMaterialInstance.getStudyMaterialById(smID);
             //if  there is the studyMaterial , insert the new rating and count of rated people
             // at this case count of people =1
