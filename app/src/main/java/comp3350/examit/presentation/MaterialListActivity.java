@@ -69,12 +69,13 @@ public class MaterialListActivity extends Activity {
                     TextView text1 = (TextView) view.findViewById(R.id.textView1);
                     TextView text2 = (TextView) view.findViewById(R.id.textView2);
                     TextView text3 = (TextView) view.findViewById(R.id.textView3);
-                    RatingBar ratingBar = findViewById(R.id.ratingBar);
+                    RatingBar ratingBar = view.findViewById(R.id.ratingBar);
 
                     text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
                     text3.setText(SMAccess.tagInOne(materialList.get(position)));
-                    ratingBar.setRating((float)SMAccess.getAvgRatingBySMID(materialList.get(position)));
+                    double rating = SMAccess.getAvgRatingBySMID(materialList.get(position));
+                    ratingBar.setRating((float) rating);
                     return view;
                 }
             };
