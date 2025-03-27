@@ -31,22 +31,55 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         String username = rs.getString("username");
         String email = rs.getString("email");
         String passwordHash = rs.getString("passwordHash");
+        String userType = rs.getString("userType");
+        
+        User user = null;
+        if ("Teacher".equals(userType)) {
+            // Assumes your Teacher class uses a constructor that accepts username, email, and password.
+            user = new Teacher(username, email, passwordHash);
+        } else if ("Student".equals(userType)) {
+            user = new Student(username, email, passwordHash);
+        }
+        
+        // Set the userId (since it's generated in the User constructor but we're loading from DB)
+        if (user != null) {
+            user.setUserId(userId);
+
+            try {
+                int level = rs.getInt("level");
+                int experiencePoints = rs.getInt("experiencePoints");
+                
+                // Reset the values in the User object to match database
+                for (int i = 0; i < level - 1; i++) {
+                    user.addExperiencePoints(user.getXpForNextLevel());
+                }
+                
+                // Set XP directly (after leveling up)
+                user.addExperiencePoints(experiencePoints);
+            } catch (SQLException e) {
+                // Fields might not exist yet in older database versions - ignore and use defaults
+            }
+        }
+
         return new User(userId, username, email, passwordHash);
     }
 
     @Override
     public boolean addUser(User user) {
-        // Updated SQL: no userType column
-        String sqlUser = "INSERT INTO users (userId, username, email, passwordHash) VALUES (?, ?, ?, ?)";
-        try (Connection conn = connection();
-             PreparedStatement pst = conn.prepareStatement(sqlUser)) {
-            pst.setString(1, user.getUserId());
-            pst.setString(2, user.getUsername());
-            pst.setString(3, user.getEmail());
-            pst.setString(4, user.getPassword());
-            int affectedRows = pst.executeUpdate();
-            if (affectedRows == 0) {
-                throw new PersistenceException("No rows affected when adding user", null);
+        try (Connection conn = connection()) {
+            String sqlUser = "INSERT INTO users (userId, username, email, passwordHash, level, experiencePoints) VALUES (?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement pst = conn.prepareStatement(sqlUser)) {
+                pst.setString(1, user.getUserId());
+                pst.setString(2, user.getUsername());
+                pst.setString(3, user.getEmail());
+                pst.setString(4, user.getPassword());
+                pst.setInt(5, user.getLevel());
+                pst.setInt(6, user.getExperiencePoints());
+
+                int affectedRows = pst.executeUpdate();
+                if (affectedRows == 0) {
+                    throw new PersistenceException("No rows affected when adding user", null);
+                }
             }
             return true;
         } catch (SQLException e) {
@@ -122,5 +155,23 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         int materialType = rs.getInt("materialType");
         String title = rs.getString("title");
         return new StudyMaterial(materialId, owner, title, materialType);
+    }
+
+    @Override
+    public boolean updateUserXPData(User user) {
+        try (Connection conn = connection()) {
+            String sql = "UPDATE users SET level = ?, experiencePoints = ?, " + "WHERE userId = ?";
+
+            try (PreparedStatement pst = conn.prepareStatement(sql)) {
+                pst.setInt(1, user.getLevel());
+                pst.setInt(2, user.getExperiencePoints());
+                pst.setString(3, user.getUserId());
+
+                int rowsUpdated = pst.executeUpdate();
+                return rowsUpdated > 0;
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error updating user XP data: " + user.getUserId(), e);
+        }
     }
 }

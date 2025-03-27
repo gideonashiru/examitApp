@@ -11,6 +11,10 @@ public class User {
     private String password;    // Consider storing a hashed version.
     private List<StudyMaterial> studyMaterials;
 
+    // XP system fields
+    protected int experiencePoints;
+    protected int level;
+
     // Constructor for new users (auto-generates the ID)
     public User(String username, String email, String password) {
         this.userId = UUID.randomUUID().toString();
@@ -18,6 +22,8 @@ public class User {
         this.email = email;
         this.password = password;
         this.studyMaterials = new ArrayList<>();
+        this.experiencePoints = 0;
+        this.level = 1;
     }
 
     // Constructor for existing users (ID provided)
@@ -27,6 +33,8 @@ public class User {
         this.email = email;
         this.password = password;
         this.studyMaterials = new ArrayList<>();
+        this.experiencePoints = 0;
+        this.level = 1;
     }
 
     // Getters and setters
@@ -77,5 +85,39 @@ public class User {
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
                 '}';
+    }
+
+    // XP System methods
+    public int getExperiencePoints() {
+        return experiencePoints;
+    }
+
+    public void addExperiencePoints(int points) {
+        this.experiencePoints += points;
+        checkLevelUp();
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    private void checkLevelUp() {
+        // Simple leveling formula: level up at 100 * current level XP
+        int xpRequiredForNextLevel = 100 * level;
+        if (experiencePoints >= xpRequiredForNextLevel) {
+            experiencePoints -= xpRequiredForNextLevel;
+            level++;
+        }
+    }
+
+    // Calculate XP needed for next level
+    public int getXpForNextLevel() {
+        return 100 * level;
+    }
+
+    // Calculate XP progress as a percentage
+    public int getXpProgressPercent() {
+        int xpNeeded = getXpForNextLevel();
+        return (experiencePoints * 100) / xpNeeded;
     }
 }

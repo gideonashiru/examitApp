@@ -47,4 +47,16 @@ public class UserPersistenceStub implements UserPersistence {
     public List<StudyMaterial> getStudyMaterialsForUser(String userId) {
         return Collections.emptyList();
     }
+
+    @Override
+    public boolean updateUserXPData(User user) {
+        // Find the user in the list and replace it with the updated user
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getUserId().equals(user.getUserId())) {
+                users.set(i, user);
+                return true;
+            }
+        }
+        return false;
+    }
 }
