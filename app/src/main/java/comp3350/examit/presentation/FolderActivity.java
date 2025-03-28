@@ -34,6 +34,9 @@ import comp3350.examit.objects.Tag;
 //db
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.User;
+import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.MocktestPersistence;
+import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.persistence.TagPersistence;
 //or get userStub ,getUserPersistence()
@@ -44,6 +47,10 @@ public class FolderActivity extends Activity {
     private ArrayList<String> FoldersNameList;
     private List<StudyMaterial> ownerSMlist;
     private StudyMaterialPersistence SM;
+    private TagPersistence TagDB;
+    private FlashCardPersistence FlashCardDB;
+    private StudyGuidePersistence SGDB;
+    private MocktestPersistence  MockTestDB;
     //private StudyMaterialPersistenceStub SM;
     private User CurrUser;
 
@@ -61,18 +68,42 @@ public class FolderActivity extends Activity {
 
         // Database setup
         //currently empty
-        StudyMaterialPersistence SM = Services.getScPersistence();
+        SM = Services.getScPersistence();
+        TagDB = Services.getTagPersistence();
+        FlashCardDB = Services.getFlashCardDBPersistence();
+        SGDB = Services.getStudyGuidePersistence();
+        MockTestDB  = Services.getMocktestDBPersistence();
         //get current user
         //study  material of the owner will be implement  in the user persistence , so  this current loop may not need it
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
         if( isFirstLoad ) {
-            //this line should add tags too , should fix it !!!!!!!
             List<StudyMaterial> DBSM = SM.getList();
             for (int i=0 ; i< DBSM.size();i++) {
                 StudyMaterial sm = DBSM.get(i);
+                String smID  = sm.getID();
                 if (sm.getOwner().equals(CurrUser.getUsername())) {
-                    CurrUser.addStudyMaterial(sm);
+                    //get tags form the tags table first
+                    //then put tags back into the study material
+                    List<Tag> currSMTags= TagDB.getTagsByMaterialId(smID);
+                    //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
+                    // 1-flashcardset, 2-study guide, 3-mockTest
+                    int smtype = sm.getType();
+                    if(smtype==1){
+                        FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    }
+                    else if(smtype==2){
+                        StudyGuide trueSM = SGDB.getStudyGuideById(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    }
+                    else if(smtype==3){
+                        Mocktest trueSM = MockTestDB.getMocktestById(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    }
                 }
             }
             isFirstLoad =false;
@@ -180,6 +211,8 @@ public class FolderActivity extends Activity {
                 }
                 else{
                     SMtitle.setText("error");
+                    String Q = "error showing data";
+                    SMtitle.setText(Q);
                 }
 
 
