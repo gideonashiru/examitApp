@@ -119,12 +119,13 @@ public class User {
     private void checkLevelUp() {
         // Simple leveling formula: level up at 100 * current level XP
         int xpRequiredForNextLevel = 100 * level;
-        if (experiencePoints >= xpRequiredForNextLevel) {
+        while (experiencePoints >= xpRequiredForNextLevel) {
             experiencePoints -= xpRequiredForNextLevel;
             level++;
+            // Recalculate XP required for next level after leveling up
+            xpRequiredForNextLevel = 100 * level;
         }
     }
-
 
     // Calculate XP needed for next level
     public int getXpForNextLevel() {

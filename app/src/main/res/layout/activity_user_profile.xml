@@ -58,14 +58,6 @@
                             tools:text="Username" />
 
                         <TextView
-                            android:id="@+id/textViewUserType"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textSize="16sp"
-                            tools:text="Student" />
-
-                        <TextView
                             android:id="@+id/textViewEmail"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -130,77 +122,6 @@
         </androidx.cardview.widget.CardView>
 
         <!-- Stats Section -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Statistics"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <GridLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:columnCount="2"
-                    android:rowCount="3">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
-                        android:layout_marginBottom="8dp"
-                        android:text="Flashcards Created:" />
-
-                    <TextView
-                        android:id="@+id/textViewFlashcardCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="8dp"
-                        android:textStyle="bold"
-                        tools:text="12" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
-                        android:layout_marginBottom="8dp"
-                        android:text="Tests Completed:" />
-
-                    <TextView
-                        android:id="@+id/textViewTestsCompleted"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="8dp"
-                        android:textStyle="bold"
-                        tools:text="5" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_columnWeight="1"
-                        android:text="Study Guides Created:" />
-
-                    <TextView
-                        android:id="@+id/textViewStudyGuidesCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textStyle="bold"
-                        tools:text="3" />
-                </GridLayout>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
 
         <!-- Log Out Button -->
         <com.google.android.material.button.MaterialButton

@@ -51,7 +51,6 @@ public class UserProfileActivity extends AppCompatActivity {
     
     private void initializeViews() {
         usernameText = findViewById(R.id.textViewUsername);
-        userTypeText = findViewById(R.id.textViewUserType);
         emailText = findViewById(R.id.textViewEmail);
         
         levelText = findViewById(R.id.textViewLevel);
@@ -80,10 +79,8 @@ public class UserProfileActivity extends AppCompatActivity {
         editor.clear();
         editor.apply();
 
-        // 2. (Optional) Clear any current user in your global session manager or Services class
-        // Services.setCurrentUser(null);
 
-        // 3. Navigate to SignInActivity (or your login activity)
+        // 2. Navigate to SignInActivity (or your login activity)
         Intent intent = new Intent(UserProfileActivity.this, HomePageActivity.class);
         startActivity(intent);
         finish(); // Prevent returning to HomeActivity
