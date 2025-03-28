@@ -141,8 +141,7 @@ This layer processes the data and applies business rules.
 `comp3350.examit.business`
 - `UserSignUp.java` → Handles validation & registration of new users.
 - `UserLogin.java` → Authenticates users based on credentials.
-- `Services.java` → synchronize all the activity and handle concurrency.
-- `FlashCardSet.java` → handle flashcards set organization .
+- `Services.java` → synchronize all the activity and handle concurrency..
 - `UserStudyMaterialTotalTags.java` → helper class , to find unique Tags
 - `MakeFolderByTags.java` → Create folders with list of tags , and insert the study materials into correspond tag folders 
 - `FolderMaterialDisplay.java` → helperclass  , Display the tag folders  
@@ -189,6 +188,7 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `Folder` → A class that stores a list of `StudyMaterial` the current user has created.
 - `StudyMaterial` → A superclass that holds shared information for various types of study materials.
 - `FlashCard` → A subclass of `StudyMaterial` that adds functionality specific to flashcards.
+- `FlashCardSet.java` → is a class that includes a set of flashcards 
 - `StudyGuide` → A subclass of `StudyMaterial` that adds functionality specific to study guides.
 - `Mocktest.java` → A class for mock exams composed of questions pulled from flashcards or custom input.
 - `MockQuestion.java` → Represents individual questions used in a mocktest.
