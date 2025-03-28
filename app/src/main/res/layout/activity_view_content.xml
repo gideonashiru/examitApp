@@ -32,7 +32,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
-                    android:text="Your Flashcard Sets"
+                    android:text="@string/your_flashcard_sets_1"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -59,13 +59,13 @@
                     android:shadowDx="2"
                     android:shadowDy="2"
                     android:shadowRadius="4"
-                    android:text="Deck ' '" />
+                    android:text="@string/deck" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
+                    android:text="@string/click_on_each_flashcard"
                     android:textStyle="bold" />
 
                 <ListView
@@ -129,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="10dp"
-                    android:text="test name"
+                    android:text="@string/test_name"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:background="?attr/colorSecondaryContainer"
                     android:textSize="18sp" />
@@ -139,7 +139,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Click on each individual question and input your answer:"
+                android:text="@string/click_on_each_individual_question"
                 android:textStyle="bold"
                 android:textSize="16sp" />
 
@@ -155,7 +155,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Submit Test"
+                android:text="@string/submit_test"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
                 style="@style/Widget.Material3.Button" />

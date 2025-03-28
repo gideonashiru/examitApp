@@ -22,7 +22,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Folders"
+                android:text="@string/folders"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
                 android:layout_height="48dp"
                 android:background="@android:color/holo_blue_dark"
                 android:onClick="viewStudyMaterial"
-                android:text="OpenFolder" />
+                android:text="@string/openfolder" />
 
 
         </LinearLayout>
@@ -56,7 +56,7 @@
                 android:id="@+id/materialTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Title: "
+                android:text="@string/title"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -65,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Content: "
+                android:text="@string/content"
                 android:textSize="18sp" />
 
         </LinearLayout>
@@ -80,7 +80,7 @@
                 android:id="@+id/FolderName"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:text="FolderName"
+                android:text="@string/foldername"
                 android:textSize="35sp" />
 
             <ListView
@@ -95,7 +95,7 @@
                 android:id="@+id/OpenMaterial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Open Material" />
+                android:text="@string/open_material" />
         </LinearLayout>
 
 

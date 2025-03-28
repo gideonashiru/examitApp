@@ -22,7 +22,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Your Flashcard Sets"
+                android:text="@string/your_flashcard_sets"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -35,13 +35,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="?attr/colorPrimary"
-                android:text="Create New Flashcard" />
+                android:text="@string/create_new_flashcard" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Choose a flashcard set to open or delete:"
+                android:text="@string/choose_a_flashcard_set"
                 android:textStyle="bold" />
 
             <!-- List of Flashcard sets-->
@@ -77,7 +77,7 @@
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
                     android:onClick="viewFlashcards"
-                    android:text="Open Flashcard Set" />
+                    android:text="@string/open_flashcard_set" />
 
                 <!-- Delete Flashcard Set Button -->
                 <com.google.android.material.button.MaterialButton
@@ -89,7 +89,7 @@
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
                     android:onClick="deleteFlashcardSet"
-                    android:text="Delete Flashcard Set" />
+                    android:text="@string/delete_flashcard_set" />
 
             </LinearLayout>
 
@@ -113,13 +113,13 @@
                 android:shadowDx="2"
                 android:shadowDy="2"
                 android:shadowRadius="4"
-                android:text="Deck ' '" />
+                android:text="@string/deck" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Click on each flashcard below to flip back and forth though it's question and answer:"
+                android:text="@string/click_on_each_flashcard"
                 android:textStyle="bold" />
 
             <ListView
@@ -135,7 +135,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Delete or Edit selected flashcard:"
+                android:text="@string/delete_or_edit"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -153,7 +153,7 @@
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:text="Delete Flashcard" />
+                    android:text="@string/delete_flashcard" />
 
                 <com.google.android.material.button.MaterialButton
                     style="@style/Widget.Material3.Button.ElevatedButton"
@@ -163,7 +163,7 @@
                     android:layout_height="48dp"
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:text="Edit Flashcard" />
+                    android:text="@string/edit_flashcard" />
 
             </LinearLayout>
 

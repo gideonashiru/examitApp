@@ -21,7 +21,7 @@
         android:id="@+id/textViewTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Sign Up"
+        android:text="@string/sign_up"
         android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="@color/material_dynamic_primary0"
@@ -32,7 +32,7 @@
         android:id="@+id/usernameInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter Username"
+        android:hint="@string/enter_username"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_marginBottom="15dp">
 
@@ -48,7 +48,7 @@
         android:id="@+id/emailInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter Email"
+        android:hint="@string/enter_email"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_marginBottom="15dp">
 
@@ -64,7 +64,7 @@
         android:id="@+id/passwordInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter Password"
+        android:hint="@string/enter_password"
         app:endIconMode="password_toggle"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_marginBottom="15dp">
@@ -81,7 +81,7 @@
         android:id="@+id/confirmPasswordInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Confirm Password"
+        android:hint="@string/confirm_password"
         app:endIconMode="password_toggle"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_marginBottom="15dp">
@@ -97,7 +97,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Select User Type"
+        android:text="@string/select_user_type"
         android:textStyle="bold"
         android:layout_marginBottom="8dp"/>
         
@@ -112,13 +112,13 @@
             android:id="@+id/radioStudent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Student"/>
+            android:text="@string/student"/>
 
         <com.google.android.material.radiobutton.MaterialRadioButton
             android:id="@+id/radioTeacher"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Teacher"
+            android:text="@string/teacher"
             android:layout_marginStart="20dp"/>
     </RadioGroup>
 
@@ -127,7 +127,7 @@
         android:id="@+id/buttonSignUp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Sign Up"
+        android:text="@string/sign_up"
         android:textAllCaps="false"
         android:padding="12dp"
         app:cornerRadius="8dp"

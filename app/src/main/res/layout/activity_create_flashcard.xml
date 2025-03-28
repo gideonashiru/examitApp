@@ -11,7 +11,7 @@
         android:id="@+id/questionInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter Question"
+        android:hint="@string/enter_question"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -25,7 +25,7 @@
         android:id="@+id/answerInputLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter Answer"
+        android:hint="@string/enter_answer"
         android:layout_marginTop="16dp"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
@@ -39,7 +39,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select Flashcard Set to add a new flashcard to:"
+        android:text="@string/select_flashcard_set"
         android:textStyle="bold"
         android:layout_marginTop="16dp"/>
 
@@ -53,7 +53,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Save the flashcard you just made to a set above, or make a new set to add it to:"
+        android:text="@string/save_the_flashcard"
         android:textStyle="bold"
         android:layout_marginTop="16dp"/>
 
@@ -62,7 +62,7 @@
         android:id="@+id/btnCreateSet"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Create new flashcard set"
+        android:text="@string/create_new_flashcard_set"
         android:layout_marginTop="8dp"
         app:cornerRadius="8dp"
         style="@style/Widget.Material3.Button.ElevatedButton"/>
@@ -74,7 +74,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:minHeight="48dp"
-        android:text="Save Flashcard"
+        android:text="@string/save_flashcard"
         app:cornerRadius="8dp"
         style="@style/Widget.Material3.Button"
         tools:ignore="TouchTargetSizeCheck" />

@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Create New Content"
+        android:text="@string/create_new_content"
         android:textSize="24sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -31,21 +31,21 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Flashcards"
+                android:text="@string/flashcards_1"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Create flashcards to help you memorize important information"
+                android:text="@string/create_flashcards"
                 android:layout_marginTop="8dp"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCreateFlashcard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Create Flashcard"
+                android:text="@string/create_flashcard"
                 android:layout_marginTop="16dp"
                 style="@style/Widget.Material3.Button"/>
         </LinearLayout>
@@ -66,21 +66,21 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mock Tests"
+                android:text="@string/mock_tests_1"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Create mock tests to practice your knowledge before exams"
+                android:text="@string/create_mock_tests_intro"
                 android:layout_marginTop="8dp"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCreateMocktest"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Create Mock Test"
+                android:text="@string/create_mock_test_button"
                 android:layout_marginTop="16dp"
                 style="@style/Widget.Material3.Button"/>
         </LinearLayout>

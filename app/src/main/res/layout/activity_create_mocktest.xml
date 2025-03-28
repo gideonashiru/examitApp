@@ -21,7 +21,7 @@
                 android:id="@+id/flashcardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Your Flashcard sets"
+                android:text="@string/your_flashcard_sets"
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:layout_gravity="center_horizontal"
@@ -31,7 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Choose a set of flashcards to immediately add all it's flashcards to mocktest:"
+                android:text="@string/choose_a_set_of_flashcards"
                 android:textStyle="bold" />
 
             <!-- List of Flashcard sets-->
@@ -47,7 +47,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Open Set to choose individual flashcards for your mopcktest from chosen set:"
+                android:text="@string/open_set_to_choose_individual_flashcards"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -64,7 +64,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
-                    android:text="Add Set"
+                    android:text="@string/add_set"
                     android:textSize="14sp"
                     style="@style/Widget.Material3.Button"/>
 
@@ -75,7 +75,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:text="Open Set"
+                    android:text="@string/open_set"
                     android:textSize="14sp"
                     android:onClick="viewFlashcards"
                     style="@style/Widget.Material3.Button"/>
@@ -86,7 +86,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    android:text="Done"
+                    android:text="@string/done"
                     android:textSize="14sp"
                     style="@style/Widget.Material3.Button.OutlinedButton"/>
             </LinearLayout>
@@ -112,7 +112,7 @@
                     android:id="@+id/cardSetName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Deck ' '"
+                    android:text="@string/deck"
                     android:padding="10dp"
                     android:background="?attr/colorSecondaryContainer"
                     android:textColor="?attr/colorOnSecondaryContainer"/>
@@ -122,7 +122,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Choose the flashcard(s) you want to add to the mock test:"
+                android:text="@string/choose_the_flashcard"
                 android:textStyle="bold" />
 
             <ListView
@@ -136,7 +136,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Click button below to add the selected flashcards to the mocktest:"
+                android:text="@string/click_button_below"
                 android:textStyle="bold" />
                 
             <com.google.android.material.button.MaterialButton
@@ -144,7 +144,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Add selected flashcards"
+                android:text="@string/add_selected_flashcards"
                 android:onClick="viewFlashcards"
                 style="@style/Widget.Material3.Button"/>
         </LinearLayout>

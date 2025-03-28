@@ -10,7 +10,7 @@
         android:id="@+id/textViewTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Login"
+        android:text="@string/login"
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_centerHorizontal="true"
@@ -21,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/textViewTitle"
-        android:hint="Email"
+        android:hint="@string/email"
         app:startIconContentDescription="Email"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
@@ -38,7 +38,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/emailInputLayout"
         android:layout_marginTop="10dp"
-        android:hint="Password"
+        android:hint="@string/password"
         app:startIconContentDescription="Password"
         app:endIconMode="password_toggle"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
@@ -54,7 +54,7 @@
         android:id="@+id/buttonLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Login"
+        android:text="@string/login"
         android:layout_below="@id/passwordInputLayout"
         android:layout_marginTop="20dp"
         android:padding="12dp"

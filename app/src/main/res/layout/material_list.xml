@@ -43,7 +43,7 @@
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
         android:layout_margin="16dp"
-        android:contentDescription="Create new content"
+        android:contentDescription="@string/create_new_content"
         app:srcCompat="@drawable/add_24px"
         app:fabSize="normal"
         app:tint="?attr/colorPrimary"/>

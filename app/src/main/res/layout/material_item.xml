@@ -7,7 +7,7 @@
         android:id="@+id/textView1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:text="@string/textview"
         android:isIndicator="true"
         android:textSize="20sp" />
 
@@ -15,14 +15,14 @@
         android:id="@+id/textView2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView"
+        android:text="@string/textview_1"
         android:textSize="16sp" />
 
     <TextView
         android:id="@+id/textView3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="TextView" />
+        android:text="@string/textview_2" />
 
     <RatingBar
         android:id="@+id/ratingBar"
