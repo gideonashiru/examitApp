@@ -54,7 +54,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         markwon = Markwon.create(this);
 
         // Initialize persistence layers
-        flashcardPersistence = new FlashCardPersistenceStub();
+        flashcardPersistence = Services.getFlashCardDBPersistence();
         studyGuidePersistence = Services.getStudyGuidePersistence();
 
         currentUser = UserSession.getInstance().getCurrentUser();

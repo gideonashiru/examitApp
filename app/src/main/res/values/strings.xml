@@ -38,4 +38,11 @@
     <string name="delete_flashcard">Delete Flashcard</string>
     <string name="edit_flashcard">Edit Flashcard</string>
     <string name="flashcards2">Flashcards</string>
+    <string name="take_test">Take Test</string>
+    <string name="create_test">Create Test</string>
+    <string name="delete_test">Delete Test</string>
+    <string name="test_name">test name</string>
+    <string name="click_on_each_individual_question_and_input_your_answer">Click on each individual question and input your answer:</string>
+    <string name="submit_test">Submit Test</string>
+    <string name="all_studymaterials">All StudyMaterials</string>
 </resources>

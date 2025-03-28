@@ -97,7 +97,7 @@
             android:id="@+id/buttonListTest"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/listfortest"
+            android:text="@string/all_studymaterials"
             android:onClick="buttonMaterialListOnClick"
             android:textSize="16sp"
             android:padding="12dp"

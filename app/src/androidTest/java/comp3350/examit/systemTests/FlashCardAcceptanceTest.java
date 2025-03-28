@@ -1,64 +1,42 @@
 package comp3350.examit.systemTests;
 
-
-
-import android.content.Context;
-
-
-import androidx.test.core.app.ApplicationProvider;
-import androidx.test.espresso.Espresso;
-import androidx.test.espresso.ViewInteraction;
-import androidx.test.espresso.matcher.ViewMatchers;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
-
-
 import org.junit.runner.RunWith;
 import org.junit.Before;
-
-import java.util.UUID;
 
 import java.io.File;
 import java.io.IOException;
 
 import comp3350.examit.R;
-import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.PersistenceException;
 import comp3350.examit.presentation.HomePageActivity;
 import comp3350.examit.utils.TestUtils;
 
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.ViewInteraction;
+import androidx.test.espresso.matcher.ViewMatchers;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 import static androidx.test.espresso.Espresso.closeSoftKeyboard;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import androidx.test.espresso.NoMatchingViewException;
 
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.After;
 
-import static org.hamcrest.CoreMatchers.anything;
-
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.platform.app.InstrumentationRegistry;
 
 
 @RunWith(AndroidJUnit4.class)
 public class FlashCardAcceptanceTest {
 
     private File tempDB;
-
-
-    private FlashCardPersistenceHSQLDB flashcardDB;
-    private String currentUser;
-    FlashCardManager manager;
-    private Context context;
-
 
     @Rule
     public ActivityScenarioRule<HomePageActivity> activityRule = new ActivityScenarioRule<>(HomePageActivity.class);
@@ -74,19 +52,10 @@ public class FlashCardAcceptanceTest {
         } catch (Exception e) {
             throw new PersistenceException("FlashCardAcceptanceTest Failed to copy database: " + e.getMessage(), null);
         }
-
-        context = ApplicationProvider.getApplicationContext();
-
-
-        this.flashcardDB = new FlashCardPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
-//        currentUser = Services.getCurrentUser().getUserId();
-
-        manager = new FlashCardManager(context, this.flashcardDB);
     }
 
     @After
     public void tearDown() {
-
         // Delete the temporary database only if it exists
         if (tempDB != null && tempDB.exists()) {
             tempDB.delete();
@@ -94,28 +63,38 @@ public class FlashCardAcceptanceTest {
         activityRule.getScenario().close();
     }
 
-    //Tests creating a flashcard set and saves a  Flashcard into the created set
+    // Tests creates a flashcard set and saves a Flashcard into the created set
+    // then edits the created card, deletes it and then deletes the card set
     @Test
-    public void testCreateFlashcard() {
+    public void testFlashcardFeatures() {
         loginToSystem();
         insertFlashcard();
+
         //go back to confirm its there
-         pressBack();
-         pressBack();
-         signOut();
+        pressBack();
+        editFlashcard();
+        deleteFlashcard();
+        pressBack();
+        deleteFlashcardSet();
+        pressBack();
+        signOut();
     }
 
-   // @Test
-    public void EditFlashcard(){
-        loginToSystem();
-        //insertFlashcard();
+    private void deleteFlashcardSet() {
+        onView(withId(R.id.deleteSet)).perform(click());
+        Espresso.onView(ViewMatchers.withText("OK")).perform(click());
 
-        //Open flashcards section
-        onView(withId(R.id.btnOpenFlashcards)).perform(click());
+    }
+
+    private void deleteFlashcard() {
+        onView(withId(R.id.deleteCard)).perform(click());
+        Espresso.onView(ViewMatchers.withText("OK")).perform(click());
+    }
 
 
+    public void editFlashcard() {
         onView(withText("Sample Flashcard Set")).perform(click()); //opens the flashcard set
-
+        onView(withId(R.id.btnViewFlashcard)).perform(click());
         // first click back and forth on the card then, edit the flashcard in the set
         onView(withText("q1")).perform(click());
         Espresso.onView(ViewMatchers.withText("a1")).check(matches(ViewMatchers.isDisplayed()));
@@ -130,20 +109,16 @@ public class FlashCardAcceptanceTest {
         inputTag.perform(typeText("new a1"));
         // Confirm the dialog
         Espresso.onView(ViewMatchers.withText("OK")).perform(click());
+        closeSoftKeyboard();
 
         Espresso.onView(ViewMatchers.withText("new q1")).check(matches(ViewMatchers.isDisplayed()));
         //confirm they got changed
         onView(withText("new q1")).perform(click());
         onView(withText("new a1")).perform(click());
-
-        pressBack();
-        pressBack();
-        signOut();
-
     }
 
     // Creates a flashcard set and Inserts a single flashcard into it
-    private void insertFlashcard(){
+    private void insertFlashcard() {
         //Open flashcards section
         onView(withId(R.id.btnOpenFlashcards)).perform(click());
 
@@ -163,13 +138,14 @@ public class FlashCardAcceptanceTest {
 
         // Verify that the new set appears in the ListView
         Espresso.onView(ViewMatchers.withText("Sample Flashcard Set")).check(matches(ViewMatchers.isDisplayed()));
+        onView((withText("Sample Flashcard Set"))).perform(click());
 
         onView(withId(R.id.editQuestion)).perform(typeText("q1"));
         onView(withId(R.id.editAnswer)).perform(typeText("a1"));
-
-        onView(withId(R.id.btnSaveFlashcard)).perform(click());
-
-
+        closeSoftKeyboard();
+        onView(withId(R.id.btnSaveFlashcard)).check(matches(isDisplayed()))   // Check if the button is displayed
+                .check(matches(isEnabled()))    // Check if the button is enabled
+                .perform(click());
     }
 
     private void loginToSystem() {
@@ -184,12 +160,8 @@ public class FlashCardAcceptanceTest {
     }
 
     private void signOut() {
-
-
         // Ensure we found the sign-out button
         onView(withId(R.id.btnSignOut)).perform(click());
-
-
     }
 
 
