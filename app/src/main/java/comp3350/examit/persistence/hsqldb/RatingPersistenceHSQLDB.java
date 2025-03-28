@@ -140,7 +140,7 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
             conn = connection();
 
             // Step 1: Insert into studyMaterial table with materialType = 3 (mocktest)
-            String sqlRating = "INSERT INTO  rating (SMID, rate, ratedPeople) VALUES ( ?, ?, ?);";
+            String sqlRating = "INSERT INTO  rating VALUES ( ?, ?, ?);";
             PreparedStatement ratingIn = conn.prepareStatement(sqlRating);
             ratingIn.setString(1, StudyMaterialID);
             ratingIn.setDouble(2, rating); // Ensure mocktest has a getOwner() method.
