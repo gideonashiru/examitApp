@@ -61,14 +61,14 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnTakeMocktest"
+                    style="@style/Widget.Material3.Button"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/take_test"
-                    android:textColor="@android:color/white"
                     android:layout_marginStart="0dp"
                     android:layout_marginEnd="8dp"
-                    style="@style/Widget.Material3.Button" />
+                    android:layout_weight="1"
+                    android:text="@string/take_test"
+                    android:textColor="@android:color/white" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCreateMocktest"
@@ -126,7 +126,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/click_on_each_individual_question"
+                android:text="@string/click_on_each_individual_question_and_input_your_answer"
                 android:textStyle="bold"
                 android:textSize="16sp" />
 

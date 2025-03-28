@@ -30,7 +30,7 @@ import comp3350.examit.business.FolderTest;
         FolderTest.class,
         MockQuestionTest.class
 })
-public class AllTests
+public class AllUnitTests
 {
 
 }

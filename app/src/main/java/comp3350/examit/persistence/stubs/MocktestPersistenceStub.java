@@ -78,28 +78,5 @@ public class MocktestPersistenceStub implements MocktestPersistence {
         //specific method for DB implementation
     }
 
-    public void insertTestQuestion(MockQuestion q, Mocktest test) {
-        test.addTestQuestion(q);
-    }
-
-    public void insertFlashcardToTest(FlashCard f, Mocktest test) {
-    //do nothing
-    }
-
-    @Override
-    public boolean isTestNameValid(String name) {
-        boolean result = true;
-        int index = 0;
-
-        while (index < mocktestList.size()) {
-            if (mocktestList.get(index).getTestName().equals(name)) {
-                result = false;
-                index = mocktestList.size() + 1;
-            }
-            index++;
-        }
-        return result;
-    }
-
 
 }

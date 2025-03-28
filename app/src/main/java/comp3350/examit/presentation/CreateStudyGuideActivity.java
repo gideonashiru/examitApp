@@ -19,10 +19,9 @@ import comp3350.examit.application.UserSession;
 import comp3350.examit.objects.User;
 import io.noties.markwon.Markwon;
 import comp3350.examit.R;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
-import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.application.Services;
@@ -54,7 +53,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         markwon = Markwon.create(this);
 
         // Initialize persistence layers
-        flashcardPersistence = new FlashCardPersistenceStub();
+        flashcardPersistence = Services.getFlashCardDBPersistence();
         studyGuidePersistence = Services.getStudyGuidePersistence();
 
         currentUser = UserSession.getInstance().getCurrentUser();

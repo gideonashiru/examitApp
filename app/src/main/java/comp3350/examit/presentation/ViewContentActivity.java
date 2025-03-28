@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.home;
 import static comp3350.examit.R.id.viewFlipper;
 
 import android.app.Activity;
@@ -20,13 +19,11 @@ import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
 
-import java.sql.SQLException;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.application.Services;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.business.MockTestManager;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.MockQuestion;

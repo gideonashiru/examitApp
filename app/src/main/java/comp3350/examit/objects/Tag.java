@@ -57,13 +57,12 @@ public class Tag {
         if (this == o) return true;
         if (!(o instanceof Tag)) return false;
         Tag other = (Tag) o;
-        // Compare both materialId and tag text so that two "A" tags from different StudyMaterials are distinct.
-        return Objects.equals(this.materialId, other.materialId)
-                && Objects.equals(this.tag, other.tag);
+        return Objects.equals(this.tag, other.tag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(materialId, tag);
+        return Objects.hash(tag);
     }
+
 }

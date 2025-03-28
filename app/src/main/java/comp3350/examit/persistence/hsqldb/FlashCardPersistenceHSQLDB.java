@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
 
@@ -18,7 +18,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
     }
 
     // Establish a connection to HSQLDB.
-    private Connection connection() throws SQLException {
+    public Connection connection() throws SQLException {
         try {
             return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {

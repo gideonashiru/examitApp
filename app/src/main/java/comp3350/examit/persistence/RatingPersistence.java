@@ -14,5 +14,4 @@ public interface RatingPersistence {
     //delete exist rating  data
     public void deleteRatingData(String StudyMaterialID );
 
-
 }

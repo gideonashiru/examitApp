@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 
 public interface FlashCardPersistence {
 

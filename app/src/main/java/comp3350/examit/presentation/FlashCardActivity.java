@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 
 
@@ -45,7 +45,7 @@ public class FlashCardActivity extends AppCompatActivity {
 
         //gets user flashcards
         flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
-        listOfCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
+        listOfCardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
@@ -345,7 +345,7 @@ public class FlashCardActivity extends AppCompatActivity {
         }
 
         listOfCardSets.clear();
-        listOfCardSets.addAll(flashCardManager.getCurrentUserFlashCardSets( Services.getCurrentUser().getUserId() ));
+        listOfCardSets.addAll(flashCardManager.getFlashCardSets( Services.getCurrentUser().getUserId() ));
         flashCardSetArrayAdapter.notifyDataSetChanged();
         super.onResume();
 

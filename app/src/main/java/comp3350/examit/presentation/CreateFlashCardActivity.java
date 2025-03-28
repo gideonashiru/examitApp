@@ -19,7 +19,7 @@ import java.util.List;
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 
 public class CreateFlashCardActivity extends AppCompatActivity {
 
@@ -43,7 +43,7 @@ public class CreateFlashCardActivity extends AppCompatActivity {
 
         // Initialize FlashCardManager
         flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
-        flashcardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
+        flashcardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
         // Set up the list adapter
         flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, flashcardSets) {

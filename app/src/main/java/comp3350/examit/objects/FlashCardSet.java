@@ -1,12 +1,8 @@
-package comp3350.examit.business;
+package comp3350.examit.objects;
 
 
 import java.util.ArrayList;
 import java.util.List;
-
-
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
@@ -29,11 +25,11 @@ public class FlashCardSet extends StudyMaterial {
         setSuperVariables();
     }
 
-    public FlashCardSet(String SID ,String owner ,int type ,String name) {
+    public FlashCardSet(String SID ,String owner ,int type ,String deckName) {
         //force users to name deck
-        super(SID,owner,name,type);
+        super(SID,owner,deckName,type);
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
+        this.deckName = deckName;
         this.cardID = -1;
         setSuperVariables();
     }

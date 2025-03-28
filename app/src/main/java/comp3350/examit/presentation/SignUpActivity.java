@@ -6,17 +6,14 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import comp3350.examit.R;
 import comp3350.examit.business.UserSignUp;
 import comp3350.examit.application.Services;
 
 public class SignUpActivity extends Activity {
     private EditText editTextUsername, editTextEmail, editTextPassword, editTextConfirmPassword;
-    private RadioGroup radioGroupUserType;
     private Button buttonSignUp;
     private TextView textViewResult;
     private UserSignUp userSignUp;  // Business logic instance
@@ -31,7 +28,6 @@ public class SignUpActivity extends Activity {
         editTextEmail = findViewById(R.id.editTextEmail);
         editTextPassword = findViewById(R.id.editTextPassword);
         editTextConfirmPassword = findViewById(R.id.editTextConfirmPassword);
-        radioGroupUserType = findViewById(R.id.radioGroupUserType);
         buttonSignUp = findViewById(R.id.buttonSignUp);
         textViewResult = findViewById(R.id.textViewResult);
 
@@ -53,36 +49,30 @@ public class SignUpActivity extends Activity {
         String password = editTextPassword.getText().toString().trim();
         String confirmPassword = editTextConfirmPassword.getText().toString().trim();
 
-        int selectedId = radioGroupUserType.getCheckedRadioButtonId();
-        String userType;
-        if (selectedId == R.id.radioStudent) {
-            userType = "Student";
-        } else if (selectedId == R.id.radioTeacher) {
-            userType = "Teacher";
-        } else {
-            Toast.makeText(this, "Please select Student or Teacher.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // **Confirm Password Check**
+        // Confirm Password Check
         if (!password.equals(confirmPassword)) {
             editTextConfirmPassword.setError("Passwords do not match.");
             return;
         }
 
-        // Call the business logic
-        String result = userSignUp.registerUser(username, email, password, userType);
+        // Call the business logic registerUser method (now only with three parameters)
+        String result = userSignUp.registerUser(username, email, password);
 
-        // Show result
+        // Set the result message in the TextView
         textViewResult.setText(result);
+        // Optionally also show a toast
         Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
 
-        // If registration is successful, navigate to HomeActivity
         if (result.contains("signed up successfully")) {
-            Intent intent = new Intent(SignUpActivity.this, LoginActivity.class);
-            startActivity(intent);
-            finish();  // Optionally finish SignUpActivity so the user can't go back to it
+            // Delay navigation for 2 seconds (2000 ms)
+            new android.os.Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    Intent intent = new Intent(SignUpActivity.this, LoginActivity.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }, 2000); // 2000ms delay
         }
-
     }
 }

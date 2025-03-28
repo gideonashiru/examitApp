@@ -1,4 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -24,7 +25,8 @@
                 android:layout_gravity="center_horizontal"
                 android:text="@string/your_flashcard_sets"
                 android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:ignore="HardcodedText" />
 
             <!-- Create Flashcard Button -->
             <com.google.android.material.button.MaterialButton
@@ -35,13 +37,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="?attr/colorPrimary"
-                android:text="@string/create_new_flashcard" />
+                android:text="@string/create_new_flashcard"
+                tools:ignore="UnusedAttribute" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/choose_a_flashcard_set"
+                android:text="@string/choose_a_flashcard_set_to_open_or_delete"
                 android:textStyle="bold" />
 
             <!-- List of Flashcard sets-->
@@ -76,8 +79,8 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:onClick="viewFlashcards"
-                    android:text="@string/open_flashcard_set" />
+                    android:text="@string/open_flashcard_set"
+                    tools:ignore="UnusedAttribute,UsingOnClickInXml" />
 
                 <!-- Delete Flashcard Set Button -->
                 <com.google.android.material.button.MaterialButton
@@ -88,8 +91,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:onClick="deleteFlashcardSet"
-                    android:text="@string/delete_flashcard_set" />
+                    android:text="@string/delete_flashcard_set"
+                    tools:ignore="UnusedAttribute,UsingOnClickInXml" />
 
             </LinearLayout>
 
@@ -119,7 +122,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/click_on_each_flashcard"
+                android:text="@string/click_on_each_flashcard_below_to_flip_back_and_forth_though_it_s_question_and_answer"
                 android:textStyle="bold" />
 
             <ListView
@@ -135,7 +138,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="@string/delete_or_edit"
+                android:text="@string/delete_or_edit_selected_flashcard"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -153,7 +156,8 @@
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:text="@string/delete_flashcard" />
+                    android:text="@string/delete_flashcard"
+                    tools:ignore="UnusedAttribute" />
 
                 <com.google.android.material.button.MaterialButton
                     style="@style/Widget.Material3.Button.ElevatedButton"
@@ -163,7 +167,8 @@
                     android:layout_height="48dp"
                     android:layout_weight="1"
                     android:backgroundTint="?attr/colorPrimary"
-                    android:text="@string/edit_flashcard" />
+                    android:text="@string/edit_flashcard"
+                    tools:targetApi="lollipop" />
 
             </LinearLayout>
 
