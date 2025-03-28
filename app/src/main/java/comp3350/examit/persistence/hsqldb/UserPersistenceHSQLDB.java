@@ -2,6 +2,7 @@ package comp3350.examit.persistence.hsqldb;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import comp3350.examit.objects.User;

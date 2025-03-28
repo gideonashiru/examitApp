@@ -7,6 +7,7 @@ import comp3350.examit.business.RatingHelper;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.TagPersistence;
+import comp3350.examit.application.Services;
 
 public class SMAccess {
 
@@ -35,6 +36,19 @@ public class SMAccess {
             result.setLength(result.length() - 2);  // Remove trailing comma and space
         }
         return result.toString();
+    }
+
+    // Remove all tags associated with a study material
+    public static void removeAllTags(StudyMaterial studyMaterial) {
+        TagPersistence tagPersistence = Services.getTagPersistence();
+        List<Tag> tags = tagPersistence.getTagsByMaterialId(studyMaterial.getID());
+
+        for (Tag tag : tags) {
+            tagPersistence.deleteTag(tag.getTagId());
+        }
+
+        // Clear the tags in the object as well
+        studyMaterial.removeAllTags();
     }
 
     public static void getTags(StudyMaterial studyMaterial, TagPersistence tagDB){
