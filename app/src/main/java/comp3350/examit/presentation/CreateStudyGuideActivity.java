@@ -37,7 +37,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private Markwon markwon;
     private FlashCardPersistence flashcardPersistence;
     private StudyGuidePersistence studyGuidePersistence;
-    private User currentUser;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,8 +55,6 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         // Initialize persistence layers
         flashcardPersistence = Services.getFlashCardDBPersistence();
         studyGuidePersistence = Services.getStudyGuidePersistence();
-
-        currentUser = UserSession.getInstance().getCurrentUser();
 
         contentEdit.addTextChangedListener(new TextWatcher() {
             @Override
