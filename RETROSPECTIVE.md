@@ -16,6 +16,7 @@ At the end of the iteration, we will evaluate our success based on the stabiliza
 
 ## Velocity Chart
 Here’s a chart showing the project velocity from the last two iterations:
+![Velocity Chart](velocity_chart.png)
 
 
 ## Conclusion
