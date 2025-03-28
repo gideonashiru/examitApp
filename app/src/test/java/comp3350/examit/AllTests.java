@@ -9,10 +9,11 @@ import comp3350.examit.business.AccessTags;
 import comp3350.examit.business.AccessUsers;
 import comp3350.examit.business.AccessStudyGuides;
 import comp3350.examit.business.FlashCardManagerTest;
-import comp3350.examit.business.FolderTest;
+import comp3350.examit.business.AccessFolderTest;
 import comp3350.examit.business.MockTestManagerTest;
 import comp3350.examit.business.UserLoginTest;
 import comp3350.examit.business.UserSignUpTest;
+import comp3350.examit.business.AccessRateTest;
 import comp3350.examit.objects.FlashCardSetTest;
 import comp3350.examit.objects.FlashCardTest;
 import comp3350.examit.objects.MockQuestionTest;
@@ -21,6 +22,7 @@ import comp3350.examit.objects.StudyGuideTest;
 import comp3350.examit.objects.StudyMaterialTest;
 import comp3350.examit.objects.UserTest;
 import comp3350.examit.objects.UserXPTest;
+
 
 
 @RunWith(Suite.class)
@@ -35,7 +37,6 @@ import comp3350.examit.objects.UserXPTest;
         UserTest.class,
         UserXPTest.class,
         MocktestTest.class,
-        FolderTest.class,
         MockQuestionTest.class,
         FlashCardManagerTest.class,
         MockTestManagerTest.class,
@@ -45,6 +46,10 @@ import comp3350.examit.objects.UserXPTest;
         AccessUsers.class,
         AccessTags.class,
         AccessStudyGuides.class,
+        AccessFolderTest.class,
+        AccessRateTest.class,
+        //system tests
+
 
 })
 public class AllTests {

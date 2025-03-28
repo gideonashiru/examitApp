@@ -156,4 +156,9 @@ public class User {
             this.rating = rating;
         }
     }
+
+    public void setExperiencePointsDirect(int points) {
+        this.experiencePoints = points;
+        checkLevelUp();  // Still check level after setting
+    }
 }

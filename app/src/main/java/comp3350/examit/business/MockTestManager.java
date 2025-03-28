@@ -25,10 +25,7 @@ public class MockTestManager {
 
     public void addMocktest(Mocktest test){
         mocktestPersistence.insertMockTest(test);
-        
-        // Award XP for creating the mock test using the centralized manager
-        UserXPManager.awardXPForCreatingMaterial(test);
-        
+
         questionId = 0;
     }
     public List<Mocktest> getCurrentUserMocktests(String currUserID) {

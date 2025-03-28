@@ -41,7 +41,6 @@ public class FlashCardManager {
         sets.add(newSet); // for current object display
         flashCardPersistence.insertCardSet(newSet); // for db
 
-        UserXPManager.awardXPForCreatingMaterial(newSet);
 
         showToast("Your flashcard '" + newSetName + "' is created!");
     }

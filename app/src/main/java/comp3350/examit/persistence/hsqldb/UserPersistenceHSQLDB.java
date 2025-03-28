@@ -36,9 +36,7 @@ public class UserPersistenceHSQLDB implements UserPersistence {
 
         try {
             int experiencePoints = rs.getInt("experiencePoints");
-            
-            // Set XP directly from stored total
-            user.addExperiencePoints(experiencePoints);
+            user.setExperiencePointsDirect(experiencePoints);
         } catch (SQLException e) {
         }
 
