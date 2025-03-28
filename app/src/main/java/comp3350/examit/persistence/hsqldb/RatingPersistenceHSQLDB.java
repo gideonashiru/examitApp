@@ -147,6 +147,7 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
             ratingIn.setInt(3,  newCountPeople);
 
 
+
             int affected = ratingIn.executeUpdate();
             if (affected == 0) {
                 conn.rollback();
