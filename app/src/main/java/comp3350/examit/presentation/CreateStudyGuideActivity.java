@@ -15,8 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
-import comp3350.examit.application.UserSession;
-import comp3350.examit.objects.User;
 import io.noties.markwon.Markwon;
 import comp3350.examit.R;
 import comp3350.examit.objects.FlashCardSet;

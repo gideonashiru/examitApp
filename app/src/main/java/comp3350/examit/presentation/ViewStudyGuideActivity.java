@@ -1,11 +1,8 @@
 package comp3350.examit.presentation;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -18,7 +15,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
-import comp3350.examit.application.UserSession;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.StudyGuidePersistence;
@@ -52,7 +48,7 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
 
         // Initialize persistence
         studyGuidePersistence = Services.getStudyGuidePersistence();
-        currentUser = UserSession.getInstance().getCurrentUser();
+        currentUser = Services.getCurrentUser();
         markwon = Markwon.create(this);
 
         // Get views

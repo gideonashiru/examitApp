@@ -30,7 +30,10 @@ public class UserLogin {
         if (!PasswordManager.verifyPassword(password, user.getPassword())) {
             return "Incorrect password.";
         }
+        
+        // Set current user in both Services and UserSession
         Services.setCurrentUser(user);
+        
         return "Login successful! Welcome, " + user.getUsername() + ".";
     }
 

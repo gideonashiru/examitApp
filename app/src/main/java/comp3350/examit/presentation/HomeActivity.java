@@ -1,6 +1,7 @@
 package comp3350.examit.presentation;
 
 import comp3350.examit.R;
+import comp3350.examit.application.Services;
 
 import android.app.Activity;
 import android.content.Context;
@@ -31,14 +32,6 @@ public class HomeActivity extends Activity {
                 signOut();
             }
         });
-
-        btnProfile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent profileIntent = new Intent(HomeActivity.this, UserProfileActivity.class);
-                startActivity(profileIntent);
-            }
-        });
     }
 
     // Sign out logic
@@ -49,10 +42,10 @@ public class HomeActivity extends Activity {
         editor.clear();
         editor.apply();
 
-        // 2. (Optional) Clear any current user in your global session manager or Services class
-        // Services.setCurrentUser(null);
+        // 2. Clear current user in both Services and UserSession
+        Services.setCurrentUser(null);
 
-        // 3. Navigate to SignInActivity (or your login activity)
+        // 3. Navigate to HomePageActivity (or your login activity)
         Intent intent = new Intent(HomeActivity.this, HomePageActivity.class);
         startActivity(intent);
         finish(); // Prevent returning to HomeActivity
@@ -64,6 +57,11 @@ public class HomeActivity extends Activity {
     }
 
     // Existing button click handlers:
+    public void buttonProfileOnClick(View v) {
+        Intent userIntent = new Intent(HomeActivity.this, UserProfileActivity.class);
+        HomeActivity.this.startActivity(userIntent);
+    }
+
     public void buttonFlashCardsOnClick(View v) {
         Intent userIntent = new Intent(HomeActivity.this, FlashCardActivity.class);
         HomeActivity.this.startActivity(userIntent);

@@ -150,7 +150,7 @@ public class UserPersistenceHSQLDB implements UserPersistence {
     @Override
     public boolean updateUserXPData(User user) {
         try (Connection conn = connection()) {
-            String sql = "UPDATE users SET level = ?, experiencePoints = ?, " + "WHERE userId = ?";
+            String sql = "UPDATE users SET level = ?, experiencePoints = ? WHERE userId = ?";
 
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setInt(1, user.getLevel());

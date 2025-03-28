@@ -125,7 +125,7 @@
 
         <!-- Log Out Button -->
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/logoutButton"
+            android:id="@+id/btnSignOut"
             style="@style/Widget.Material3.Button"
             app:backgroundTint="@color/md_theme_error"
             android:layout_width="match_parent"

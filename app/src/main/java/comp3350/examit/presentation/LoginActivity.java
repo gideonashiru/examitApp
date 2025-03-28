@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -14,9 +13,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import comp3350.examit.R;
 import comp3350.examit.business.UserLogin;
 import comp3350.examit.application.Services;
-import comp3350.examit.persistence.UserPersistence;
-import comp3350.examit.application.UserSession;
-import comp3350.examit.objects.User;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail, editTextPassword;
