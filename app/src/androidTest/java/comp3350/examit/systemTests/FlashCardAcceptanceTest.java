@@ -136,6 +136,12 @@ public class FlashCardAcceptanceTest {
 
         onView(withId(R.id.btnCreateFlashcard)).check(matches(isDisplayed())).perform(click());
 
+        try {
+            Thread.sleep(500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
+        closeSoftKeyboard();
         //click to create new flashcard/flashcard set
         onView(withId(R.id.btnCreateSet)).perform(click());
 

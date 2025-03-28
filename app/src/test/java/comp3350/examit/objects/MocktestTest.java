@@ -2,77 +2,70 @@ package comp3350.examit.objects;
 
 import org.junit.Before;
 import org.junit.Test;
-//import static org.junit.Assert.*;
-import static org.junit.jupiter.api.Assertions.*;
 
-
+import java.math.BigDecimal;
 import java.util.List;
 
-import comp3350.examit.business.MockTestManager;
+import static org.junit.Assert.*;
 
 public class MocktestTest {
 
     private Mocktest mocktest;
-    private MockQuestion question1;
-    private MockQuestion question2;
-    private FlashCard card1;
+    private MockQuestion mockQuestion;
 
     @Before
     public void setUp() {
-        System.out.println("Setting up the test...");
-//        question1 = new MockQuestion("What is 2 + 2?", "4");
-//        question2 = new MockQuestion("What is the capital of France?", "Paris");
-        card1 = new FlashCard("What is Java?", "A programming language");
-
-     //  mocktest = MockTestManager. new Mocktest("Math and Geo Test");
-
+        // Initialize Mocktest and MockQuestion before each test
+        mocktest = new Mocktest("Sample Test", "TestOwner");
+        mockQuestion = new MockQuestion("What is 2 + 2?", "4", 1);
     }
 
+    @Test
+    public void testConstructorWithTestNameAndOwner() {
+        assertNotNull(mocktest);
+        assertEquals("Sample Test", mocktest.getTestName());
+        assertEquals("TestOwner", mocktest.getOwner());
+    }
 
     @Test
     public void testAddTestQuestion() {
-        mocktest.addTestQuestion(question1);
-        mocktest.addTestQuestion(question2);
-
+        mocktest.addTestQuestion(mockQuestion);
         List<MockQuestion> questions = mocktest.getMocktestQuestions();
-
-        assertEquals(2, questions.size());
-        assertTrue(questions.contains(question1));
-        assertTrue(questions.contains(question2));
-    }
-
-    @Test
-    public void testAddFlashcardToTest() {
-        //mocktest.addflashcardtotest(card1);
-
-        List<MockQuestion> questions = mocktest.getMocktestQuestions();
-
+        assertTrue(questions.contains(mockQuestion));
         assertEquals(1, questions.size());
-        assertEquals("What is Java?", questions.get(0).getQuestion());
-        assertEquals("A programming language", questions.get(0).getAnswer());
     }
 
     @Test
-    public void testRemoveQuestion() {
-
-        mocktest.addTestQuestion(question1);
-        mocktest.addTestQuestion(question2);
-
-        mocktest.removeQuestion(question1);
-
+    public void testRemoveTestQuestion() {
+        mocktest.addTestQuestion(mockQuestion);
+        mocktest.removeQuestion(mockQuestion);
         List<MockQuestion> questions = mocktest.getMocktestQuestions();
-
-        assertEquals(1, questions.size());
-        assertFalse(questions.contains(question1));
-        assertTrue(questions.contains(question2));
+        assertFalse(questions.contains(mockQuestion));
+        assertEquals(0, questions.size());
     }
-
 
     @Test
-    public void testGetTestName() {
-        assertEquals("Math and Geo Test", mocktest.getTestName());
+    public void testSetTestResult() {
+        mocktest.setTestResult(85.5);
+        assertEquals(BigDecimal.valueOf(85.5), mocktest.getTestResult());
     }
 
+    @Test
+    public void testGetTestResult() {
+        mocktest.setTestResult(75.0);
+        assertEquals(BigDecimal.valueOf(75.0), mocktest.getTestResult());
+    }
 
+    @Test
+    public void testGetMocktestQuestions() {
+        mocktest.addTestQuestion(mockQuestion);
+        List<MockQuestion> questions = mocktest.getMocktestQuestions();
+        assertEquals(1, questions.size());
+        assertEquals(mockQuestion, questions.get(0));
+    }
 
+    @Test
+    public void testSuperClassMethods() {
+        assertNotNull(mocktest.getID()); // Assuming StudyMaterial's getID() works
+    }
 }

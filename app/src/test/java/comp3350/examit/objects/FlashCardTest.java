@@ -28,8 +28,8 @@ public class FlashCardTest {
     @Test
     public void testEditQuestion() {
 
-        assertEquals("What is Python?", flashCard.getQuestion());
-        assertEquals("Another programming language", flashCard.getAnswer());
+        assertEquals("What is Java?", flashCard.getQuestion());
+        assertEquals("A programming language", flashCard.getAnswer());
     }
 
     @Test

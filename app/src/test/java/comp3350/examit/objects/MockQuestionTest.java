@@ -3,7 +3,8 @@ package comp3350.examit.objects;
 import org.junit.Before;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MockQuestionTest {
 
@@ -11,41 +12,52 @@ public class MockQuestionTest {
 
     @Before
     public void setUp() {
-      //  mockQuestion = new MockQuestion("What is 2 + 2?", "4");
+        // This will run before each test to initialize a MockQuestion instance
+        mockQuestion = new MockQuestion("What is 2 + 2?", "4", 1);
     }
 
     @Test
     public void testGetQuestion() {
-        assertEquals("What is 2 + 2?", mockQuestion.getQuestion());
+        assertEquals("What is 2 + 2?", mockQuestion.getQuestion(), "Question should be 'What is 2 + 2?'");
     }
 
     @Test
     public void testGetAnswer() {
-        assertEquals("4", mockQuestion.getAnswer());
+        assertEquals("4", mockQuestion.getAnswer(), "Answer should be '4'");
+    }
+
+    @Test
+    public void testGetUserAnswerInitiallyEmpty() {
+        assertEquals("", mockQuestion.getUserAnswer(), "User's answer should initially be empty");
     }
 
     @Test
     public void testSetUserAnswer() {
         mockQuestion.setUserAnswer("4");
-        assertTrue(mockQuestion.checkAnswer());
-
-        mockQuestion.setUserAnswer("5");
-        assertFalse(mockQuestion.checkAnswer());
+        assertEquals("4", mockQuestion.getUserAnswer(), "User's answer should be set to '4'");
     }
 
     @Test
-    public void testCheckAnswer() {
+    public void testCheckAnswerCorrect() {
         mockQuestion.setUserAnswer("4");
-        assertTrue(mockQuestion.checkAnswer());
+        assertTrue(mockQuestion.checkAnswer(), "The answer should be correct");
+    }
 
-        mockQuestion.setUserAnswer("3");
-        assertFalse(mockQuestion.checkAnswer());
+    @Test
+    public void testCheckAnswerIncorrect() {
+        mockQuestion.setUserAnswer("5");
+        assertFalse(mockQuestion.checkAnswer(), "The answer should be incorrect");
     }
 
     @Test
     public void testResetUserAnswer() {
         mockQuestion.setUserAnswer("4");
         mockQuestion.resetUserAnswer();
-        assertFalse(mockQuestion.checkAnswer());
+        assertEquals("", mockQuestion.getUserAnswer(), "User's answer should be reset to empty");
+    }
+
+    @Test
+    public void testGetQuestionId() {
+        assertEquals(1, mockQuestion.getQuestionId(), "Initial question ID should be 1");
     }
 }

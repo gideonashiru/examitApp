@@ -3,6 +3,10 @@ package comp3350.examit;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
+import comp3350.examit.business.FlashCardManager;
+import comp3350.examit.business.FlashCardManagerTest;
+import comp3350.examit.business.MockTestManager;
+import comp3350.examit.business.MockTestManagerTest;
 import comp3350.examit.objects.FlashCardTest;
 import comp3350.examit.objects.MocktestTest;
 import comp3350.examit.objects.StudyGuideTest;
@@ -28,7 +32,9 @@ import comp3350.examit.business.FolderTest;
         UserTest.class,
         MocktestTest.class,
         FolderTest.class,
-        MockQuestionTest.class
+        MockQuestionTest.class,
+        FlashCardManagerTest.class,
+        MockTestManagerTest.class
 })
 public class AllUnitTests
 {
