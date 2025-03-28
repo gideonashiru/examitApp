@@ -16,7 +16,7 @@ import comp3350.examit.systemTests.StudyGuideAcceptanceTest;
         FlashCardAcceptanceTest.class,
         MocktestAcceptanceTest.class,
         StudyGuideAcceptanceTest.class,
-       AccountManagementSystemTest.class,
+        AccountManagementSystemTest.class,
 
 })
 public class AllAcceptanceTests {

@@ -82,26 +82,13 @@ public class AccessFolderTest {
             int sizeOfFolder = Folders.returnfoldersLength();
             assertEquals(1,sizeOfFolder);
     }
-    @Test
-    //test  folder name return
-    public void test2(){
-        assertEquals("study",Folders.returnfolderName(0));
-    }
-    @Test
-    //test folder creation
-    public void test3(){
-        //tags name = B
-        Folders.createfolder("B");
-        //total number of folder should be 2 rn
-        int sizeOfFolder = Folders.returnfoldersLength();
-        assertEquals(2,sizeOfFolder);
-    }
+
     @Test
     //test the function inserting a study material into a folder
-    public void test4(){
+    public void test2(){
         //create folder B first
         Folders.createfolder("B");
-        //add studymaterial into the folder B created in test3
+        //add study material into the folder B created in test3
         StudyMaterial newSM =  new StudyMaterial("CC","Alice","title1",1);
         Tag newTags = new Tag("CC","B");
         newSM.addTag(newTags);

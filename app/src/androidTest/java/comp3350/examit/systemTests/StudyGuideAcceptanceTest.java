@@ -68,6 +68,12 @@ public class StudyGuideAcceptanceTest {
     private void createStudyGuide() {
         onView(withId(R.id.buttonStudyGuides)).perform(click());
 
+        try {
+            Thread.sleep(500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
+
         ViewInteraction inputTitle = Espresso.onView(ViewMatchers.withHint("Study Guide Title"));
         inputTitle.perform(typeText("Sample Mocktest"));
 
