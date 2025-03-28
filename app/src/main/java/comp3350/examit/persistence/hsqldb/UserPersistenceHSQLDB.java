@@ -32,27 +32,17 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         String username = rs.getString("username");
         String email = rs.getString("email");
         String passwordHash = rs.getString("passwordHash");
-        User user = null;
+        User user = new User(userId, username, email, passwordHash);
 
-        if (user != null) {
-            user.setUserId(userId);
-
-            try {
-                int level = rs.getInt("level");
-                int experiencePoints = rs.getInt("experiencePoints");
-                
-                // Reset the values in the User object to match database
-                for (int i = 0; i < level - 1; i++) {
-                    user.addExperiencePoints(user.getXpForNextLevel());
-                }
-                
-                // Set XP directly (after leveling up)
-                user.addExperiencePoints(experiencePoints);
-            } catch (SQLException e) {
-            }
+        try {
+            int experiencePoints = rs.getInt("experiencePoints");
+            
+            // Set XP directly from stored total
+            user.addExperiencePoints(experiencePoints);
+        } catch (SQLException e) {
         }
 
-        return new User(userId, username, email, passwordHash);
+        return user;
     }
 
     @Override

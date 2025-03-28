@@ -8,6 +8,7 @@ import comp3350.examit.systemTests.AllStudyMaterialsAcceptanceTest;
 import comp3350.examit.systemTests.FlashCardAcceptanceTest;
 import comp3350.examit.systemTests.MocktestAcceptanceTest;
 import comp3350.examit.systemTests.StudyGuideAcceptanceTest;
+import comp3350.examit.systemTests.XPSystemTest;
 
 
 @RunWith(Suite.class)
@@ -17,7 +18,7 @@ import comp3350.examit.systemTests.StudyGuideAcceptanceTest;
         MocktestAcceptanceTest.class,
         StudyGuideAcceptanceTest.class,
         AccountManagementSystemTest.class,
-
+        XPSystemTest.class,
 })
 public class AllAcceptanceTests {
 

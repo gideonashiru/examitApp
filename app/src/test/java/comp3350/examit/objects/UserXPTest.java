@@ -6,7 +6,6 @@ import static org.mockito.Mockito.*;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 
 public class UserXPTest {
 
@@ -23,7 +22,6 @@ public class UserXPTest {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
         user = new User("TestUser", "test@example.com", "password123");
         
         // Setup mock study materials with different types
