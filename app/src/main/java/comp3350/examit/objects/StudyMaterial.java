@@ -98,6 +98,7 @@ public class StudyMaterial {
                 if (tag.getMaterialId() == null) {
                     tag.setMaterialId(this.SID);
                 }
+                System.out.println("Adding tags");
                 tags.add(tag);
                 successCount++;
             }

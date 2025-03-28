@@ -9,6 +9,7 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.utilities.SMAccess;
 
 public class FlashCardManager {
     private final FlashCardPersistence flashCardPersistence;
@@ -29,11 +30,11 @@ public class FlashCardManager {
         FlashCardSet newSet = new FlashCardSet(newSetName, userID);
 
         // if tag string isn't empty, create and add it
-        if (!tag.isEmpty()) { // if tag isn't empty
-            Tag newTag = new Tag(newSet.getID(), tag);
-            newSet.addTag(newTag);
-        }
-
+//        if (!tag.isEmpty()) { // if tag isn't empty
+//            Tag newTag = new Tag(newSet.getID(), tag);
+//            newSet.addTag(newTag);
+//        }
+        SMAccess.addTags(newSet,tag);
         sets.add(newSet);
         flashCardPersistence.insertCardSet(newSet);
         showToast("Your flashcard '" + newSetName + "' is created!");
