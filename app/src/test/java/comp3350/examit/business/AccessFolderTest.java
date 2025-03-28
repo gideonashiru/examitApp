@@ -3,15 +3,18 @@ package comp3350.examit.business;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Tags;
+
 import static org.junit.Assert.assertEquals;
+
+import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.UserDataSetUp;
+import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.manuallySetDB;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.Folder;
 import comp3350.examit.objects.Mocktest;
@@ -31,10 +34,9 @@ import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.TagPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
-import comp3350.examit.utilities.PasswordManager;
 import comp3350.examit.utils.TestUtils;
 
-public class FolderTest {
+public class AccessFolderTest {
     private UserPersistence UserDB;
     private StudyMaterialPersistence SM;
     private TagPersistence TagDB;
@@ -59,60 +61,55 @@ public class FolderTest {
         SGDB = new StudyGuidePersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
         MockTestDB  = new MocktestPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
         CurrUser = UserDB.getUserByEmail("alice@example.com");
+        Folders  = new Folder();
 
         //user data(SM) setup
-        List<StudyMaterial> DBSM = SM.getList();
-        for (int i=0 ; i< DBSM.size();i++) {
-            StudyMaterial sm = DBSM.get(i);
-            String smID  = sm.getID();
-            if (sm.getOwner().equals(CurrUser.getUsername())) {
-                //get tags form the tags table first
-                //then put tags back into the study material
-                List<Tag> currSMTags= TagDB.getTagsByMaterialId(smID);
-                //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
-                // 1-flashcardset, 2-study guide, 3-mockTest
-                int smtype = sm.getType();
-                if(smtype==1){
-                    FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
-                }
-                else if(smtype==2){
-                    StudyGuide trueSM = SGDB.getStudyGuideById(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
-                }
-                else if(smtype==3){
-                    Mocktest trueSM = MockTestDB.getMocktestById(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
-                }
-            }
-        }
+        manuallySetDB(SM,TagDB,FlashCardDB,SGDB,MockTestDB,CurrUser);
+        UserDataSetUp();
         //folder setup
-        UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
-        ArrayList<String> FoldersNameList = new ArrayList<>();
-        // Call the correct method (with a lowercase 't')
-        ArrayList<Tag> tagObjects = A.tagsInDB();
-        // Convert Tag objects to String names
-        for (Tag t : tagObjects) {
-            FoldersNameList.add(t.getTag());
-        }
-
         MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();
         FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
-        Folders = Show.returnFolders();
+        this.Folders = Show.returnFolders();
+
+
+
     }
     @Test
+    //test size of the current folders list
     public void test1() {
             int sizeOfFolder = Folders.returnfoldersLength();
             assertEquals(1,sizeOfFolder);
     }
     @Test
+    //test  folder name return
     public void test2(){
         assertEquals("study",Folders.returnfolderName(0));
+    }
+    @Test
+    //test folder creation
+    public void test3(){
+        //tags name = B
+        Folders.createfolder("B");
+        //total number of folder should be 2 rn
+        int sizeOfFolder = Folders.returnfoldersLength();
+        assertEquals(2,sizeOfFolder);
+    }
+    @Test
+    //test the function inserting a study material into a folder
+    public void test4(){
+        //create folder B first
+        Folders.createfolder("B");
+        //add studymaterial into the folder B created in test3
+        StudyMaterial newSM =  new StudyMaterial("CC","Alice","title1",1);
+        Tag newTags = new Tag("CC","B");
+        newSM.addTag(newTags);
+        Folders.FavourtingStudyMaterial("B",newSM);
+        //get the study material form folder B , which should return the newSM for us
+        List<StudyMaterial> A = Folders.returnfolderStudyMaterials("B");
+        assertEquals("Alice",A.get(0).getOwner());
+        assertEquals("title1",A.get(0).getTitle());
     }
     @After
     public void tearDown() {

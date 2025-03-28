@@ -1,5 +1,8 @@
 package comp3350.examit.presentation;
 
+import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.UserDataSetUp;
+
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
@@ -59,7 +62,7 @@ public class FolderActivity extends Activity {
     private ArrayAdapter<String> folderArrayAdapter;
     private LinearLayout homeLayout, viewFolderLayout ,viewMaterialLayout;
 
-    private boolean isFirstLoad = true;
+   // private boolean isFirstLoad = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -74,50 +77,20 @@ public class FolderActivity extends Activity {
         SGDB = Services.getStudyGuidePersistence();
         MockTestDB  = Services.getMocktestDBPersistence();
         //get current user
-        //study  material of the owner will be implement  in the user persistence , so  this current loop may not need it
+
         CurrUser = Services.getCurrentUser();
-        // may not need it , since everytime it was created other will call addStudymaterial
-        if( isFirstLoad ) {
-            List<StudyMaterial> DBSM = SM.getList();
-            for (int i=0 ; i< DBSM.size();i++) {
-                StudyMaterial sm = DBSM.get(i);
-                String smID  = sm.getID();
-                if (sm.getOwner().equals(CurrUser.getUsername())) {
-                    //get tags form the tags table first
-                    //then put tags back into the study material
-                    List<Tag> currSMTags= TagDB.getTagsByMaterialId(smID);
-                    //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
-                    // 1-flashcardset, 2-study guide, 3-mockTest
-                    int smtype = sm.getType();
-                    if(smtype==1){
-                        FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                    else if(smtype==2){
-                        StudyGuide trueSM = SGDB.getStudyGuideById(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                    else if(smtype==3){
-                        Mocktest trueSM = MockTestDB.getMocktestById(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                }
-            }
-            isFirstLoad =false;
-        }
+        //this part  is to add the studymaterial that owned by user in db , and put it back to curruser studymaterial list in the user class
+        // it will only run it once
+
+            UserDataSetUp();
+
+          //  isFirstLoad =false;
 
 
 
 
-
-
-
-
-
-        // Folder setup
+        //FoldersNameList handle it later , it will return the String
+        // Folder setup . make it a helper class
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = new ArrayList<>();
         // Call the correct method (with a lowercase 't')
@@ -316,7 +289,7 @@ public class FolderActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean("firstLoad", isFirstLoad);
+       // outState.putBoolean("firstLoad", isFirstLoad);
     }
 
 }
