@@ -25,6 +25,7 @@ import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.application.Services;
 import comp3350.examit.utilities.SMAccess;
+import comp3350.examit.utilities.UserXPManager;
 
 public class CreateStudyGuideActivity extends AppCompatActivity {
 
@@ -39,6 +40,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private FlashCardPersistence flashcardPersistence;
     private StudyGuidePersistence studyGuidePersistence;
     private TagPersistence tagPersistence;
+
 
 
     @Override
@@ -119,6 +121,9 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         
         // Create a new StudyGuide object
         StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId(), content);
+
+        //Get XP
+        UserXPManager.awardXPForCreatingMaterial(studyGuide);
 
         try {
             // Add tags using SMAccess utility
