@@ -109,6 +109,11 @@ public class MocktestAcceptanceTest {
         onView(withId(R.id.buttonMocktest)).perform(click());
         onView(withId(R.id.btnCreateMocktest)).perform(click());
 
+        try {
+            Thread.sleep(1000);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         //  Type the mocktest set name and tag (optional)
         ViewInteraction inputName = Espresso.onView(ViewMatchers.withHint("Mock Test Name"));
         inputName.perform(typeText("Sample Mocktest"));
