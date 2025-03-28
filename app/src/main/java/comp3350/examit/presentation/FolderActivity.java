@@ -1,5 +1,7 @@
 package comp3350.examit.presentation;
 
+import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.UserDataSetUp;
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
@@ -77,47 +79,16 @@ public class FolderActivity extends Activity {
         //study  material of the owner will be implement  in the user persistence , so  this current loop may not need it
         CurrUser = Services.getCurrentUser();
         // may not need it , since everytime it was created other will call addStudymaterial
+        // make  it a helper class
         if( isFirstLoad ) {
-            List<StudyMaterial> DBSM = SM.getList();
-            for (int i=0 ; i< DBSM.size();i++) {
-                StudyMaterial sm = DBSM.get(i);
-                String smID  = sm.getID();
-                if (sm.getOwner().equals(CurrUser.getUsername())) {
-                    //get tags form the tags table first
-                    //then put tags back into the study material
-                    List<Tag> currSMTags= TagDB.getTagsByMaterialId(smID);
-                    //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
-                    // 1-flashcardset, 2-study guide, 3-mockTest
-                    int smtype = sm.getType();
-                    if(smtype==1){
-                        FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                    else if(smtype==2){
-                        StudyGuide trueSM = SGDB.getStudyGuideById(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                    else if(smtype==3){
-                        Mocktest trueSM = MockTestDB.getMocktestById(smID);
-                        trueSM.addTags(currSMTags);
-                        CurrUser.addStudyMaterial(trueSM);
-                    }
-                }
-            }
+            UserDataSetUp();
             isFirstLoad =false;
         }
 
 
 
-
-
-
-
-
-
-        // Folder setup
+        //FoldersNameList handle it later , it will return the String
+        // Folder setup . make it a helper class
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = new ArrayList<>();
         // Call the correct method (with a lowercase 't')

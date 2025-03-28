@@ -26,17 +26,17 @@ public class Folder {
         CurrentUserID = null;
     }
     //add study material into the folder
-    public void FavourtingStudyMaterial(String filename , StudyMaterial materialSID) {
+    public void FavourtingStudyMaterial(String foldername , StudyMaterial materialSID) {
         // have the folder
-        StudyMaterialManager.FavouringStudyMaterial( Folders,  filename ,  materialSID);
+        StudyMaterialManager.FavouringStudyMaterial( Folders,  foldername ,  materialSID);
     }
     //remove study material into the folder
-    public void UnfavourtingStudyMaterial(String filename ,  String materialSID) {
-        StudyMaterialManager.UnfavouringStudyMaterial( Folders,  filename ,  materialSID);
+    public void UnfavourtingStudyMaterial(String foldername ,  String materialSID) {
+        StudyMaterialManager.UnfavouringStudyMaterial( Folders,  foldername ,  materialSID);
     }
     //remove folder
-    public void removefolder(String filename ) {
-        Folders.remove(filename);
+    public void removefolder(String foldername ) {
+        Folders.remove(foldername);
     }
     // add folder
     public void createfolder(String foldername ) {
