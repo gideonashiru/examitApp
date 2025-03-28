@@ -1,3 +1,6 @@
+//this class is get all study material from db , and put it into curr user study material list ,
+//since everytime the application start the sm list in the user is empty , this class is needed
+// and this class should be only call onces
 package comp3350.examit.utilities;
 
 import java.util.List;
@@ -23,7 +26,7 @@ public class UserFirstStudyMaterialSetup {
     private static FlashCardPersistence FlashCardDB = initializeFlashCardPersistence();
     private static StudyGuidePersistence SGDB =  initializeStudyGuidePersistence();
     private static MocktestPersistence MockTestDB = initializeMocktestPersistence();
-
+    private static boolean isFirstLoad = true;
     private static User CurrUser = initializeUser();
 
     private static StudyMaterialPersistence initializeStudyMaterialPersistence() {
@@ -60,35 +63,49 @@ public class UserFirstStudyMaterialSetup {
 
 
     }
+    private static void setIsFistLoadTofalse(){
+        isFirstLoad= false;
+    }
+    private static boolean checkSetUpState(){
+        boolean returnBoolean = true;
+        if(!isFirstLoad){
+            returnBoolean= false;
+
+        }
+        return returnBoolean;
+    }
     public static void UserDataSetUp() {
-        if (SM == null || TagDB == null || FlashCardDB==null || SGDB ==null || MockTestDB ==null || CurrUser==null) {
+        if (SM == null || TagDB == null || FlashCardDB == null || SGDB == null || MockTestDB == null || CurrUser == null) {
             throw new IllegalStateException("UserFirstStudyMaterialSetup is not initialized properly. Database not set properly. please call UserFirstStudyMaterialSetup.manuallySetDB to set up the needed information");
         }
-        List<StudyMaterial> DBSM = SM.getList();
-        for (int i = 0; i < DBSM.size(); i++) {
-            StudyMaterial sm = DBSM.get(i);
-            String smID = sm.getID();
-            if (sm.getOwner().equals(CurrUser.getUsername())) {
-                //get tags form the tags table first
-                //then put tags back into the study material
-                List<Tag> currSMTags = TagDB.getTagsByMaterialId(smID);
-                //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
-                // 1-flashcardset, 2-study guide, 3-mockTest
-                int smtype = sm.getType();
-                if (smtype == 1) {
-                    FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
-                } else if (smtype == 2) {
-                    StudyGuide trueSM = SGDB.getStudyGuideById(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
-                } else if (smtype == 3) {
-                    Mocktest trueSM = MockTestDB.getMocktestById(smID);
-                    trueSM.addTags(currSMTags);
-                    CurrUser.addStudyMaterial(trueSM);
+        if(checkSetUpState()){
+            List<StudyMaterial> DBSM = SM.getList();
+            for (int i = 0; i < DBSM.size(); i++) {
+                StudyMaterial sm = DBSM.get(i);
+                String smID = sm.getID();
+                if (sm.getOwner().equals(CurrUser.getUsername())) {
+                    //get tags form the tags table first
+                    //then put tags back into the study material
+                    List<Tag> currSMTags = TagDB.getTagsByMaterialId(smID);
+                    //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
+                    // 1-flashcardset, 2-study guide, 3-mockTest
+                    int smtype = sm.getType();
+                    if (smtype == 1) {
+                        FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    } else if (smtype == 2) {
+                        StudyGuide trueSM = SGDB.getStudyGuideById(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    } else if (smtype == 3) {
+                        Mocktest trueSM = MockTestDB.getMocktestById(smID);
+                        trueSM.addTags(currSMTags);
+                        CurrUser.addStudyMaterial(trueSM);
+                    }
                 }
             }
+            setIsFistLoadTofalse();
         }
     }
 }

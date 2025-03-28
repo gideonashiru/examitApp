@@ -2,6 +2,7 @@ package comp3350.examit.presentation;
 
 import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.UserDataSetUp;
 
+
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
@@ -61,7 +62,7 @@ public class FolderActivity extends Activity {
     private ArrayAdapter<String> folderArrayAdapter;
     private LinearLayout homeLayout, viewFolderLayout ,viewMaterialLayout;
 
-    private boolean isFirstLoad = true;
+   // private boolean isFirstLoad = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -76,14 +77,15 @@ public class FolderActivity extends Activity {
         SGDB = Services.getStudyGuidePersistence();
         MockTestDB  = Services.getMocktestDBPersistence();
         //get current user
-        //study  material of the owner will be implement  in the user persistence , so  this current loop may not need it
+
         CurrUser = Services.getCurrentUser();
-        // may not need it , since everytime it was created other will call addStudymaterial
-        // make  it a helper class
-        if( isFirstLoad ) {
+        //this part  is to add the studymaterial that owned by user in db , and put it back to curruser studymaterial list in the user class
+        // it will only run it once
+
             UserDataSetUp();
-            isFirstLoad =false;
-        }
+
+          //  isFirstLoad =false;
+
 
 
 
@@ -287,7 +289,7 @@ public class FolderActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean("firstLoad", isFirstLoad);
+       // outState.putBoolean("firstLoad", isFirstLoad);
     }
 
 }
