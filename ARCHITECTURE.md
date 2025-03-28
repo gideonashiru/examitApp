@@ -134,11 +134,6 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `ViewStudyGuideActivity.java` → Dedicated activity for reading/viewing the full content of a selected study guide.
 
 
-
-
-
-
-
 ---
 
 ## Business Logic Layer**
@@ -153,8 +148,8 @@ This layer processes the data and applies business rules.
 - `UserStudyMaterialTotalTags.java` → helper class , to find unique Tags
 - `MakeFolderByTags.java` → Create folders with list of tags , and insert the study materials into correspond tag folders 
 - `FolderMaterialDisplay.java` → helperclass  , Display the tag folders  
-
-
+- `FlashCardManager.java` → Manages flashcard creation, editing, and organization logic.
+- `MockTestManager.java` → Handles the creation and evaluation logic for mock tests.
 
 
 ---
