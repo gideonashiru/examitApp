@@ -50,8 +50,8 @@ public class SMAccess {
         return RatingHelper.getNumOfPeopleRatedById(sm.getID());
     }
 
-    public static void uploadRating(StudyMaterial sm , double newRating){
-        RatingHelper.setRatingById(sm.getID(), newRating);
+    public static void uploadRating(String smID , double newRating){
+        RatingHelper.setRatingById(smID, newRating);
     }
 
 

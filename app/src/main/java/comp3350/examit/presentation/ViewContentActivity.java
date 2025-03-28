@@ -13,6 +13,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.ViewFlipper;
@@ -37,6 +38,7 @@ import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
+import comp3350.examit.utilities.SMAccess;
 import io.noties.markwon.Markwon;
 
 public class ViewContentActivity extends Activity {
@@ -58,6 +60,17 @@ public class ViewContentActivity extends Activity {
         String title = intent.getStringExtra("title");
         int studyMaterialType = intent.getIntExtra("type", 0);
         //Retrieve data from db
+
+        RatingBar ratingBar = findViewById(R.id.ratingBar);
+        ratingBar.setOnRatingBarChangeListener(new RatingBar.OnRatingBarChangeListener() {
+
+            @Override
+            public void onRatingChanged(RatingBar ratingBar, float rating, boolean fromUser) {
+                ratingBar.setIsIndicator(true);
+                //float ratingGiven = ratingBar.getRating();
+                SMAccess.uploadRating(studyMaterialID, (double)rating);
+            }
+        });
 
 
         flipview = findViewById(viewFlipper);
@@ -98,6 +111,7 @@ public class ViewContentActivity extends Activity {
                 }
                 break;
         }
+
 
 
     }
@@ -234,5 +248,12 @@ public class ViewContentActivity extends Activity {
                 .setPositiveButton("OK", (dialog, which) -> dialog.dismiss())
                 .setCancelable(false)
                 .show();
+    }
+
+    private void uploadRating(RatingBar ratingBar, String smID){
+        System.out.println("Setting");
+        ratingBar.setIsIndicator(true);
+        float ratingGiven = ratingBar.getRating();
+        SMAccess.uploadRating(smID, (double)ratingGiven);
     }
 }
