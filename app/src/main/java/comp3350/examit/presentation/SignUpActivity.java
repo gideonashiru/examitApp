@@ -8,7 +8,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import comp3350.examit.R;
 import comp3350.examit.business.UserSignUp;
 import comp3350.examit.application.Services;
@@ -59,15 +58,21 @@ public class SignUpActivity extends Activity {
         // Call the business logic registerUser method (now only with three parameters)
         String result = userSignUp.registerUser(username, email, password);
 
-        // Show result
+        // Set the result message in the TextView
         textViewResult.setText(result);
+        // Optionally also show a toast
         Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
 
-        // If registration is successful, navigate to LoginActivity
         if (result.contains("signed up successfully")) {
-            Intent intent = new Intent(SignUpActivity.this, LoginActivity.class);
-            startActivity(intent);
-            finish();  // Optionally finish SignUpActivity so the user can't go back to it
+            // Delay navigation for 2 seconds (2000 ms)
+            new android.os.Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    Intent intent = new Intent(SignUpActivity.this, LoginActivity.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }, 2000); // 2000ms delay
         }
     }
 }
