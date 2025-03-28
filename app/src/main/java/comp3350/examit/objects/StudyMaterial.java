@@ -31,7 +31,6 @@ public class StudyMaterial {
         this.owner = creator;
         this.title = title;
         this.materialType = type;
-        this.tags = new ArrayList<>();
     }
 
     // Add a single Tag object
@@ -40,7 +39,14 @@ public class StudyMaterial {
         if (tag.getMaterialId() == null) {
             tag.setMaterialId(this.SID);
         }
-        tags.add(tag);
+        tags.add(new Tag(tag.getMaterialId(),tag.getTag()));
+    }
+
+    public void addTagByPro(String id, String tagName) {
+        // Optionally ensure that the tag's materialId matches this object's SID
+        System.out.println(id);
+        System.out.println(tagName);
+        tags.add(new Tag(id,tagName));
     }
 
     // Get the list of Tag objects
@@ -98,7 +104,7 @@ public class StudyMaterial {
                 if (tag.getMaterialId() == null) {
                     tag.setMaterialId(this.SID);
                 }
-                tags.add(tag);
+                tags.add(new Tag(tag.getMaterialId(),tag.getTag()));
                 successCount++;
             }
         }

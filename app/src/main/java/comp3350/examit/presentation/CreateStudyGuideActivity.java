@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
+import comp3350.examit.objects.Tag;
 import io.noties.markwon.Markwon;
 import comp3350.examit.R;
 import comp3350.examit.objects.FlashCardSet;
@@ -122,9 +123,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
 
         try {
             // Add tags using SMAccess utility
-            if(!tags.isEmpty()){
-                SMAccess.addTags(studyGuide, tags);
-            }
+
 
             // Save to database using persistence layer
             StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
