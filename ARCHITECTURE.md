@@ -194,3 +194,6 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
 - `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
 - `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides
+- `Mocktest.java` → A class for mock exams composed of questions pulled from flashcards or custom input.
+- `MockQuestion.java` → Represents individual questions used in a mocktest
+- `Tag.java` → Represents a label or keyword assigned to StudyMaterial objects for filtering or categorization.
