@@ -68,8 +68,10 @@ public class StudyGuideAcceptanceTest {
     private void createStudyGuide() {
         onView(withId(R.id.buttonStudyGuides)).perform(click());
 
+        onView(withId(R.id.fabCreateStudyGuide)).perform(click());
+
         ViewInteraction inputTitle = Espresso.onView(ViewMatchers.withHint("Study Guide Title"));
-        inputTitle.perform(typeText("Sample Mocktest"));
+        inputTitle.perform(typeText("Sample Guide"));
 
         ViewInteraction input = Espresso.onView(ViewMatchers.withHint("Enter markdown content here"));
         input.perform(typeText("Sample text for study guide."));
@@ -100,7 +102,7 @@ public class StudyGuideAcceptanceTest {
     }
 
     private void signOut() {
-        // Ensure we found the sign-out button
+        pressBack();
         onView(withId(R.id.btnSignOut)).perform(click());
     }
 
