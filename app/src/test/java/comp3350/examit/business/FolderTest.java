@@ -1,63 +1,123 @@
 package comp3350.examit.business;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
+import comp3350.examit.application.Services;
+import comp3350.examit.objects.Folder;
+import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.objects.User;
+import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.MocktestPersistence;
+import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.StudyMaterialPersistence;
+import comp3350.examit.persistence.TagPersistence;
+import comp3350.examit.persistence.UserPersistence;
+import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.MocktestPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.TagPersistenceHSQLDB;
+import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
 import comp3350.examit.utilities.PasswordManager;
+import comp3350.examit.utils.TestUtils;
 
 public class FolderTest {
+    private UserPersistence UserDB;
+    private StudyMaterialPersistence SM;
+    private TagPersistence TagDB;
+    private FlashCardPersistence FlashCardDB;
+    private StudyGuidePersistence SGDB;
+    private MocktestPersistence MockTestDB;
+    private  User CurrUser;
+    private Folder Folders ;
 
-    @Test
-    public void testConstructor() {
-        // 1. Create a User
-        User user1 = new Student("Tom", "x@gmail.com", PasswordManager.hashPassword("password123"));
+    private File tempDB;
 
-        // 2. Create StudyMaterial #1 (a StudyGuide) with ID = "Incompleteness"
-        // Now using the new constructor: (id, owner, title, content)
-        StudyMaterial SM1 = new StudyGuide("Incompleteness", "Tom", "Tom is no 1", "Content for SM1");
-        System.out.println(SM1);
-        // Build Tag objects for SM1
-        ArrayList<Tag> SM1Tags = new ArrayList<>();
-        SM1Tags.add(new Tag(SM1.getID(), "A"));
-        SM1Tags.add(new Tag(SM1.getID(), "B"));
-        SM1Tags.add(new Tag(SM1.getID(), "C"));
-        // Add them to SM1
-        SM1.addTags(SM1Tags);
 
-        // 3. Create StudyMaterial #2 (a StudyGuide) with ID = "gg"
-        StudyMaterial SM2 = new StudyGuide("gg", "Tom", "tom is coooked", "Content for SM2");
-        ArrayList<Tag> SM2Tags = new ArrayList<>();
-        SM2Tags.add(new Tag(SM2.getID(), "A"));  // "A" from SM2 should be distinct because SM2.getID() != SM1.getID()
-        SM2Tags.add(new Tag(SM2.getID(), "D"));
-        SM2.addTags(SM2Tags);
+    @Before
+    public void setUp() throws IOException {
+        // Copy the test DB to a temporary file so tests run against a fresh DB instance
+        this.tempDB = TestUtils.copyDB();
+        //DataBaseSetup
+        this.UserDB = new UserPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        this.SM = new StudyMaterialPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        TagDB =new TagPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        FlashCardDB = new FlashCardPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        SGDB = new StudyGuidePersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        MockTestDB  = new MocktestPersistenceHSQLDB(tempDB.getAbsolutePath().replace(".script", ""));
+        CurrUser = UserDB.getUserByEmail("alice@example.com");
 
-        // 4. Add both materials to the user
-        user1.addStudyMaterial(SM1);
-        user1.addStudyMaterial(SM2);
+        //user data(SM) setup
+        List<StudyMaterial> DBSM = SM.getList();
+        for (int i=0 ; i< DBSM.size();i++) {
+            StudyMaterial sm = DBSM.get(i);
+            String smID  = sm.getID();
+            if (sm.getOwner().equals(CurrUser.getUsername())) {
+                //get tags form the tags table first
+                //then put tags back into the study material
+                List<Tag> currSMTags= TagDB.getTagsByMaterialId(smID);
+                //if the study material is fleshcard  set add freshcard in it m if it is StudyMaterial add study material
+                // 1-flashcardset, 2-study guide, 3-mockTest
+                int smtype = sm.getType();
+                if(smtype==1){
+                    FlashCardSet trueSM = FlashCardDB.getFlashCardFromMatId(smID);
+                    trueSM.addTags(currSMTags);
+                    CurrUser.addStudyMaterial(trueSM);
+                }
+                else if(smtype==2){
+                    StudyGuide trueSM = SGDB.getStudyGuideById(smID);
+                    trueSM.addTags(currSMTags);
+                    CurrUser.addStudyMaterial(trueSM);
+                }
+                else if(smtype==3){
+                    Mocktest trueSM = MockTestDB.getMocktestById(smID);
+                    trueSM.addTags(currSMTags);
+                    CurrUser.addStudyMaterial(trueSM);
+                }
+            }
+        }
+        //folder setup
+        UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
+        ArrayList<String> FoldersNameList = new ArrayList<>();
+        // Call the correct method (with a lowercase 't')
+        ArrayList<Tag> tagObjects = A.tagsInDB();
+        // Convert Tag objects to String names
+        for (Tag t : tagObjects) {
+            FoldersNameList.add(t.getTag());
+        }
 
-        // 5. Use UserStudyMaterialTotalTags to get unique Tag objects
-        UserStudyMaterialTotalTags tagFilter = new UserStudyMaterialTotalTags(user1);
-        ArrayList<Tag> tagsArray = tagFilter.tagsInDB();
-
-        // 6. Define the expected Tag objects using the actual IDs
-        ArrayList<Tag> fileTags = new ArrayList<>();
-        fileTags.add(new Tag(SM1.getID(), "A"));
-        fileTags.add(new Tag(SM1.getID(), "B"));
-        fileTags.add(new Tag(SM1.getID(), "C"));
-        fileTags.add(new Tag(SM2.getID(), "A")); // Distinct because SM2.getID() != SM1.getID()
-        fileTags.add(new Tag(SM2.getID(), "D"));
-
-        // 7. Compare
-        assertEquals(fileTags.size(), tagsArray.size());
-        assertTrue(tagsArray.containsAll(fileTags));
-
-        System.out.println("FolderTest completed successfully!");
+        MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
+        UserFolder.MakeFolders();
+        UserFolder.inputFoldersStudyMaterial();
+        FolderMaterialDisplay Show = new FolderMaterialDisplay(UserFolder.returnFolderList());
+        Folders = Show.returnFolders();
     }
+    @Test
+    public void test1() {
+            int sizeOfFolder = Folders.returnfoldersLength();
+            assertEquals(1,sizeOfFolder);
+    }
+    @Test
+    public void test2(){
+        assertEquals("study",Folders.returnfolderName(0));
+    }
+    @After
+    public void tearDown() {
+        // Delete the temporary DB file after the test finishes to clean up
+        this.tempDB.delete();
+    }
+
 }
