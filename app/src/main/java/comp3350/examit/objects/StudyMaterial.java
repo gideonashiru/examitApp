@@ -45,7 +45,7 @@ public class StudyMaterial {
 
     // Get the list of Tag objects
     public ArrayList<Tag> getTags() {
-        return tags;
+        return new ArrayList<Tag>(tags);
     }
 
     // Retrieve a specific tag by index
