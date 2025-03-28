@@ -159,22 +159,16 @@ The **persistence layer** is responsible for storing and retrieving data.
 
 ###  Files in Persistence Layer
  `comp3350.examit.persistence`
+#### Interfaces
+- `FlashCardPersistence.java` → Interface for accessing and managing flashcard data.
+- `MocktestPersistence.java` → Interface for storing and retrieving mocktest data.
+- `RatingPersistence.java` → Interface for managing rating data associated with study materials.
+- `StudyGuidePersistence.java` → Interface for accessing study guides.
+- `StudyMaterialPersistence.java` → Interface for handling generic study material operations.
+- `TagPersistence.java` → Interface for storing and retrieving tag information.
+- `UserPersistence.java` → Interface for user-related data storage and retrieval.
+
  
- This folder contains Java interfaces for data storages of all classes.
-
- Example: `UserPersistence.java` → Interface for user storage.
-
- `comp3350.examit.persistence.stubs`
-
- This folder contains implementations of interfaces using in-memory data.
-
- Example: `UserPersistenceStub.java` → A temporary in-memory database (stub).
-
- `comp3350.examit.persistence.hsqldb`
-
- This This folder contains implementations of interfaces using HSQLDB in-memory database with a script.
-
- Example: `UserPersistenceHSQLDB.java` → A list of methods for accessing HSQLDB to handle User objects.
 
 ## Domain Specific Object (DSO)
 - `User` -> An abstract class which holds information and content related to the User
