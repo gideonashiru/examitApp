@@ -16,9 +16,6 @@ public abstract class User {
     // XP system fields
     protected int experiencePoints;
     protected int level;
-    protected int flashcardsCreated;
-    protected int testsCompleted;
-    protected int studyGuidesCreated;
 
     public User(String username, String email, String password) {
         this.userId = UUID.randomUUID().toString(); // Generates unique ID
@@ -30,9 +27,6 @@ public abstract class User {
         // Initialize XP system
         this.experiencePoints = 0;
         this.level = 1;
-        this.flashcardsCreated = 0;
-        this.testsCompleted = 0;
-        this.studyGuidesCreated = 0;
     }
 
     // Getters
@@ -61,6 +55,22 @@ public abstract class User {
     public void addStudyMaterial(StudyMaterial material) {
         if (material != null) {
             studyMaterials.add(material);
+            // Award XP for creating study material
+            addExperiencePoints(getXpRewardForStudyMaterial(material));
+        }
+    }
+
+    // Get XP reward based on study material type
+    private int getXpRewardForStudyMaterial(StudyMaterial material) {
+        switch(material.getType()) {
+            case 1: // Flashcard
+                return 5;
+            case 2: // Study guide
+                return 15;
+            case 3: // Mock test
+                return 20;
+            default:
+                return 10;
         }
     }
 
@@ -97,34 +107,6 @@ public abstract class User {
             experiencePoints -= xpRequiredForNextLevel;
             level++;
         }
-    }
-    
-    // Stats tracking methods
-    public void incrementFlashcardsCreated() {
-        flashcardsCreated++;
-        addExperiencePoints(5); // 5 XP per flashcard
-    }
-    
-    public void incrementTestsCompleted() {
-        testsCompleted++;
-        addExperiencePoints(20); // 20 XP per test
-    }
-    
-    public void incrementStudyGuidesCreated() {
-        studyGuidesCreated++;
-        addExperiencePoints(15); // 15 XP per study guide
-    }
-    
-    public int getFlashcardsCreated() {
-        return flashcardsCreated;
-    }
-    
-    public int getTestsCompleted() {
-        return testsCompleted;
-    }
-    
-    public int getStudyGuidesCreated() {
-        return studyGuidesCreated;
     }
     
     // Calculate XP needed for next level

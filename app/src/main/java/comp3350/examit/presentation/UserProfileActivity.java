@@ -58,10 +58,6 @@ public class UserProfileActivity extends AppCompatActivity {
         xpText = findViewById(R.id.textViewXP);
         xpProgressBar = findViewById(R.id.progressBarXP);
         
-        flashcardCountText = findViewById(R.id.textViewFlashcardCount);
-        testsCompletedText = findViewById(R.id.textViewTestsCompleted);
-        studyGuidesCountText = findViewById(R.id.textViewStudyGuidesCount);
-        
         logoutButton = findViewById(R.id.btnSignOut);
     }
     
@@ -76,11 +72,6 @@ public class UserProfileActivity extends AppCompatActivity {
         String xpInfo = currentUser.getExperiencePoints() + "/" + currentUser.getXpForNextLevel();
         xpText.setText(xpInfo);
         xpProgressBar.setProgress(currentUser.getXpProgressPercent());
-        
-        // Update statistics
-        flashcardCountText.setText(String.valueOf(currentUser.getFlashcardsCreated()));
-        testsCompletedText.setText(String.valueOf(currentUser.getTestsCompleted()));
-        studyGuidesCountText.setText(String.valueOf(currentUser.getStudyGuidesCreated()));
     }
 
     private void signOut() {

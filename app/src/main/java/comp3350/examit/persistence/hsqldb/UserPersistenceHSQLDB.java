@@ -51,9 +51,6 @@ public class UserPersistenceHSQLDB implements UserPersistence {
             try {
                 int level = rs.getInt("level");
                 int experiencePoints = rs.getInt("experiencePoints");
-                int flashcardsCreated = rs.getInt("flashcardsCreated");
-                int testsCompleted = rs.getInt("testsCompleted");
-                int studyGuidesCreated = rs.getInt("studyGuidesCreated");
                 
                 // Reset the values in the User object to match database
                 // This is needed because the User constructor initializes these fields
@@ -63,21 +60,6 @@ public class UserPersistenceHSQLDB implements UserPersistence {
                 
                 // Set XP directly (after leveling up)
                 user.addExperiencePoints(experiencePoints);
-                
-                // Set activity counts
-                // We need to set these directly without incrementing to avoid adding more XP
-                // But these fields may be private, so you might need to add setters in the User class
-                for (int i = 0; i < flashcardsCreated; i++) {
-                    user.incrementFlashcardsCreated();
-                }
-                
-                for (int i = 0; i < testsCompleted; i++) {
-                    user.incrementTestsCompleted();
-                }
-                
-                for (int i = 0; i < studyGuidesCreated; i++) {
-                    user.incrementStudyGuidesCreated();
-                }
             } catch (SQLException e) {
                 // Fields might not exist yet in older database versions - ignore and use defaults
             }
@@ -89,7 +71,7 @@ public class UserPersistenceHSQLDB implements UserPersistence {
     @Override
     public boolean addUser(User user) {
         try (Connection conn = connection()) {
-            String sqlUser = "INSERT INTO users (userId, username, email, passwordHash, userType, level, experiencePoints, flashcardsCreated, testsCompleted, studyGuidesCreated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            String sqlUser = "INSERT INTO users (userId, username, email, passwordHash, userType, level, experiencePoints) VALUES (?, ?, ?, ?, ?, ?, ?)";
             try (PreparedStatement pst = conn.prepareStatement(sqlUser)) {
                 pst.setString(1, user.getUserId());
                 pst.setString(2, user.getUsername());
@@ -98,9 +80,6 @@ public class UserPersistenceHSQLDB implements UserPersistence {
                 pst.setString(5, user.getUserType());
                 pst.setInt(6, user.getLevel());
                 pst.setInt(7, user.getExperiencePoints());
-                pst.setInt(8, user.getFlashcardsCreated());
-                pst.setInt(9, user.getTestsCompleted());
-                pst.setInt(10, user.getStudyGuidesCreated());
 
                 int affectedRows = pst.executeUpdate();
                 if (affectedRows == 0) {
@@ -203,17 +182,12 @@ public class UserPersistenceHSQLDB implements UserPersistence {
     @Override
     public boolean updateUserXPData(User user) {
         try (Connection conn = connection()) {
-            String sql = "UPDATE users SET level = ?, experiencePoints = ?, " +
-                         "flashcardsCreated = ?, testsCompleted = ?, studyGuidesCreated = ? " +
-                         "WHERE userId = ?";
-                         
+            String sql = "UPDATE users SET level = ?, experiencePoints = ? WHERE userId = ?";
+                     
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setInt(1, user.getLevel());
                 pst.setInt(2, user.getExperiencePoints());
-                pst.setInt(3, user.getFlashcardsCreated());
-                pst.setInt(4, user.getTestsCompleted());
-                pst.setInt(5, user.getStudyGuidesCreated());
-                pst.setString(6, user.getUserId());
+                pst.setString(3, user.getUserId());
                 
                 int rowsUpdated = pst.executeUpdate();
                 return rowsUpdated > 0;
