@@ -1,6 +1,7 @@
 package comp3350.examit.presentation;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -25,6 +26,7 @@ import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.application.Services;
 import comp3350.examit.utilities.SMAccess;
+import comp3350.examit.utilities.UserXPManager;
 
 public class CreateStudyGuideActivity extends AppCompatActivity {
 
@@ -39,7 +41,12 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private FlashCardPersistence flashcardPersistence;
     private StudyGuidePersistence studyGuidePersistence;
     private TagPersistence tagPersistence;
-
+    
+    // Edit mode variables
+    private boolean isEditMode = false;
+    private String studyGuideId = null;
+    private StudyGuide originalGuide = null;
+    
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +66,43 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         flashcardPersistence = Services.getFlashCardDBPersistence();
         studyGuidePersistence = Services.getStudyGuidePersistence();
         tagPersistence = Services.getTagPersistence();
+        
+        // Check if we're in edit mode
+        Intent intent = getIntent();
+        isEditMode = intent.getBooleanExtra("EDIT_MODE", false);
+        
+        if (isEditMode) {
+            // Get the study guide data
+            studyGuideId = intent.getStringExtra("STUDY_GUIDE_ID");
+            String title = intent.getStringExtra("STUDY_GUIDE_TITLE");
+            String content = intent.getStringExtra("STUDY_GUIDE_CONTENT");
+            
+            // Load the original guide for updating
+            for (StudyGuide guide : studyGuidePersistence.getAllStudyGuides()) {
+                if (guide.getID() != null && guide.getID().equals(studyGuideId)) {
+                    originalGuide = guide;
+                    break;
+                }
+            }
+            
+            if (originalGuide == null) {
+                Toast.makeText(this, "Error: Could not find the study guide to edit", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+            
+            // Set the title and content
+            titleEdit.setText(title);
+            contentEdit.setText(content);
+            
+            // Load tags if any
+            String tags = SMAccess.tagInOne(originalGuide);
+            tagsEdit.setText(tags);
+            
+            // Update activity title
+            setTitle("Edit Study Guide");
+            saveButton.setText("Update");
+        }
 
         contentEdit.addTextChangedListener(new TextWatcher() {
             @Override
@@ -117,20 +161,54 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
             return;
         }
         
-        // Create a new StudyGuide object
-        StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId(), content);
-        
         try {
-            // Save to database using persistence layer
-            StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
+            StudyGuide savedGuide;
             
-            if (savedGuide != null && !tags.isEmpty()) {
-                // Add tags using SMAccess utility
-                SMAccess.addTags(savedGuide, tags);
+            if (isEditMode && originalGuide != null) {
+                // Update existing study guide
+                StudyGuide updatedGuide = new StudyGuide(title, originalGuide.getOwner(), content);
+                updatedGuide.setID(originalGuide.getID());
+                
+                savedGuide = studyGuidePersistence.updateStudyGuide(originalGuide, updatedGuide);
+                
+                // Update tags
+                if (savedGuide != null) {
+                    // First remove all existing tags
+                    SMAccess.removeAllTags(savedGuide);
+                    
+                    // Then add new tags
+                    if (!tags.isEmpty()) {
+                        SMAccess.addTags(savedGuide, tags);
+                    }
+                }
+                
+                Toast.makeText(this, "Study guide updated successfully!", Toast.LENGTH_SHORT).show();
+            } else {
+                // Create a new StudyGuide object
+                StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId(), content);
+                
+                // Save to database using persistence layer
+                savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
+                
+                if (savedGuide != null && !tags.isEmpty()) {
+                    // Add tags using SMAccess utility
+                    SMAccess.addTags(savedGuide, tags);
+                }
+                
+                // Award XP for creating study guide using the centralized manager
+                if (savedGuide != null) {
+                    UserXPManager.awardXPForCreatingMaterial(savedGuide);
+                }
+                
+                Toast.makeText(this, "Study guide saved successfully!", Toast.LENGTH_SHORT).show();
             }
             
             if (savedGuide != null) {
-                Toast.makeText(this, "Study guide saved successfully!", Toast.LENGTH_SHORT).show();
+                // Prepare result intent
+                Intent resultIntent = new Intent();
+                resultIntent.putExtra("STUDY_GUIDE_ID", savedGuide.getID());
+                setResult(RESULT_OK, resultIntent);
+                
                 // Return to previous activity
                 finish();
             } else {
@@ -139,6 +217,19 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        new AlertDialog.Builder(this)
+            .setTitle("Discard Changes")
+            .setMessage("Are you sure you want to discard your changes?")
+            .setPositiveButton("Discard", (dialog, which) -> {
+                setResult(RESULT_CANCELED);
+                finish();
+            })
+            .setNegativeButton("Continue Editing", null)
+            .show();
     }
 
     private void showFlashcardSetSelection() {

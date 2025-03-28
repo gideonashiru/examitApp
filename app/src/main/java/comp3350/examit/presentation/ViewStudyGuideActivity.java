@@ -1,15 +1,14 @@
 package comp3350.examit.presentation;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,16 +29,9 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
     private StudyGuide currentGuide;
     private Markwon markwon;
     private User currentUser;
-
-    private boolean isEditMode = false;
-    private EditText titleEdit;
-    private EditText contentEdit;
-    private CheckBox previewCheck;
-    private TextView previewText;
-    private Button saveButton;
-    private Button cancelButton;
     private View viewLayout;
-    private View editLayout;
+    
+    private ActivityResultLauncher<Intent> editStudyGuideLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,19 +45,24 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
 
         // Get views
         viewLayout = findViewById(R.id.viewLayout);
-        editLayout = findViewById(R.id.editLayout);
         titleView = findViewById(R.id.textTitle);
         contentView = findViewById(R.id.textContent);
         editButton = findViewById(R.id.buttonEdit);
         deleteButton = findViewById(R.id.buttonDelete);
         
-        // Edit mode views
-        titleEdit = findViewById(R.id.editTitle);
-        contentEdit = findViewById(R.id.editContent);
-        previewCheck = findViewById(R.id.checkPreview);
-        previewText = findViewById(R.id.textPreview);
-        saveButton = findViewById(R.id.buttonSave);
-        cancelButton = findViewById(R.id.buttonCancel);
+        // Register for activity result when editing study guide
+        editStudyGuideLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    // Reload the study guide after edit
+                    String studyGuideId = result.getData().getStringExtra("STUDY_GUIDE_ID");
+                    if (studyGuideId != null) {
+                        loadStudyGuide(studyGuideId);
+                    }
+                }
+            }
+        );
 
         // Get study guide ID from intent
         String studyGuideId = getIntent().getStringExtra("STUDY_GUIDE_ID");
@@ -82,8 +79,8 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         editButton.setOnClickListener(v -> {
             if (currentGuide != null) {
                 // Only allow editing if the current user is the owner
-                if (currentGuide.getOwner().equals(currentUser.getUsername())) {
-                    switchToEditMode();
+                if (currentGuide.getOwner().equals(currentUser.getUserId())) {
+                    launchEditActivity();
                 } else {
                     Toast.makeText(this, "You can only edit your own study guides", Toast.LENGTH_SHORT).show();
                 }
@@ -93,45 +90,13 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         // Set up delete button
         deleteButton.setOnClickListener(v -> {
             if (currentGuide != null) {
-                if (currentGuide.getOwner().equals(currentUser.getUsername())) {
+                if (currentGuide.getOwner().equals(currentUser.getUserId())) {
                     confirmAndDelete();
                 } else {
                     Toast.makeText(this, "You can only delete your own study guides", Toast.LENGTH_SHORT).show();
                 }
             }
         });
-
-        // Set up edit mode listeners
-        contentEdit.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                if (previewCheck.isChecked()) {
-                    updatePreview();
-                }
-            }
-        });
-
-        previewCheck.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            if (isChecked) {
-                // Show preview
-                findViewById(R.id.contentInputLayout).setVisibility(View.INVISIBLE);
-                findViewById(R.id.textPreview).setVisibility(View.VISIBLE);
-                updatePreview();
-            } else {
-                // Show editor
-                findViewById(R.id.contentInputLayout).setVisibility(View.VISIBLE);
-                findViewById(R.id.textPreview).setVisibility(View.GONE);
-            }
-        });
-
-        saveButton.setOnClickListener(v -> saveChanges());
-        cancelButton.setOnClickListener(v -> cancelEdit());
     }
 
     private void loadStudyGuide(String id) {
@@ -155,68 +120,16 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         markwon.setMarkdown(contentView, currentGuide.getContent());
     }
 
-    private void switchToEditMode() {
-        isEditMode = true;
-        viewLayout.setVisibility(View.GONE);
-        editLayout.setVisibility(View.VISIBLE);
+    private void launchEditActivity() {
+        Intent intent = new Intent(this, CreateStudyGuideActivity.class);
+        // Pass the study guide data to edit
+        intent.putExtra("EDIT_MODE", true);
+        intent.putExtra("STUDY_GUIDE_ID", currentGuide.getID());
+        intent.putExtra("STUDY_GUIDE_TITLE", currentGuide.getTitle());
+        intent.putExtra("STUDY_GUIDE_CONTENT", currentGuide.getContent());
         
-        // Pre-fill the edit fields
-        titleEdit.setText(currentGuide.getTitle());
-        contentEdit.setText(currentGuide.getContent());
-        
-        // Default to edit mode (not preview)
-        previewCheck.setChecked(false);
-        findViewById(R.id.contentInputLayout).setVisibility(View.VISIBLE);
-        findViewById(R.id.textPreview).setVisibility(View.GONE);
-    }
-
-    private void updatePreview() {
-        String markdownContent = contentEdit.getText().toString();
-        markwon.setMarkdown(previewText, markdownContent);
-    }
-
-    private void saveChanges() {
-        String title = titleEdit.getText().toString().trim();
-        String content = contentEdit.getText().toString();
-        
-        // Validation
-        if (title.isEmpty()) {
-            Toast.makeText(this, "Please enter a title for your study guide", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        
-        if (content.isEmpty()) {
-            Toast.makeText(this, "Please enter some content for your study guide", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        
-        // Create updated study guide
-        StudyGuide updatedGuide = new StudyGuide(title, currentGuide.getOwner(), content);
-        updatedGuide.setID(currentGuide.getID());
-        
-        try {
-            // Update using persistence layer
-            StudyGuide savedGuide = studyGuidePersistence.updateStudyGuide(currentGuide, updatedGuide);
-            
-            if (savedGuide != null) {
-                Toast.makeText(this, "Study guide updated successfully!", Toast.LENGTH_SHORT).show();
-                currentGuide = savedGuide;
-                isEditMode = false;
-                viewLayout.setVisibility(View.VISIBLE);
-                editLayout.setVisibility(View.GONE);
-                displayStudyGuide();
-            } else {
-                Toast.makeText(this, "Failed to update study guide. Please try again.", Toast.LENGTH_SHORT).show();
-            }
-        } catch (Exception e) {
-            Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void cancelEdit() {
-        isEditMode = false;
-        viewLayout.setVisibility(View.VISIBLE);
-        editLayout.setVisibility(View.GONE);
+        // Launch the CreateStudyGuideActivity in edit mode
+        editStudyGuideLauncher.launch(intent);
     }
 
     private void confirmAndDelete() {
@@ -235,21 +148,6 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
             finish();
         } catch (Exception e) {
             Toast.makeText(this, "Error deleting study guide: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (isEditMode) {
-            // Ask if user wants to discard changes
-            new AlertDialog.Builder(this)
-                .setTitle("Discard Changes")
-                .setMessage("Are you sure you want to discard your changes?")
-                .setPositiveButton("Discard", (dialog, which) -> cancelEdit())
-                .setNegativeButton("Continue Editing", null)
-                .show();
-        } else {
-            super.onBackPressed();
         }
     }
 } 
