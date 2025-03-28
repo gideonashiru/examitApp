@@ -22,6 +22,7 @@ public class UserProfileActivity extends AppCompatActivity {
     private User currentUser;
     private TextView usernameText, emailText;
     private TextView levelText, xpText;
+    private TextView ratingText;
     private ProgressBar xpProgressBar;
     private Button btnSignOut;
     
@@ -64,6 +65,8 @@ public class UserProfileActivity extends AppCompatActivity {
             xpText = findViewById(R.id.textViewXP);
             xpProgressBar = findViewById(R.id.progressBarXP);
             
+            ratingText = findViewById(R.id.textViewRating);
+            
             btnSignOut = findViewById(R.id.btnSignOut);
             
             // Set up logout button click listener
@@ -85,6 +88,10 @@ public class UserProfileActivity extends AppCompatActivity {
             String xpInfo = currentUser.getExperiencePoints() + "/" + currentUser.getXpForNextLevel();
             xpText.setText(xpInfo);
             xpProgressBar.setProgress(currentUser.getXpProgressPercent());
+            
+            // Update rating
+            String ratingInfo = String.format("%.1f/5.0", currentUser.getRating());
+            ratingText.setText(ratingInfo);
         } catch (Exception e) {
             Log.e(TAG, "Error in updateUserInterface: " + e.getMessage(), e);
             Toast.makeText(this, "Error updating profile", Toast.LENGTH_LONG).show();
