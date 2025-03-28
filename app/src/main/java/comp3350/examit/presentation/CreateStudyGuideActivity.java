@@ -122,7 +122,10 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
 
         try {
             // Add tags using SMAccess utility
-            SMAccess.addTags(studyGuide, tags);
+            if(!tags.isEmpty()){
+                SMAccess.addTags(studyGuide, tags);
+            }
+
             // Save to database using persistence layer
             StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
 
