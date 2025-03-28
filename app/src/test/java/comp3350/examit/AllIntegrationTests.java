@@ -7,6 +7,7 @@ import comp3350.examit.business.AccessFlashcardSets;
 import comp3350.examit.business.AccessMocktests;
 import comp3350.examit.business.AccessTags;
 import comp3350.examit.business.AccessUsers;
+import comp3350.examit.business.AccessStudyGuides;
 
 
 @RunWith(Suite.class)
@@ -14,7 +15,9 @@ import comp3350.examit.business.AccessUsers;
         AccessFlashcardSets.class,
         AccessMocktests.class,
         AccessUsers.class,
-        AccessTags.class
+        AccessTags.class,
+        AccessStudyGuides.class
+
 })
 public class AllIntegrationTests {
 

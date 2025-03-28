@@ -1,4 +1,4 @@
-package comp3350.examit.integrationTests;
+package comp3350.examit.business;
 
 import org.junit.After;
 import org.junit.Before;
