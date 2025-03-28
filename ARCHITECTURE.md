@@ -124,6 +124,15 @@ The **presentation layer** consists of **activities and XML layouts** that allow
 - `CreateFlashCardActivity.java` → Handles the creation of new flashcards and sets of it.
 - `MocktestActivity.java` → Displays mocktests after login, also handles process of taking a test.
 - `CreateMocktestActivity.java` → Handles the creation of new mocktest, from flashcards and its sets.
+- `CreateContentActivity.java` → Acts as a centralized creation hub that lets users choose whether to create flashcards, study guides, or mocktests.
+- `CreateStudyGuideActivity.java` → Lets users create detailed study guides and associate them with specific topics or tags.
+- `MaterialListActivity.java` → Displays a list of all study materials (flashcards, guides, mocktests) the user has access to.
+- `Messages.java` → : Possibly handles messaging or notifications between users or from the system. Clarify this if it supports any collaborative feature.
+- `StudyGuideListActivity.java` → Shows a list of all study guides created by the user or accessible for learning.
+- `UserProfileActivity.java` → Displays user-specific information like name, role (student/teacher), progress, and settings.
+- `ViewContentActivity.java` → Allows users to view specific study materials in detail — flashcards, study guides, etc.
+- `ViewStudyGuideActivity.java` → Dedicated activity for reading/viewing the full content of a selected study guide.
+
 
 
 
