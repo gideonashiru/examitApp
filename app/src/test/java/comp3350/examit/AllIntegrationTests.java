@@ -12,7 +12,7 @@ import comp3350.examit.business.AccessUsers;
         AccessUsers.class,
         AccessTags.class
 })
-public class IntegrationTests {
+public class AllIntegrationTests {
 
 }
 
