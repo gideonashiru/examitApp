@@ -12,6 +12,7 @@ import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.MocktestPersistence;
+import comp3350.examit.utilities.SMAccess;
 
 public class MockTestManager {
     private final MocktestPersistence mocktestPersistence;
@@ -53,15 +54,16 @@ public class MockTestManager {
         questionId++;
     }
 
-    public Mocktest createNewMocktest(String testName,String testTag, String currentUser){
+    public Mocktest createNewMocktest(String testName,String tag, String currentUser){
 
         Mocktest mocktest = new Mocktest(testName, currentUser);
 
         // if tag string isn't empty, create and add it
-        if (!testTag.isEmpty()) {
-            Tag newTag = new Tag(mocktest.getID(), testTag);
+        if (!tag.isEmpty()) {
+            Tag newTag = new Tag(mocktest.getID(), tag);
             mocktest.addTag(newTag);
         }
+        SMAccess.addTags(mocktest, tag);
         return mocktest;
     }
 

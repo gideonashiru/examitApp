@@ -2,9 +2,12 @@ package comp3350.examit.persistence.hsqldb;
 
 import java.sql.*;
 import java.util.ArrayList;
+
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.StudyMaterialPersistence;
+import comp3350.examit.persistence.TagPersistence;
 
 public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence {
 
@@ -74,6 +77,13 @@ public class StudyMaterialPersistenceHSQLDB implements StudyMaterialPersistence 
             pst.setString(3, material.getTitle());
             pst.setInt(4, material.getType());
             int affected = pst.executeUpdate();
+
+            TagPersistence tagDB = Services.getTagPersistence();
+            for (Tag tag : material.getTags()  ) {
+                tagDB.insertTag(tag);
+            }
+
+
             return affected > 0;
         } catch (SQLException e) {
             throw new PersistenceException("Error inserting study material", e);

@@ -9,6 +9,7 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.utilities.SMAccess;
 
 public class FlashCardManager {
     private final FlashCardPersistence flashCardPersistence;
@@ -34,8 +35,10 @@ public class FlashCardManager {
             newSet.addTag(newTag);
         }
 
-        sets.add(newSet);
-        flashCardPersistence.insertCardSet(newSet);
+        SMAccess.addTags(newSet, tag);
+
+        sets.add(newSet); // for current object display
+        flashCardPersistence.insertCardSet(newSet); // for db
         showToast("Your flashcard '" + newSetName + "' is created!");
     }
 
