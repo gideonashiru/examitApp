@@ -92,6 +92,28 @@ public class AccessUsers {
         assertEquals("Username should match", "TestUser2", retrievedUser.getUsername());
         assertEquals("Email should match", "testuser2@example.com", retrievedUser.getEmail());
     }
+    @Test
+    public void testLoginAfterSignUpUsingRealDB() {
+        // 1. Sign up the user using the real business layer
+        String result = userSignUp.registerUser("IntegrationUser", "integration@example.com", "Secure123");
+        assertTrue("User should be signed up successfully", result.contains("signed up successfully"));
+
+        // 2. Create UserLogin with same DB
+        UserLogin userLogin = new UserLogin(userDB);
+
+        // 3. Test successful login
+        String loginSuccess = userLogin.loginUser("integration@example.com", "Secure123");
+        assertEquals("Login successful! Welcome, IntegrationUser.", loginSuccess);
+
+        // 4. Test failed login with wrong password
+        String loginFail = userLogin.loginUser("integration@example.com", "WrongPass");
+        assertEquals("Incorrect password.", loginFail);
+
+        // 5. Test login for a non-existent user
+        String loginMissing = userLogin.loginUser("ghost@example.com", "whatever");
+        assertEquals("User not found.", loginMissing);
+    }
+
 
     @After
     public void tearDown() {
