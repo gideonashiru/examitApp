@@ -13,15 +13,12 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
 
-import comp3350.examit.application.Main;
-import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyGuide;
-import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.hsqldb.PersistenceException;
 import comp3350.examit.persistence.hsqldb.StudyGuidePersistenceHSQLDB;
 import comp3350.examit.utils.TestUtils;
 
-public class StudyGuideIntegrationTest {
+public class AccessStudyGuides {
     private StudyGuidePersistenceHSQLDB mockStudyGuideDB;
     private File tempDB;
     private StudyGuide testGuide;
