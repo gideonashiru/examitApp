@@ -119,16 +119,13 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         
         // Create a new StudyGuide object
         StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId(), content);
-        
+
         try {
+            // Add tags using SMAccess utility
+            SMAccess.addTags(studyGuide, tags);
             // Save to database using persistence layer
             StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
-            
-            if (savedGuide != null && !tags.isEmpty()) {
-                // Add tags using SMAccess utility
-                SMAccess.addTags(savedGuide, tags);
-            }
-            
+
             if (savedGuide != null) {
                 Toast.makeText(this, "Study guide saved successfully!", Toast.LENGTH_SHORT).show();
                 // Return to previous activity
