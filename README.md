@@ -2,6 +2,13 @@
 
 **Examit** is an Android application designed to help students prepare for exams by providing an interactive and personalized study experience. The app allows users to organize their study materials, track their progress, and take practice quizzes. 
 
+- Make sure you sync the gradle before running
+- Press the app button, to run the application
+- To run Tests, We have three Suites
+- AllUnitTest: to run unit tests
+- AllIntegrationTests: to run Integration Tests
+- AllAcceptenceTests: to run all the system Tests
+
 
 ## Documentation
 
