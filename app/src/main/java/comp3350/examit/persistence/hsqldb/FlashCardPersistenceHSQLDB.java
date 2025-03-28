@@ -5,9 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.TagPersistence;
 
 public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
@@ -251,6 +254,11 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                 return;
             }
 
+            //INSERT TAG INTO STUDY MATERIALS
+            TagPersistence tagDB = Services.getTagPersistence();
+            for(Tag tag : cardSet.getTags()) {
+                tagDB.insertTag(tag);
+            }
             // Step 2: Insert into flashCardSets table with the generated ID.
             String sqlSet = "INSERT INTO flashCardSets VALUES (?, ?)";
 

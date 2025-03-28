@@ -8,9 +8,12 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.Mocktest;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.MocktestPersistence;
+import comp3350.examit.persistence.TagPersistence;
 
 public class MocktestPersistenceHSQLDB implements MocktestPersistence {
 
@@ -161,6 +164,12 @@ public class MocktestPersistenceHSQLDB implements MocktestPersistence {
             if (affected == 0) {
                 conn.rollback();
                 return;
+            }
+
+            //INSERT TAG INTO STUDY MATERIALS
+            TagPersistence tagDB = Services.getTagPersistence();
+            for(Tag tag : test.getTags()) {
+                tagDB.insertTag(tag);
             }
             // Step 2: Insert into mocktest table with the generated ID.
             String query = "INSERT INTO mockTests VALUES (?, ?, ?, ?)";

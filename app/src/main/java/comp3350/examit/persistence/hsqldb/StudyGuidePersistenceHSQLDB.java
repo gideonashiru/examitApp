@@ -3,8 +3,12 @@ package comp3350.examit.persistence.hsqldb;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyGuide;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.TagPersistence;
 
 public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
 
@@ -94,6 +98,12 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                     conn.rollback();
                     throw new PersistenceException("Failed to insert study material for StudyGuide", null);
                 }
+            }
+
+            //INSERT TAG INTO STUDY MATERIALS
+            TagPersistence tagDB = Services.getTagPersistence();
+            for(Tag tag : guide.getTags()) {
+                tagDB.insertTag(tag);
             }
 
             // Step 2: Insert into studyGuides table.
