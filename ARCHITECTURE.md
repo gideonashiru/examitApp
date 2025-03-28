@@ -215,7 +215,6 @@ The **persistence layer** is responsible for storing and retrieving data.
 #### Stubs
 - `FlashCardPersistenceStub.java` → In-memory stub for flashcard data (used during testing).
 - `MocktestPersistenceStub.java` → Stub implementation of mocktest data storage.
-- `RatingPersistenceStub.java` → Stub for rating data used in test environments (inferred).
 - `StudyGuidePersistenceStub.java` → Temporary in-memory version of study guide storage.
 - `StudyMaterialPersistenceStub.java` → Stub for storing study materials without using a real database.
 - `UserPersistenceStub.java` → In-memory storage stub for user data
