@@ -3,10 +3,10 @@ package comp3350.examit;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
-import comp3350.examit.integrationTests.AccessFlashcardSets;
-import comp3350.examit.integrationTests.AccessMocktests;
-import comp3350.examit.integrationTests.AccessTags;
-import comp3350.examit.integrationTests.AccessUsers;
+import comp3350.examit.business.AccessFlashcardSets;
+import comp3350.examit.business.AccessMocktests;
+import comp3350.examit.business.AccessTags;
+import comp3350.examit.business.AccessUsers;
 
 
 @RunWith(Suite.class)

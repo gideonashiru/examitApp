@@ -1,4 +1,4 @@
-package comp3350.examit.integrationTests;
+package comp3350.examit.business;
 
 import static org.junit.Assert.*;
 import org.junit.After;
@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
-import comp3350.examit.business.UserSignUp;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;

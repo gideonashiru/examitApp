@@ -1,4 +1,4 @@
-package comp3350.examit.integrationTests;
+package comp3350.examit.business;
 
 import org.junit.Before;
 
@@ -12,6 +12,7 @@ import comp3350.examit.utils.TestUtils;
 
 import org.junit.After;
 import org.junit.Test;
+import org.mockito.Mock;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,6 +22,9 @@ import java.util.UUID;
 
 
 import static org.junit.Assert.*;
+import static org.mockito.Mockito.spy;
+
+import android.content.Context;
 
 //Integration test
 public class AccessMocktests {
@@ -28,6 +32,11 @@ public class AccessMocktests {
     private File tempDB;
     private MocktestPersistenceHSQLDB mocktestDB;
     private  String currentUser;
+
+    @Mock
+    private Context context;
+
+    private MockTestManager manager;
 
     @Before
     public void setUp() throws IOException {
@@ -51,6 +60,7 @@ public class AccessMocktests {
             throw new PersistenceException("Error setting up foreign key constraints", e);
         }
 
+        manager = new MockTestManager(context, this.mocktestDB);
     }
 
     @Test

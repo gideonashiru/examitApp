@@ -10,7 +10,7 @@ import comp3350.examit.objects.StudyMaterialTest;
 import comp3350.examit.objects.MockQuestionTest;
 import comp3350.examit.objects.UserTest;
 import comp3350.examit.persistence.StudyGuidePersistenceTest;
-import comp3350.examit.business.FlashCardSetTest;
+import comp3350.examit.objects.FlashCardSetTest;
 import comp3350.examit.business.UserLoginTest;
 import comp3350.examit.business.UserSignUpTest;
 import comp3350.examit.business.FolderTest;

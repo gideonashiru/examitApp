@@ -1,4 +1,4 @@
-package comp3350.examit.business;
+package comp3350.examit.objects;
 
 import static org.junit.Assert.*;
 
@@ -6,9 +6,6 @@ import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
-
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.FlashCardSet;
 
 public class FlashCardSetTest {
     private FlashCardSet flashCardSet;
