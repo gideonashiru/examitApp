@@ -18,6 +18,11 @@ public class StudyGuidePersistenceStub implements StudyGuidePersistence {
     }
 
     @Override
+    public StudyGuide getStudyGuideById(String materialId) {
+        return null;
+    }
+
+    @Override
     public List<StudyGuide> getAllStudyGuides() {
         return new ArrayList<>(studyGuides);
     }
@@ -47,5 +52,10 @@ public class StudyGuidePersistenceStub implements StudyGuidePersistence {
         if (index >= 0) {
             studyGuides.remove(index);
         }
+    }
+
+    @Override
+    public StudyGuide getStudyGuideByUserId(String owner) {
+        return null;
     }
 }

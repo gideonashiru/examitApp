@@ -1,11 +1,9 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.mocktests;
-import static comp3350.examit.R.id.viewFlipper;
+import static comp3350.examit.utilities.UserFirstStudyMaterialSetup.UserDataSetUp;
 
-import android.annotation.SuppressLint;
+
 import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,35 +22,38 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import comp3350.examit.R;
 //logic
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.business.FolderMaterialDisplay;
 import comp3350.examit.business.MakeFolderByTags;
-import comp3350.examit.business.UserLogin;
 import comp3350.examit.business.UserStudyMaterialTotalTags;
 //object
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Folder;
-import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Mocktest;
+import comp3350.examit.objects.Tag;
+
 //db
-import comp3350.examit.objects.TestQuestion;
+import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.persistence.MocktestPersistence;
+import comp3350.examit.persistence.StudyGuidePersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
-import comp3350.examit.persistence.hsqldb.StudyMaterialPersistenceHSQLDB;
-import comp3350.examit.persistence.stubs.FlashCardPersistenceStub;
+import comp3350.examit.persistence.TagPersistence;
 //or get userStub ,getUserPersistence()
 import comp3350.examit.application.Services;
-import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
-import comp3350.examit.persistence.stubs.UserPersistenceStub;
 
 public class FolderActivity extends Activity {
     private Folder Folders;
     private ArrayList<String> FoldersNameList;
     private List<StudyMaterial> ownerSMlist;
     private StudyMaterialPersistence SM;
+    private TagPersistence TagDB;
+    private FlashCardPersistence FlashCardDB;
+    private StudyGuidePersistence SGDB;
+    private MocktestPersistence  MockTestDB;
     //private StudyMaterialPersistenceStub SM;
     private User CurrUser;
 
@@ -61,7 +62,7 @@ public class FolderActivity extends Activity {
     private ArrayAdapter<String> folderArrayAdapter;
     private LinearLayout homeLayout, viewFolderLayout ,viewMaterialLayout;
 
-    private boolean isFirstLoad = true;
+   // private boolean isFirstLoad = true;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -70,29 +71,35 @@ public class FolderActivity extends Activity {
 
         // Database setup
         //currently empty
-        StudyMaterialPersistence SM = Services.getScPersistence();
+        SM = Services.getScPersistence();
+        TagDB = Services.getTagPersistence();
+        FlashCardDB = Services.getFlashCardDBPersistence();
+        SGDB = Services.getStudyGuidePersistence();
+        MockTestDB  = Services.getMocktestDBPersistence();
         //get current user
+
         CurrUser = Services.getCurrentUser();
-        // may not need it , since everytime it was created other will call addStudymaterial
-        if( isFirstLoad ) {
-            List<StudyMaterial> DBSM = SM.getList();
-            for (int i=0 ; i< DBSM.size();i++) {
-                StudyMaterial sm = DBSM.get(i);
-                if (sm.getOwner().equals(CurrUser.getUsername())) {
-                    CurrUser.addStudyMaterial(sm);
-                }
-            }
-            isFirstLoad =false;
-        }
+        //this part  is to add the studymaterial that owned by user in db , and put it back to curruser studymaterial list in the user class
+        // it will only run it once
+
+            UserDataSetUp();
+
+          //  isFirstLoad =false;
 
 
 
 
-
-        // Folder setup
+        //FoldersNameList handle it later , it will return the String
+        // Folder setup . make it a helper class
         UserStudyMaterialTotalTags A = new UserStudyMaterialTotalTags(CurrUser);
         FoldersNameList = new ArrayList<>();
-        FoldersNameList = A.TagsInDB();
+        // Call the correct method (with a lowercase 't')
+        ArrayList<Tag> tagObjects = A.tagsInDB();
+        // Convert Tag objects to String names
+            for (Tag t : tagObjects) {
+                FoldersNameList.add(t.getTag());
+            }
+
         MakeFolderByTags UserFolder = new MakeFolderByTags(CurrUser);
         UserFolder.MakeFolders();
         UserFolder.inputFoldersStudyMaterial();
@@ -120,6 +127,7 @@ public class FolderActivity extends Activity {
 
             listView.setOnItemClickListener((parent, view, position, id) -> {
                 //display foldername(tag)
+
                 Thefolder.set(FoldersNameList.get(position));
                 Toast.makeText(this, "Selected: " + Thefolder.get(), Toast.LENGTH_SHORT).show();
             });
@@ -176,6 +184,8 @@ public class FolderActivity extends Activity {
                 }
                 else{
                     SMtitle.setText("error");
+                    String Q = "error showing data";
+                    SMtitle.setText(Q);
                 }
 
 
@@ -214,7 +224,7 @@ public class FolderActivity extends Activity {
             String B = "Title: " + ((FlashCardSet)material).getDeckName();
             materialTitle.setText(B);
             String showMessage = "";
-            List<FlashCard> flashCardDeck =((FlashCardSet)material).getFlashCardsSets();
+            List<FlashCard> flashCardDeck =((FlashCardSet)material).getflashCards();
             for(int i=0;i< flashCardDeck.size();i++){
                 String question = flashCardDeck.get(i).getQuestion();
                 String ans = flashCardDeck.get(i).getAnswer();
@@ -240,7 +250,7 @@ public class FolderActivity extends Activity {
 
             materialTitle.setText("Title: " + ((Mocktest)material).getTestName());
             String showMessage = "";
-            List<TestQuestion> QuestionSet =((Mocktest)material).getMocktestQuestions();
+            List<MockQuestion> QuestionSet =((Mocktest)material).getMocktestQuestions();
             for(int i=0;i< QuestionSet.size();i++){
                 String question = QuestionSet.get(i).getQuestion();
                 String ans = QuestionSet.get(i).getAnswer();
@@ -279,7 +289,7 @@ public class FolderActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean("firstLoad", isFirstLoad);
+       // outState.putBoolean("firstLoad", isFirstLoad);
     }
 
 }

@@ -1,8 +1,6 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -15,15 +13,19 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import java.util.List;
 
 import comp3350.examit.R;
-import comp3350.examit.objects.MaterialListAdapter;
+import comp3350.examit.persistence.TagPersistence;
+import comp3350.examit.utilities.MaterialListAdapter;
 import comp3350.examit.persistence.StudyMaterialPersistence;
-import comp3350.examit.persistence.stubs.StudyMaterialPersistenceStub;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
+import comp3350.examit.utilities.Messages;
+import comp3350.examit.utilities.SMAccess;
+
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 
@@ -33,7 +35,7 @@ public class MaterialListActivity extends Activity {
     private int selectedItemPosition = -1;
 
     private StudyMaterialPersistence studyMaterialDB;
-
+    private TagPersistence tagDB;//For now, I want this part of job to be done in studymaterialDB
 
 
     @Override
@@ -41,17 +43,16 @@ public class MaterialListActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.material_list);
 
-
-        //StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
-        //StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);
-        //StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
         try
         {
             studyMaterialDB = Services.getScPersistence();
+            tagDB = Services.getTagPersistence();
             materialList = studyMaterialDB.getList();
-            //materialList.add(testItem1);
-            //materialList.add(testItem2);
-            //materialList.add(testItem3);
+            //For now, I want this part to be done in getList() instead
+            for (StudyMaterial sm: materialList) {
+                SMAccess.getTags(sm, tagDB);
+            }
+
             itemArrayAdapter = new MaterialListAdapter(this, R.layout.material_item, R.id.textView1, materialList)
             {
                 @Override
@@ -61,11 +62,13 @@ public class MaterialListActivity extends Activity {
                     TextView text1 = (TextView) view.findViewById(R.id.textView1);
                     TextView text2 = (TextView) view.findViewById(R.id.textView2);
                     TextView text3 = (TextView) view.findViewById(R.id.textView3);
+                    RatingBar ratingBar = view.findViewById(R.id.ratingBar);
 
                     text1.setText(materialList.get(position).getTitle());
                     text2.setText(materialList.get(position).getOwner());
-                    text3.setText(materialList.get(position).tagInOne());
-
+                    text3.setText(SMAccess.tagInOne(materialList.get(position)));
+                    double rating = SMAccess.getAvgRatingBySMID(materialList.get(position));
+                    ratingBar.setRating((float) rating);
                     return view;
                 }
             };
@@ -78,22 +81,12 @@ public class MaterialListActivity extends Activity {
                 public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
 
                     if (position == selectedItemPosition) {
-                        //Intent intent = new Intent(MaterialListActivity.this, something.class);
-                        //MaterialListActivity.this.startActivity(intent);
+                        Intent intent = new Intent(MaterialListActivity.this, ViewContentActivity.class);
+                        intent.putExtra("studyMaterial", materialList.get(selectedItemPosition).getID());
+                        intent.putExtra("title", materialList.get(selectedItemPosition).getTitle());
+                        intent.putExtra("type", materialList.get(selectedItemPosition).getType());
+                        MaterialListActivity.this.startActivity(intent);
 
-                        //Test...
-                        TextView itemView = view.findViewById(R.id.textView1);
-                        String title = itemView.getText().toString();
-                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
-                        alertDialog.setTitle("Test!");
-                        alertDialog.setMessage(title);
-                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
-                                new DialogInterface.OnClickListener() {
-                                    public void onClick(DialogInterface dialog, int which) {
-                                        dialog.dismiss();
-                                    }
-                                });
-                        alertDialog.show();
                     } else {
                         listView.setItemChecked(position, true);
                         selectedItemPosition = position;
@@ -142,7 +135,6 @@ public class MaterialListActivity extends Activity {
     }
 
 
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -161,6 +153,15 @@ public class MaterialListActivity extends Activity {
     }
 
 
+    @Override
+    protected void onResume() {
+
+        materialList.clear();
+        materialList.addAll(studyMaterialDB.getList());
+        itemArrayAdapter.notifyDataSetChanged();
+        super.onResume();
+
+    }
 
 
 

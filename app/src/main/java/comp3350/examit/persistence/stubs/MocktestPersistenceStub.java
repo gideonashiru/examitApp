@@ -4,9 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.TestQuestion;
+import comp3350.examit.objects.MockQuestion;
 import comp3350.examit.persistence.MocktestPersistence;
 
 public class MocktestPersistenceStub implements MocktestPersistence {
@@ -14,27 +15,38 @@ public class MocktestPersistenceStub implements MocktestPersistence {
 
     public MocktestPersistenceStub() {
 
+        int id = 0;
         this.mocktestList = new ArrayList<>();
 
-        List<TestQuestion> countryCapitalQuestions = new ArrayList<>();
 
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of France?", "Paris"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Japan?", "Tokyo"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Canada?", "Ottawa"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Australia?", "Canberra"));
-        countryCapitalQuestions.add(new TestQuestion("What is the capital of Brazil?", "Brasília"));
+        Mocktest countryCapitalTest = new Mocktest("Country and Capital Test", "f7e36138-66f7-453a-8913-0f3ff4e23a04");
+        countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of France?", "Paris", id));
 
-        Mocktest countryCapitalTest = new Mocktest(countryCapitalQuestions, "Country and Capital Test");
+        id++;
+        countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of Japan?", "Tokyo", id));
 
-        List<TestQuestion> mathQuestions = new ArrayList<>();
+        id++;
+        countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of Canada?", "Ottawa", id));
 
-        mathQuestions.add(new TestQuestion("What is 5 + 3?", "8"));
-        mathQuestions.add(new TestQuestion("What is 12 - 4?", "8"));
-        mathQuestions.add(new TestQuestion("What is 6 * 7?", "42"));
-        mathQuestions.add(new TestQuestion("What is 81 / 9?", "9"));
-        mathQuestions.add(new TestQuestion("What is the square root of 64?", "8"));
 
-        Mocktest mathTest = new Mocktest(mathQuestions, "Simple Math Test");
+        id++;
+        countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of Australia?", "Canberra", id));
+
+        id++;
+        countryCapitalTest.addTestQuestion(new MockQuestion("What is the capital of Brazil?", "Brasília", id));
+
+        Mocktest mathTest = new Mocktest("Simple Math Test", "f7e36138-66f7-453a-8913-0f3ff4e23a04");
+        id = 0;
+
+        mathTest.addTestQuestion(new MockQuestion("What is 5 + 3?", "8", id));
+        id++;
+        mathTest.addTestQuestion(new MockQuestion("What is 12 - 4?", "8", id));
+        id++;
+        mathTest.addTestQuestion(new MockQuestion("What is 6 * 7?", "42", id));
+        id++;
+        mathTest.addTestQuestion(new MockQuestion("What is 81 / 9?", "9", id));
+        id++;
+        mathTest.addTestQuestion(new MockQuestion("What is the square root of 64?", "8", id));
 
 
         this.mocktestList.add(countryCapitalTest);
@@ -42,35 +54,28 @@ public class MocktestPersistenceStub implements MocktestPersistence {
     }
 
     @Override
-    public List<Mocktest> getMocktestList() {
+    public Mocktest getMocktestById(String materialId) {
+        return null;
+    }
+
+    @Override
+    public List<Mocktest> getMocktestList(String currUser) {
         return Collections.unmodifiableList(this.mocktestList);
     }
+
+    @Override
+    public void deleteMockTest(Mocktest test) {
+        mocktestList.remove(test);
+    }
+
     @Override
     public void insertMockTest(Mocktest test) {
         mocktestList.add(test);
     }
 
-    public void insertTestQuestion(TestQuestion q, Mocktest test) {
-        test.addTestquestion(q);
-    }
-
-    public void insertFlashcardToTest(FlashCard f, Mocktest test) {
-        test.addFlashcardtoTest(f);
-    }
-
     @Override
-    public boolean isTestNameValid(String name) {
-        boolean result = true;
-        int index = 0;
-
-        while (index < mocktestList.size()) {
-            if (mocktestList.get(index).getTestName().equals(name)) {
-                result = false;
-                index = mocktestList.size() + 1;
-            }
-            index++;
-        }
-        return result;
+    public void updateTestResult(Mocktest test) {
+        //specific method for DB implementation
     }
 
 

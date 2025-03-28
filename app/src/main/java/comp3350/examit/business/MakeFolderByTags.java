@@ -5,46 +5,56 @@ import java.util.List;
 
 import comp3350.examit.objects.Folder;
 import comp3350.examit.objects.StudyMaterial;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.objects.User;
 
 public class MakeFolderByTags {
 
     private final Folder ListOffolder;
-    //this value store the data from study material db , it will change after we implement the database
+    // This value stores the study material created by the user.
     private List<StudyMaterial> UserStudyMaterial;
     private UserStudyMaterialTotalTags tagsfilter;
     private User user;
 
-    public MakeFolderByTags( User currentUser) {
+    public MakeFolderByTags(User currentUser) {
         ListOffolder = new Folder();
         tagsfilter = new UserStudyMaterialTotalTags(currentUser);
         user = currentUser;
         UserStudyMaterial = user.getStudyMaterials();
     }
-    // make folder by the tags list we got from UserStudyMaterialTotalTags
-    public void MakeFolders(){
-        ArrayList<String> ListOfTags = tagsfilter.TagsInDB();
-        for(int i=0;i< ListOfTags.size();i++){
-            ListOffolder.createfolder(ListOfTags.get(i));
+
+    // Create folders using the unique Tag objects from UserStudyMaterialTotalTags.
+    public void MakeFolders() {
+        // Call the method with the correct case (tagsInDB() not TagsInDB())
+        ArrayList<Tag> tagObjList = tagsfilter.tagsInDB();
+        for (int i = 0; i < tagObjList.size(); i++) {
+            // Extract the tag text from the Tag object.
+            String folderName = tagObjList.get(i).getTag();
+            ListOffolder.createfolder(folderName);
         }
     }
-    //get the study material that the user create into different tag folders
-    public void inputFoldersStudyMaterial(){
-        //currently all the folders are empty
-        for(int i=0;i< ListOffolder.returnfoldersLength();i++){
-           String currentFolderTag = ListOffolder.returnfolderName(i);
-           //go to the the study material user had create , add the Study material one by one into these folders
-            for(int j=0;j<UserStudyMaterial.size();j++){
+
+    // Assign each StudyMaterial to the appropriate folder based on its tags.
+    public void inputFoldersStudyMaterial() {
+        // Iterate through each folder.
+        for (int i = 0; i < ListOffolder.returnfoldersLength(); i++) {
+            String currentFolderTag = ListOffolder.returnfolderName(i);
+            // Iterate through the user's study materials.
+            for (int j = 0; j < UserStudyMaterial.size(); j++) {
                 StudyMaterial currentStudyMaterial = UserStudyMaterial.get(j);
-                ArrayList<String> currentStudyMaterialTags = currentStudyMaterial.getTags();
-                if(currentStudyMaterialTags.contains(currentFolderTag)){
-                    ListOffolder.FavourtingStudyMaterial(currentFolderTag,currentStudyMaterial);
+                ArrayList<Tag> currentStudyMaterialTags = currentStudyMaterial.getTags();
+                // Check if any Tag in currentStudyMaterial has a text equal to currentFolderTag.
+                for (Tag t : currentStudyMaterialTags) {
+                    if (t.getTag().equals(currentFolderTag)) {
+                        ListOffolder.FavourtingStudyMaterial(currentFolderTag, currentStudyMaterial);
+                        break; // Move on after finding a match.
+                    }
                 }
             }
         }
     }
-    public Folder returnFolderList(){
+
+    public Folder returnFolderList() {
         return ListOffolder;
     }
-
 }

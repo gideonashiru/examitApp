@@ -3,100 +3,147 @@
 ## Diagram
 ```mermaid
 graph TD
-    %% Domain Specific Objects
-    subgraph DSO
-        UO[User]
-        SO[Student]
-        TO[Teacher]
-        SMO[StudyMaterial]
-        SGO[StudyGuide]
-        FCO[FlashCard]
-        MTO[Mocktest]
-        TQO[TestQuestion]
-        FO[Folder]
+    %% ========== Domain Objects ==========
+    subgraph Domain_Objects[Domain Specific Objects]
+        User
+        StudyMaterial
+        StudyGuide
+        FlashCard
+        FlashCardSet 
+        Mocktest
+        MockQuestion
+        Folder
+        Tag
+        Rating
+
+        StudyMaterial --> FlashCardSet
+        FlashCardSet --> FlashCard
+        StudyMaterial --> StudyGuide
+        StudyMaterial --> Mocktest
+        Mocktest --> MockQuestion
+        StudyMaterial --> Tag
+        StudyMaterial --> Rating
+    end
+
+    %% ========== Presentation Layer ==========
+    subgraph Presentation_Layer[Presentation Layer]
+        LoginActivity
+        SignUpActivity
+        HomeActivity
+        HomePageActivity
+        FlashCardActivity
+        FolderActivity
+        MaterialListActivity
+        MocktestActivity
+        CreateContentActivity
+        CreateFlashCardActivity
+        CreateMocktestActivity
+        CreateStudyGuideActivity
+        StudyGuideListActivity
+        ViewStudyGuideActivity
+        UserProfileActivity
+        ViewContentActivity
+    end
+
+    %% ========== Business Layer ==========
+    subgraph Business_Layer[Business Logic Layer]
+        UserLogin
+        UserSignUp
+        FolderMaterialDisplay
+        MakeFolderByTags
+        UserStudyMaterialTotalTags
+    end
+
+    %% ========== Persistence Layer ==========
+    subgraph Persistence_Layer[Persistence Layer]
+        %% Interfaces
+        UserPersistence
+        FlashCardPersistence
+        StudyGuidePersistence
+        StudyMaterialPersistence
+        MocktestPersistence
+        TagPersistence
+        RatingPersistence
         
-        UO --> SO
-        UO --> TO
-        SMO --> FCO
-        SMO --> SGO
-        SMO --> MTO
-        MTO --> TQO
-    end
-
-    %% Presentation Layer
-    subgraph Presentation
-        LA[LoginActivity]
-        SA[SignUpActivity]
-        HA[HomeActivity]
-        HPA[HomePageActivity]
-        FCA[FlashCardActivity]
-        FA[FolderActivity]
-        MLA[MaterialListActivity]
-        MTA[MocktestActivity]
-        CCA[CreateContentActivity]
-        CFCA[CreateFlashCardActivity]
-        CMTA[CreateMocktestActivity]
-    end
-
-    %% Business Logic Layer
-    subgraph Business
-        UL[UserLogin]
-        US[UserSignUp]
-        FCS[FlashCardSet]
-        FMD[FolderMaterialDisplay]
-        MFBT[MakeFolderByTags]
-        USMTT[UserStudyMaterialTotalTags]
-    end
-
-    %% Persistence Layer
-    subgraph Persistence
-        UP[UserPersistence]
-        FCP[FlashCardPersistence]
-        SGP[StudyGuidePersistence]
-        SMP[StudyMaterialPersistence]
-        MTP[MocktestPersistence]
+        %% Implementations
+        UserPersistenceStub
+        UserPersistenceHSQLDB
+        FlashCardPersistenceStub
+        FlashCardPersistenceHSQLDB
+        StudyGuidePersistenceStub
+        StudyGuidePersistenceHSQLDB
+        StudyMaterialPersistenceStub
+        StudyMaterialPersistenceHSQLDB
+        MocktestPersistenceStub
+        MocktestPersistenceHSQLDB
+        TagPersistenceStub
+        TagPersistenceHSQLDB
+        RatingPersistenceStub
+        RatingPersistenceHSQLDB
         
-        UPS[UserPersistenceStub]
-        FCPS[FlashCardPersistenceStub]
-        SGPS[StudyGuidePersistenceStub]
-        SMPS[StudyMaterialPersistenceStub]
-        MTPS[MocktestPersistenceStub]
-        
-        UP --> UPS
-        FCP --> FCPS
-        SGP --> SGPS
-        SMP --> SMPS
-        MTP --> MTPS
+        %% Relationships
+        UserPersistence --> UserPersistenceStub
+        UserPersistence --> UserPersistenceHSQLDB
+        FlashCardPersistence --> FlashCardPersistenceStub
+        FlashCardPersistence --> FlashCardPersistenceHSQLDB
+        StudyGuidePersistence --> StudyGuidePersistenceStub
+        StudyGuidePersistence --> StudyGuidePersistenceHSQLDB
+        StudyMaterialPersistence --> StudyMaterialPersistenceStub
+        StudyMaterialPersistence --> StudyMaterialPersistenceHSQLDB
+        MocktestPersistence --> MocktestPersistenceStub
+        MocktestPersistence --> MocktestPersistenceHSQLDB
+        TagPersistence --> TagPersistenceStub
+        TagPersistence --> TagPersistenceHSQLDB
+        RatingPersistence --> RatingPersistenceStub
+        RatingPersistence --> RatingPersistenceHSQLDB
     end
 
-    %% Application Layer
-    subgraph Application
-        SV[Services]
+    %% ========== Application Layer ==========
+    subgraph Application_Layer[Application Layer]
+        Services
     end
 
-    %% Relationships
-    %% Presentation
-    LA --> HPA
-    SA
-    SA --> HPA
-    HPA --> HA
-    HA --> FCA
-    HA --> FA
-    HA --> MTA
+    %% ========== Relationships ==========
+    %% Presentation Layer Flow
+    LoginActivity --> HomePageActivity
+    SignUpActivity --> HomePageActivity
+    HomePageActivity --> HomeActivity
+    HomeActivity --> FlashCardActivity
+    FlashCardActivity --> CreateFlashCardActivity
+    HomeActivity --> FolderActivity
+    HomeActivity --> MocktestActivity
+    MocktestActivity --> CreateMocktestActivity
+    HomeActivity --> StudyGuideListActivity
+    StudyGuideListActivity --> CreateStudyGuideActivity
+    StudyGuideListActivity --> ViewStudyGuideActivity
+    HomeActivity --> MaterialListActivity
+    MaterialListActivity --> ViewContentActivity
+    MaterialListActivity --> CreateContentActivity
+    CreateContentActivity --> CreateFlashCardActivity
+    CreateContentActivity --> CreateMocktestActivity
+    HomeActivity --> UserProfileActivity
+
+    %% Business Layer Connections
+    UserLogin --> UserPersistence
+    UserSignUp --> UserPersistence
     
-    CCA --> CFCA
-    CCA --> CMTA
-    
-    %% Business to Persistence
-    UL --> UP
-    US --> UP
-    FCS --> FCP
-    MFBT --> SMP
-    
-    %% Application to Business
-    SV --> UL
-    SV --> US
-    SV --> FCS
+    MakeFolderByTags --> StudyMaterialPersistence
+    MakeFolderByTags --> TagPersistence
+    FolderMaterialDisplay --> StudyMaterialPersistence
+    UserStudyMaterialTotalTags --> TagPersistence
+
+    %% Application Layer Connections
+    Services --> UserPersistenceHSQLDB
+    Services --> FlashCardPersistenceHSQLDB
+    Services --> StudyGuidePersistenceHSQLDB
+    Services --> StudyMaterialPersistenceHSQLDB
+    Services --> MocktestPersistenceHSQLDB
+    Services --> TagPersistenceHSQLDB
+    Services --> RatingPersistenceHSQLDB
+    Services --> UserLogin
+    Services --> UserSignUp
+    Services --> MakeFolderByTags
+    Services --> FolderMaterialDisplay
 ```
 
 ## Three-Layer Architecture

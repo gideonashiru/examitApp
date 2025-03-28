@@ -4,8 +4,11 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyGuide;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.TagPersistence;
 
 public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
 
@@ -15,43 +18,65 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
         this.dbPath = dbPath;
     }
 
-    // Returns a connection to the HSQLDB database.
-    private Connection connection() throws SQLException {
-        return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+    // Retrieves a connection to the HSQLDB database.
+    public Connection connection() {
+        try {
+            return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
+        } catch (SQLException e) {
+            throw new PersistenceException("Error connecting to database", e);
+        }
     }
 
-    // Retrieves all StudyGuide records by joining studyGuides and studyMaterial.
+    @Override
+    public StudyGuide getStudyGuideById(String materialId) {
+        StudyGuide guide = null;
+        String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
+                "FROM studyGuides sg " +
+                "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
+                "WHERE sg.materialId = ? AND sm.materialType = 2";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, materialId);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String title = rs.getString("title");
+                    String content = rs.getString("content");
+                    String owner = rs.getString("owner");
+                    guide = new StudyGuide(materialId, owner, title, content);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving StudyGuide by materialId: " + materialId, e);
+        }
+        return guide;
+    }
+
     @Override
     public List<StudyGuide> getAllStudyGuides() {
         List<StudyGuide> guides = new ArrayList<>();
         String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
                 "FROM studyGuides sg " +
                 "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
-                "WHERE sm.materialType = 2";  // 2 indicates a StudyGuide
+                "WHERE sm.materialType = 2";
         try (Connection conn = connection();
              PreparedStatement pst = conn.prepareStatement(sql);
              ResultSet rs = pst.executeQuery()) {
             while (rs.next()) {
-                int intMaterialId = rs.getInt("materialId");
-                int guideId = rs.getInt("guideId");
+                String materialId = rs.getString("materialId");
                 String title = rs.getString("title");
                 String content = rs.getString("content");
                 String owner = rs.getString("owner");
-
-                // Create a StudyGuide using an overloaded constructor.
-                // Assume the constructor takes (owner, title, content)
-                StudyGuide guide = new StudyGuide(owner, title, content);
-                // Set the SID (as String) from the intMaterialId.
-                guide.setID(String.valueOf(intMaterialId));
+                StudyGuide guide = new StudyGuide(materialId, owner, title, content);
                 guides.add(guide);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new PersistenceException("Error retrieving all StudyGuides", e);
         }
         return guides;
     }
 
-    // Inserts a new StudyGuide into the database.
+
+
     @Override
     public StudyGuide insertStudyGuide(StudyGuide guide) {
         Connection conn = null;
@@ -59,162 +84,170 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
             conn = connection();
             conn.setAutoCommit(false);
 
-            // Step 1: Insert into studyMaterial (common fields)
-            // materialType = 2 for StudyGuide
-            String sqlMaterial = "INSERT INTO studyMaterial (owner, materialType) VALUES (?, ?)";
-            try (PreparedStatement pstMat = conn.prepareStatement(sqlMaterial, Statement.RETURN_GENERATED_KEYS)) {
-                pstMat.setString(1, guide.getOwner());
-                pstMat.setInt(2, 2);
+            // Step 1: Insert into studyMaterial table.
+            // materialType = 2 indicates a StudyGuide.
+            String sqlMaterial = "INSERT INTO studyMaterial (materialId, owner, title, materialType) VALUES (?, ?, ?, ?)";
+            try (PreparedStatement pstMat = conn.prepareStatement(sqlMaterial)) {
+                pstMat.setString(1, guide.getID());
+                pstMat.setString(2, guide.getOwner());
+                pstMat.setString(3, guide.getTitle());
+                pstMat.setInt(4, 2);
                 int affected = pstMat.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
-                    return null;
+                    throw new PersistenceException("Failed to insert study material for StudyGuide", null);
                 }
-                int generatedIntID = 0;
-                try (ResultSet rs = pstMat.getGeneratedKeys()) {
-                    if (rs.next()) {
-                        generatedIntID = rs.getInt(1);
-                    } else {
-                        conn.rollback();
-                        return null;
-                    }
-                }
+            }
 
-                // Step 2: Insert into studyGuides (specific fields)
-                String sqlGuide = "INSERT INTO studyGuides (materialId, title, content) VALUES (?, ?, ?)";
-                try (PreparedStatement pstGuide = conn.prepareStatement(sqlGuide, Statement.RETURN_GENERATED_KEYS)) {
-                    pstGuide.setInt(1, generatedIntID);
-                    pstGuide.setString(2, guide.getTitle());
-                    pstGuide.setString(3, guide.getContent());
-                    int affectedRows = pstGuide.executeUpdate();
-                    if (affectedRows == 0) {
-                        conn.rollback();
-                        return null;
-                    }
-                    int generatedGuideId = 0;
-                    try (ResultSet guideKeys = pstGuide.getGeneratedKeys()) {
-                        if (guideKeys.next()) {
-                            generatedGuideId = guideKeys.getInt(1);
-                        }
-                    }
-                    conn.commit();
-                    // Update the StudyGuide object with the generated IDs.
-                    guide.setID(String.valueOf(generatedIntID));
-                    return guide;
+
+
+            // Step 2: Insert into studyGuides table.
+            String sqlGuide = "INSERT INTO studyGuides (materialId, title, content) VALUES (?, ?, ?)";
+            try (PreparedStatement pstGuide = conn.prepareStatement(sqlGuide)) {
+                pstGuide.setString(1, guide.getID());
+                pstGuide.setString(2, guide.getTitle());
+                pstGuide.setString(3, guide.getContent());
+                int affectedRows = pstGuide.executeUpdate();
+                if (affectedRows == 0) {
+                    conn.rollback();
+                    throw new PersistenceException("Failed to insert StudyGuide details", null);
                 }
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
-                    conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+
+
+            conn.commit();
+
+            //INSERT TAG INTO STUDY MATERIALS
+            TagPersistence tagDB = Services.getTagPersistence();
+            for(Tag tag : guide.getTags()) {
+                tagDB.insertTag(tag);
             }
-            return null;
+            return guide;
+        } catch (SQLException e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
+            }
+            throw new PersistenceException("Error inserting StudyGuide", e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
 
-    // Updates an existing StudyGuide.
-    // It uses the guide's SID (converted to int) to locate the record.
     @Override
     public StudyGuide updateStudyGuide(StudyGuide oldGuide, StudyGuide newGuide) {
-        // Use the SID stored in oldGuide (as String) and convert it to int.
-        int intMaterialId;
-        try {
-            intMaterialId = Integer.parseInt(oldGuide.getID());
-        } catch (NumberFormatException e) {
-            return null;
-        }
+        String materialId = oldGuide.getID();
         Connection conn = null;
         try {
             conn = connection();
             conn.setAutoCommit(false);
 
-            // Update studyGuides table.
-            String sql = "UPDATE studyGuides SET title = ?, content = ? WHERE guideId = ?";
+            String sql = "UPDATE studyGuides SET title = ?, content = ? WHERE materialId = ?";
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
                 pst.setString(1, newGuide.getTitle());
                 pst.setString(2, newGuide.getContent());
+                pst.setString(3, materialId);
                 int affected = pst.executeUpdate();
                 if (affected == 0) {
                     conn.rollback();
-                    return null;
+                    throw new PersistenceException("No rows updated for StudyGuide with ID: " + materialId, null);
                 }
-                conn.commit();
-                // Update oldGuide's fields.
-                oldGuide.setTitle(newGuide.getTitle());
-                oldGuide.setContent(newGuide.getContent());
-                return oldGuide;
             }
+            conn.commit();
+            oldGuide.setTitle(newGuide.getTitle());
+            oldGuide.setContent(newGuide.getContent());
+            return oldGuide;
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
-            return null;
+            throw new PersistenceException("Error updating StudyGuide with ID: " + materialId, e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
 
-    // Deletes a StudyGuide from the database.
-    // We delete from studyMaterial using the SID, which cascades to studyGuides.
+
+
     @Override
     public void deleteStudyGuide(StudyGuide guide) {
-        int intMaterialId;
-        try {
-            intMaterialId = Integer.parseInt(guide.getID());
-        } catch (NumberFormatException e) {
-            return;
-        }
+        String materialId = guide.getID();
         Connection conn = null;
         try {
             conn = connection();
             conn.setAutoCommit(false);
-            // Delete from studyMaterial; ON DELETE CASCADE will remove the studyGuide row.
-            String sql = "DELETE FROM studyMaterial WHERE materialId = ?";
+            String sql = "DELETE FROM studyMaterial WHERE materialId = ? AND materialType = 2";
             try (PreparedStatement pst = conn.prepareStatement(sql)) {
-                pst.setInt(1, intMaterialId);
+                pst.setString(1, materialId);
                 pst.executeUpdate();
             }
             conn.commit();
         } catch (SQLException e) {
-            e.printStackTrace();
-            try {
-                if (conn != null)
+            if (conn != null) {
+                try {
                     conn.rollback();
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+                } catch (SQLException ex) {
+                    throw new PersistenceException("Error rolling back transaction", ex);
+                }
             }
+            throw new PersistenceException("Error deleting StudyGuide with ID: " + materialId, e);
         } finally {
             if (conn != null) {
                 try {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException e) {
-                    e.printStackTrace();
+                    throw new PersistenceException("Error closing connection", e);
                 }
             }
         }
     }
+
+    @Override
+    public StudyGuide getStudyGuideByUserId(String owner) {
+        StudyGuide guide = null;
+        String sql = "SELECT sg.guideId, sg.materialId, sg.title, sg.content, sm.owner " +
+                "FROM studyGuides sg " +
+                "JOIN studyMaterial sm ON sg.materialId = sm.materialId " +
+                "WHERE sm.owner = ? AND sm.materialType = 2";
+        try (Connection conn = connection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, owner);
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    String materialId = rs.getString("materialId");
+                    String title = rs.getString("title");
+                    String content = rs.getString("content");
+                    // Here, 'sm.owner' is already joined from the users table (or stored as the owner id).
+                    String ownerName = rs.getString("owner");
+                    guide = new StudyGuide(materialId, ownerName, title, content);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Error retrieving StudyGuide by owner: " + owner, e);
+        }
+        return guide;
+    }
+
 }

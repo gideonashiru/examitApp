@@ -3,6 +3,7 @@ package comp3350.examit.objects;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.ArrayList;
+import comp3350.examit.utilities.StudyMaterialManager;
 public class Folder {
 
 
@@ -25,40 +26,17 @@ public class Folder {
         CurrentUserID = null;
     }
     //add study material into the folder
-    public void FavourtingStudyMaterial(String filename , StudyMaterial materialSID) {
+    public void FavourtingStudyMaterial(String foldername , StudyMaterial materialSID) {
         // have the folder
-        if (Folders.containsKey(filename)){
-            if(Folders.get(filename)!=null){
-                List<StudyMaterial> folderList = Folders.get(filename);
-                if(materialSID !=null){
-                    assert folderList != null;
-                    folderList.add(materialSID);
-                }
-
-            }
-        }
-        else{
-            System.out.print("Folder not found");
-        }
+        StudyMaterialManager.FavouringStudyMaterial( Folders,  foldername ,  materialSID);
     }
     //remove study material into the folder
-    public void UnfavourtingStudyMaterial(String filename ,  String materialSID) {
-        if (Folders.containsKey(filename)){
-
-            List<StudyMaterial> folderList = Folders.get(filename);
-            if(materialSID !=null){
-                assert folderList != null;
-                folderList.remove(materialSID);
-            }
-
-
-        }else{
-            System.out.print("Folder not found");
-        }
+    public void UnfavourtingStudyMaterial(String foldername ,  String materialSID) {
+        StudyMaterialManager.UnfavouringStudyMaterial( Folders,  foldername ,  materialSID);
     }
     //remove folder
-    public void removefolder(String filename ) {
-        Folders.remove(filename);
+    public void removefolder(String foldername ) {
+        Folders.remove(foldername);
     }
     // add folder
     public void createfolder(String foldername ) {

@@ -6,32 +6,32 @@ import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.utilities.PasswordManager;
 
 public class UserLogin {
-    private UserPersistence userDatabase;
+    private final UserPersistence userDatabase;
 
     public UserLogin(UserPersistence database) {
         this.userDatabase = database;
     }
 
     public String loginUser(String email, String password) {
-        if (email.isEmpty() || password.isEmpty()) {
-            return "Email and password are required.";
+        String message;
+
+        if (email == null || password == null || email.trim().isEmpty() || password.trim().isEmpty()) {
+            message = "Email and password are required.";
+        } else if (!isValidEmail(email)) {
+            message = "Invalid email format.";
+        } else {
+            User user = userDatabase.getUserByEmail(email);
+            if (user == null) {
+                message = "User not found.";
+            } else if (!PasswordManager.verifyPassword(password, user.getPassword())) {
+                message = "Incorrect password.";
+            } else {
+                Services.setCurrentUser(user);
+                message = "Login successful! Welcome, " + user.getUsername() + ".";
+            }
         }
 
-        if (!isValidEmail(email)) {
-            return "Invalid email format.";
-        }
-
-        User user = userDatabase.getUserByEmail(email);
-        if (user == null) {
-            return "User not found.";
-        }
-
-
-        if (!PasswordManager.verifyPassword(password, user.getPassword())) {
-            return "Incorrect password.";
-        }
-        Services.setCurrentUser(user);
-        return "Login successful! Welcome, " + user.getUsername() + ".";
+        return message;
     }
 
     private boolean isValidEmail(String email) {

@@ -1,35 +1,32 @@
 package comp3350.examit.presentation;
 
-import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
-import comp3350.examit.business.FlashCardSet;
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.persistence.FlashCardPersistence;
+import comp3350.examit.business.FlashCardManager;
+import comp3350.examit.objects.FlashCardSet;
 
-public class CreateFlashCardActivity extends Activity {
+public class CreateFlashCardActivity extends AppCompatActivity {
 
     private EditText questionInput, answerInput;
     private ListView flashcardSetList;
-    private Button btnCreateFlashcardSet, btnSaveFlashcard;
     private List<FlashCardSet> flashcardSets;
-    private FlashCardPersistence flashcards;
+    private FlashCardManager flashCardManager;
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
 
     @Override
@@ -37,109 +34,97 @@ public class CreateFlashCardActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_flashcard);
 
-        // Initialize the elements
+        // Initialize UI elements
         questionInput = findViewById(R.id.editQuestion);
         answerInput = findViewById(R.id.editAnswer);
         flashcardSetList = findViewById(R.id.listFlashcardSets);
-        btnCreateFlashcardSet = findViewById(R.id.btnCreateSet);
-        btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
+        Button btnCreateFlashcardSet = findViewById(R.id.btnCreateSet);
+        Button btnSaveFlashcard = findViewById(R.id.btnSaveFlashcard);
 
-        // Gets the list of card sets
-        flashcards = Services.getFlashCardPersistence();
-        flashcardSets = flashcards.getFlashCardsSets();
+        // Initialize FlashCardManager
+        flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
+        flashcardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
-        // Set up the list adapter and displays all the card sets the user has
+        // Set up the list adapter
         flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, flashcardSets) {
             @NonNull
             @Override
-
             public View getView(int position, View convertView, @NonNull ViewGroup parent) {
                 View view = super.getView(position, convertView, parent);
-
                 TextView text1 = view.findViewById(android.R.id.text1);
                 text1.setText(flashcardSets.get(position).getDeckName());
-
                 return view;
             }
         };
 
-        //Actual display here
+        // Display flashcard sets
         flashcardSetList.setAdapter(flashCardSetArrayAdapter);
         flashcardSetList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
-        // Handle new set creation
-        btnCreateFlashcardSet.setOnClickListener(v -> {
-            createFlashcardSet();
-            //flashCardSetArrayAdapter.notifyDataSetChanged();
-        });
-        // Handle saving flashcard
+        // Event listeners
+        btnCreateFlashcardSet.setOnClickListener(v -> showCreateFlashcardSetDialog());
         btnSaveFlashcard.setOnClickListener(v -> saveFlashcard());
     }
 
-    private void createFlashcardSet() {
-
+    private void showCreateFlashcardSetDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Please, enter a name for the flashcard set you want to make");
+        builder.setTitle("Enter a name for the flashcard set and an optional #tag:");
 
-        final EditText input = new EditText(this);
-        builder.setView(input);
+        // Create a LinearLayout to hold both input fields
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 20, 50, 20);
 
-        builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                String newCardsetName = input.getText().toString().trim();
+        // Flashcard set name input
+        final EditText inputName = new EditText(this);
+        inputName.setHint("Flashcard Set Name");
+        layout.addView(inputName);
 
-                if (!newCardsetName.isEmpty() ) {
+        // Flashcard set tag input
+        final EditText inputTag = new EditText(this);
+        inputTag.setHint("#Tag (Optional)");
+        layout.addView(inputTag);
 
-                    if (flashcards.isSetNameValid(newCardsetName)) {
+        builder.setView(layout);
 
-                        flashcards.insertCardSet(new FlashCardSet(newCardsetName));
-                        flashcardSets = flashcards.getFlashCardsSets();
-                        flashCardSetArrayAdapter.notifyDataSetChanged();
+        builder.setPositiveButton("OK", (dialog, which) -> {
+            String newSetName = inputName.getText().toString().trim();
+            String newInputTag = inputTag.getText().toString().trim();
 
-                        Toast.makeText(CreateFlashCardActivity.this, "Your flashcard '" + newCardsetName + "' is created!", Toast.LENGTH_LONG).show();
-
-                    } else {
-                        Toast.makeText(CreateFlashCardActivity.this, "You already have a flashcard named '" + newCardsetName + "', please choose another name!", Toast.LENGTH_LONG).show();
-                    }
-
-                } else {
-                    Toast.makeText(CreateFlashCardActivity.this, "Card set name cannot be empty!", Toast.LENGTH_LONG).show();
-                }
+            if (!newSetName.isEmpty() && flashCardManager.isSetNameValid(newSetName, Services.getCurrentUser().getUserId())) {
+                flashCardManager.createFlashcardSet(flashcardSets, newSetName, newInputTag, Services.getCurrentUser().getUserId());
+                flashCardSetArrayAdapter.notifyDataSetChanged();
+            } else {
+                showError("Flashcard Error", "You already have a flashcard named '" + newSetName + "', please choose another name!", true);
             }
         });
-        builder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                dialog.cancel();
-            }
 
-        });
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
         builder.show();
-
     }
 
+
+    //Creates a flashcard and save it here
     private void saveFlashcard() {
         String question = questionInput.getText().toString().trim();
         String answer = answerInput.getText().toString().trim();
         int selectedPosition = flashcardSetList.getCheckedItemPosition();
 
-        if (question.isEmpty() || answer.isEmpty() || selectedPosition == ListView.INVALID_POSITION) {
-            Toast.makeText(this, "Make sure the prompts are filled, also make sure you selected a set to add it to.", Toast.LENGTH_SHORT).show();
-            return;
+        if (flashCardManager.saveFlashcard(question, answer, selectedPosition, flashcardSets)) {
+            questionInput.setText("");
+            answerInput.setText("");
         }
 
-        FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
-
-        // Simulate saving the flashcard (Ideally, this should be saved in database or persistence layer)
-        FlashCard newFlashcard = new FlashCard(question, answer);
-        flashcards.insertFlashcard(newFlashcard, selectedSet);
-        Toast.makeText(this, "New flashcard added to " + selectedSet.getDeckName(), Toast.LENGTH_SHORT).show();
-
-        //clear edit views
-        questionInput.setText("");
-        answerInput.setText("");
     }
 
-
+    private void showError(String title, String message, boolean exitOnDismiss) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("OK", (dialog, which) -> {
+                    if (exitOnDismiss) onBackPressed();
+                })
+                .setCancelable(false)
+                .show();
+    }
 }

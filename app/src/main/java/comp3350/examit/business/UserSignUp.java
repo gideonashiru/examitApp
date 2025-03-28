@@ -1,8 +1,5 @@
 package comp3350.examit.business;
 
-import comp3350.examit.application.Services;
-import comp3350.examit.objects.Student;
-import comp3350.examit.objects.Teacher;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.UserPersistence;
 import comp3350.examit.utilities.PasswordManager;
@@ -14,54 +11,54 @@ public class UserSignUp {
         this.userDatabase = database;
     }
 
-    // Register a user for the first time with credentials validation.
-    public String registerUser(String username, String email, String password, String userType) {
+    public String registerUser(String username, String email, String password) {
+        String errorMessage = "";
+
         // Basic field validation
         if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            return "All fields are required.";
-        }
-        if (!isValidEmail(email)) {
-            return "Invalid email format.";
-        }
-        if (password.length() < 6) {
-            return "Password must be at least 6 characters long.";
-        }
-        if (!isValidUsername(username)) {
-            return "Username can only contain letters, numbers, and underscores.";
-        }
-
-        // Check if the username is already taken
-        if (userDatabase.checkUsernameExists(username)) {
-            return "Username is already taken.";
+            errorMessage = "All fields are required.";
+        } else if (!isValidEmail(email)) {
+            errorMessage = "Invalid email format. Please enter a valid email address.";
+        } else if (!isValidUsername(username)) {
+            errorMessage = "Username can only contain letters, digits, underscores (3–15 chars).";
+        } else if (!isValidPassword(password)) {
+            errorMessage = "Password must be at least 6 characters long and should contain at least one digit and one lowercase letter.";
+        } else if (userDatabase.checkUsernameExists(username)) {
+            errorMessage = "Username is already taken.";
+        } else if (userDatabase.checkUserExists(email)) {
+            errorMessage = "Email is already registered.";
         }
 
-        // Check if the email is already registered
-        if (userDatabase.checkUserExists(email)) {
-            return "Email is already registered.";
+
+        //If errors were not found, add the user to db
+        if(errorMessage.isEmpty()){
+            // Hash the password before storing.
+            String hashedPassword = PasswordManager.hashPassword(password);
+            User newUser = new User(username, email, hashedPassword);
+            boolean success = userDatabase.addUser(newUser);
+            errorMessage = success ? "User signed up successfully!" : "Error: Could not create user. Try again!";
         }
 
-        // Hash the password before storing
-        String hashedPassword = PasswordManager.hashPassword(password);
-        User newUser;
-        if (userType.equalsIgnoreCase("Student")) {
-            newUser = new Student(username, email, hashedPassword);
-        } else if (userType.equalsIgnoreCase("Teacher")) {
-            newUser = new Teacher(username, email, hashedPassword);
-        } else {
-            return "Error: Invalid user type.";
-        }
 
-        boolean success = userDatabase.addUser(newUser);
-        return success ? userType + " signed up successfully!" : "Error: Could not create user. Try Again!";
+
+        return errorMessage;
     }
 
-    // Checks if an email is of the current format.
+    // Checks if an email is in the current format.
     private boolean isValidEmail(String email) {
-        return email.contains("@") && email.contains(".");
+        // Basic regex for email validation.
+        String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
     }
 
-     // New Username Validation: Only letters, numbers, and underscores allowed
+    // Username validation: Only letters, digits, underscores, 3–15 characters.
     private boolean isValidUsername(String username) {
-        return username.matches("^[A-Za-z0-9_]+$");
+        return username.matches("^[A-Za-z0-9_]{3,15}$");
+    }
+
+    // Password validation: At least 6 characters, at least one digit and one lowercase letter.
+    private boolean isValidPassword(String password) {
+        String passwordRegex = "^(?=.*[0-9])(?=.*[a-z]).{6,}$";
+        return password.matches(passwordRegex);
     }
 }

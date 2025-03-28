@@ -1,87 +1,73 @@
 package comp3350.examit.objects;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
 public class Mocktest extends StudyMaterial {
 
-    private final List<TestQuestion> testQuestionList;
+    private final List<MockQuestion> mockQuestionList;
     private final String testName;
-
     private double testResult;
+    private final String testID;
 
+    public Mocktest(String testName, String owner) {
+        super();
 
-    public Mocktest(List<TestQuestion> questionsAndAnswers, String testName) {
-
-        this.testQuestionList = questionsAndAnswers;
+        this.testID = UUID.randomUUID().toString();
+        this.mockQuestionList = new ArrayList<>();
         this.testName = testName;
-        this.testResult = -1;
+        this.testResult = -1.00;
+        this.setOwner(owner);
+
+        setSuperVariables();
     }
 
-    public Mocktest(String testName) {
-        this.testQuestionList = new ArrayList<>();
-        this.testName = testName;
-        this.testResult = -1;
-    }
-    public Mocktest(String SID ,String Username ,int type ,String testName) {
 
+    public Mocktest(String testID, String SID, String owner, int type, String name, double testResult) {
         //force users to name deck
-        super(SID,Username,Username,type);
-        this.testQuestionList = new ArrayList<>();
-        this.testName = testName;
-        this.testResult = -1;
+        super(SID, owner, name, type);
+
+        this.testID = testID;
+        this.mockQuestionList = new ArrayList<>();
+        this.testName = name;
+        this.testResult = testResult;
     }
 
-    public void addTestquestion(TestQuestion question) {
-        this.testQuestionList.add(question);
+    private void setSuperVariables() {
+        this.setTitle(this.testName);
+        this.setType(3);
     }
 
-    public void addFlashcardtoTest(FlashCard card) {
-        this.testQuestionList.add(new TestQuestion(card.getQuestion(), card.getAnswer()));
+    public void addTestQuestion(MockQuestion question) {
+        this.mockQuestionList.add(question);
     }
 
-    public void removeQuestion(TestQuestion q) {
-        this.testQuestionList.remove(q);
+    public void removeQuestion(MockQuestion q) {
+        this.mockQuestionList.remove(q);
     }
 
+    public String getTestID(){return this.testID;}
     public String getTestName() {
         return this.testName;
     }
 
-    public double getTestResult() {
-        return this.testResult;
+    public String getID() {
+        return super.getID();
     }
 
-
-
-    public int gradeQuestions(List<TestQuestion> test) {
-        int score = 0;
-
-        for (int i = 0; i < test.size(); i++) {
-            if (test.get(i).checkAnswer()) {
-                score++;
-            }
-
-            test.get(i).resetUserAnswer();
-        }
-        return score;
+    public BigDecimal getTestResult() {
+        return BigDecimal.valueOf(this.testResult);
     }
 
-    public List<TestQuestion> getMocktestQuestions() {
-        Collections.shuffle(this.testQuestionList);
-        return Collections.unmodifiableList(this.testQuestionList);
+    public void setTestResult(double result) {
+        this.testResult = result;
     }
 
-    public double calculateTestResult(int score, int total) {
+    public List<MockQuestion> getMocktestQuestions() {
 
-        if (total == 0) {
-            throw new IllegalArgumentException("Total cannot be zero");
-        }
-        this.testResult = ((double) score / total) * 100;
-
-
-        return testResult;
+        return this.mockQuestionList;
     }
 
 

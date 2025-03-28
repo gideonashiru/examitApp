@@ -1,6 +1,5 @@
 package comp3350.examit.presentation;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -14,9 +13,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import comp3350.examit.R;
 import comp3350.examit.business.UserLogin;
 import comp3350.examit.application.Services;
-import comp3350.examit.persistence.UserPersistence;
-import comp3350.examit.application.UserSession;
-import comp3350.examit.objects.User;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText editTextEmail, editTextPassword;
@@ -58,15 +54,19 @@ public class LoginActivity extends AppCompatActivity {
         textViewResult.setText(result);
         Toast.makeText(this, result, Toast.LENGTH_SHORT).show();
 
-        // If login is successful, store user and navigate to HomeActivity
         if (result.startsWith("Login successful")) {
-            // Get the user and store in session using the existing userLogin instance
-            User user = userLogin.getUserByEmail(email);
-            UserSession.getInstance().setCurrentUser(user);
+            textViewResult.setText(result);
 
-            Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
-            startActivity(intent);
-            finish(); // Prevent user from going back to login page
+            new android.os.Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    // Navigate after 2 seconds
+                    Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }, 2000); // 2-second delay
         }
+
     }
 }

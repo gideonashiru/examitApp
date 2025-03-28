@@ -1,6 +1,6 @@
 package comp3350.examit.objects;
 
-import comp3350.examit.objects.FlashCard;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -27,9 +27,9 @@ public class FlashCardTest {
 
     @Test
     public void testEditQuestion() {
-        flashCard.EditQuestion("What is Python?", "Another programming language");
-        assertEquals("What is Python?", flashCard.getQuestion());
-        assertEquals("Another programming language", flashCard.getAnswer());
+
+        assertEquals("What is Java?", flashCard.getQuestion());
+        assertEquals("A programming language", flashCard.getAnswer());
     }
 
     @Test

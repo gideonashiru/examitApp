@@ -7,6 +7,7 @@ public class FlashCard {
 
     private String question;
     private String answer;
+    private int cardID;
 
 
     public FlashCard(String question, String answer) {
@@ -14,8 +15,12 @@ public class FlashCard {
         this.answer = answer;
     }
 
+    public FlashCard(String question, String answer, int id) {
+        this.question = question;
+        this.answer = answer;
+        this.cardID = id;
+    }
 
-    // getters
     public String getQuestion() {
         return question;
     }
@@ -23,21 +28,12 @@ public class FlashCard {
     public String getAnswer() {
         return answer;
     }
+    public int getCardID(){return cardID;}
 
-    // setters
-    public void EditQuestion(String question, String answer) {
-        this.question = question;
-        this.answer = answer;
-    }
+    public void setQuestion(String question) {  this.question = question;   }
 
     public void setAnswer(String answer) {
         this.answer = answer;
     }
-
-    @NonNull
-    public String toString() {
-        return "Flashcard [question= " + question + ", answer = " + answer + "]";
-    }
-
 
 }

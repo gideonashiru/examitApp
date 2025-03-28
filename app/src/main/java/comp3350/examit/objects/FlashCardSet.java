@@ -1,12 +1,8 @@
-package comp3350.examit.business;
+package comp3350.examit.objects;
 
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one
@@ -16,28 +12,36 @@ public class FlashCardSet extends StudyMaterial {
 
     private final List<FlashCard> flashCardDeck;
     private String deckName;
-    private static int deckNumber = 1;
+    private int cardID;
 
-
-    public FlashCardSet(String name) {
-
+    public FlashCardSet(String deckName, String owner) {
         //force users to name deck
         super();
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
-        this.deckNumber = deckNumber;
-        deckNumber++;
-    }
-    public FlashCardSet(String SID ,String Username ,int type ,String name) {
+        this.deckName = deckName;
+        this.setOwner(owner);
 
+        this.cardID = -1;
+        setSuperVariables();
+    }
+
+    public FlashCardSet(String SID ,String owner ,int type ,String deckName) {
         //force users to name deck
-        super(SID,Username,name,type);
+        super(SID,owner,deckName,type);
         this.flashCardDeck = new ArrayList<>();
-        this.deckName = name;
-        this.deckNumber = deckNumber;
-        deckNumber++;
+        this.deckName = deckName;
+        this.cardID = -1;
+        setSuperVariables();
+    }
+    private void setSuperVariables(){
+        this.setTitle(this.deckName);
+        this.setType(1);
     }
 
+    public int incrementCardID(){
+        this.cardID++;
+        return this.cardID;
+    }
     public void addFlashcard(FlashCard flashcard) {
         this.flashCardDeck.add(flashcard);
     }
@@ -54,8 +58,12 @@ public class FlashCardSet extends StudyMaterial {
         this.deckName = name;
     }
 
-    public List<FlashCard> getFlashCardsSets() {
-        return Collections.unmodifiableList(this.flashCardDeck);
+    public List<FlashCard> getflashCards() {
+        return this.flashCardDeck;
+    }
+
+    public void updateCardID (int id){
+        this.cardID = id;
     }
 
 

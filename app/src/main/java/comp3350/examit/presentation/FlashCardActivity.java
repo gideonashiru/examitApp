@@ -1,8 +1,5 @@
 package comp3350.examit.presentation;
 
-import static comp3350.examit.R.id.viewFlipper;
-
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -16,29 +13,30 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ViewFlipper;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.business.FlashCardManager;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.persistence.FlashCardPersistence;
 
 
-public class FlashCardActivity extends Activity {
+public class FlashCardActivity extends AppCompatActivity {
 
     private List<FlashCardSet> listOfCardSets;
-    private FlashCardPersistence flashcards;
     private ArrayAdapter<FlashCardSet> flashCardSetArrayAdapter;
-    private Button createFlashcard, viewCardSet, deleteCardSet, btndeleteFlashcard, btnEditFlashcard,btndeckName ;
-    private ViewFlipper flipview;
+    private Button btndeleteFlashcard, btnEditFlashcard, btndeckName;
     private LinearLayout homeLayout, viewCardLayout;
     private ArrayAdapter<FlashCard> cardSetAdapter;
+    private FlashCardManager flashCardManager;
+    private ListView flashcardsListview, cardSetsListView;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +44,9 @@ public class FlashCardActivity extends Activity {
         setContentView(R.layout.activity_flashcard_home);
 
         //gets user flashcards
-        flashcards = Services.getFlashCardPersistence();
+        flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
+        listOfCardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
-        flipview = findViewById(viewFlipper);
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
 
@@ -57,21 +55,20 @@ public class FlashCardActivity extends Activity {
         viewCardLayout.setVisibility(View.GONE);
 
         //Initialize elements
-        createFlashcard = findViewById(R.id.btnCreateFlashcard);
-        viewCardSet = findViewById(R.id.btnViewFlashcard);
-        deleteCardSet = findViewById(R.id.deleteSet);
+        Button createFlashcard = findViewById(R.id.btnCreateFlashcard);
+        Button viewCardSet = findViewById(R.id.btnViewFlashcard);
+        Button deleteCardSet = findViewById(R.id.deleteSet);
         btndeleteFlashcard = findViewById(R.id.deleteCard);
         btnEditFlashcard = findViewById(R.id.editCard);
 
         try {
-            listOfCardSets = flashcards.getFlashCardsSets();
+
             flashCardSetArrayAdapter = new ArrayAdapter<FlashCardSet>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCardSets) {
                 @NonNull
                 @Override
                 public View getView(int position, View convertView, @NonNull ViewGroup parent) {
                     View view = super.getView(position, convertView, parent);
 
-                    //fc = flashcard
                     TextView fcSetName = (TextView) view.findViewById(android.R.id.text1);
                     fcSetName.setText(listOfCardSets.get(position).getDeckName());
 
@@ -80,14 +77,14 @@ public class FlashCardActivity extends Activity {
 
             };
 
-            final ListView listView = (ListView) findViewById(R.id.listflashcardsets);
-            listView.setAdapter(flashCardSetArrayAdapter);
-            listView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+            cardSetsListView = (ListView) findViewById(R.id.listflashcardsets);
+            cardSetsListView.setAdapter(flashCardSetArrayAdapter);
+            cardSetsListView.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
             AtomicReference<FlashCardSet> cardSet = new AtomicReference<>();
 
             //User chooses a flashcard set they want to either add to or look at it's contents
-            listView.setOnItemClickListener((parent, view, position, id) -> {
+            cardSetsListView.setOnItemClickListener((parent, view, position, id) -> {
 
                 cardSet.set(listOfCardSets.get(position));
                 Toast.makeText(this, "Selected: " + cardSet.get().getDeckName(), Toast.LENGTH_SHORT).show();
@@ -105,16 +102,12 @@ public class FlashCardActivity extends Activity {
         }
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        listOfCardSets = flashcards.getFlashCardsSets();
-        flashCardSetArrayAdapter.notifyDataSetChanged();
-    }
 
     public void createFlashCard() {
+
         Intent intent = new Intent(this, CreateFlashCardActivity.class);
         startActivity(intent);
+        //finish();
     }
 
     public void deleteCardSet(FlashCardSet cardSet) {
@@ -123,12 +116,11 @@ public class FlashCardActivity extends Activity {
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Are you sure you want to delete '" + cardSet.getDeckName() + "' flashcard set?");
-
             builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
-                    flashcards.removeCardSet(cardSet);
-                    listOfCardSets = flashcards.getFlashCardsSets();
+
+                    flashCardManager.deleteFlashCardSet(listOfCardSets, cardSet);
                     flashCardSetArrayAdapter.notifyDataSetChanged();
                 }
             });
@@ -153,7 +145,7 @@ public class FlashCardActivity extends Activity {
             homeLayout.setVisibility(View.GONE);
             viewCardLayout.setVisibility(View.VISIBLE);
 
-            List<FlashCard> listOfCards = cardSet.getFlashCardsSets();
+            List<FlashCard> listOfCards = cardSet.getflashCards();
 
             //displays the name of the cardSet
             btndeckName = findViewById(R.id.cardTitle);
@@ -161,7 +153,6 @@ public class FlashCardActivity extends Activity {
             btndeckName.setOnClickListener(view -> changeDeckName(cardSet));
 
             //displays the cards contents in  cardSet in a list
-//            cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_activated_1, android.R.id.text1, listOfCards) {
             cardSetAdapter = new ArrayAdapter<FlashCard>(this, android.R.layout.simple_list_item_single_choice, android.R.id.text1, listOfCards) {
 
                 @NonNull
@@ -177,7 +168,7 @@ public class FlashCardActivity extends Activity {
                 }
             };
 
-            ListView flashcardsListview = findViewById(R.id.flashcards);
+            flashcardsListview = findViewById(R.id.flashcards);
             flashcardsListview.setAdapter(cardSetAdapter);
             flashcardsListview.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
 
@@ -217,12 +208,12 @@ public class FlashCardActivity extends Activity {
             builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
+
                     if (!deckName.getText().toString().isEmpty()) {
-                        cardSet.editDeckName(deckName.getText().toString());
-//                        viewFlashcards();
+
+                        flashCardManager.renameDeck(cardSet, deckName.getText().toString());
                         btndeckName.setText(cardSet.getDeckName());
-                        cardSetAdapter.notifyDataSetChanged();
-                        flashCardSetArrayAdapter.notifyDataSetChanged();
+
                     }
                 }
             });
@@ -237,7 +228,6 @@ public class FlashCardActivity extends Activity {
         }
 
     }
-
 
     public void editFlashcard(FlashCard card, FlashCardSet cardSet) {
         if (card != null) {
@@ -272,7 +262,7 @@ public class FlashCardActivity extends Activity {
                     if (!inputAnswer.getText().toString().isEmpty() && !inputQuestion.getText().toString().isEmpty()) {
 
                         // Edit the card with new inputs
-                        card.EditQuestion(inputQuestion.getText().toString(), inputAnswer.getText().toString());
+                        flashCardManager.editFlashCard(cardSet, card, inputQuestion.getText().toString(), inputAnswer.getText().toString());
 
                         // Notify the adapter of data change
                         cardSetAdapter.notifyDataSetChanged();
@@ -301,7 +291,7 @@ public class FlashCardActivity extends Activity {
 
     public void deleteFlashcard(FlashCard card, FlashCardSet cardSet) {
 
-        if (card != null) {
+        if (cardSet != null && card != null) {
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle("Are you sure you want to delete this card?");
@@ -309,7 +299,8 @@ public class FlashCardActivity extends Activity {
             builder.setPositiveButton("OK", new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialog, int which) {
-                    cardSet.removeFlashcard(card);
+
+                    flashCardManager.deleteFlashCard(cardSet, card);
                     cardSetAdapter.notifyDataSetChanged();
                 }
             });
@@ -326,15 +317,39 @@ public class FlashCardActivity extends Activity {
         }
     }
 
+
     @Override
     public void onBackPressed() {
 
         if (viewCardLayout.getVisibility() == View.VISIBLE) {
+            flashCardSetArrayAdapter.notifyDataSetChanged();
             homeLayout.setVisibility(View.VISIBLE);
             viewCardLayout.setVisibility(View.GONE);
+
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onResume() {
+
+        if (flashcardsListview != null) {
+            flashcardsListview.clearChoices();
+            flashcardsListview.requestLayout();
+        }
+
+        if(cardSetsListView != null) {
+            cardSetsListView.clearChoices();
+            cardSetsListView.requestLayout();
+        }
+
+        listOfCardSets.clear();
+        listOfCardSets.addAll(flashCardManager.getFlashCardSets( Services.getCurrentUser().getUserId() ));
+        flashCardSetArrayAdapter.notifyDataSetChanged();
+        super.onResume();
+
+
     }
 
 
