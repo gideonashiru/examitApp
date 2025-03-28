@@ -5,7 +5,7 @@
 - Make sure you sync the gradle before running
 - Press the app button, to run the application
 - To run Tests, We have three Suites
-- AllUnitTest: to run unit tests
+- AllUnitTests: to run unit tests
 - AllIntegrationTests: to run Integration Tests
 - AllAcceptenceTests: to run all the system Tests
 
