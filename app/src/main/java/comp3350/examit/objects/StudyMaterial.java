@@ -117,6 +117,11 @@ public class StudyMaterial {
         return successCount;
     }
 
+    // Remove ALL tags
+    public void removeAllTags() {
+        tags.clear();
+    }
+
     // Replace current tags with a new list of Tag objects
     public int modifyTags(List<Tag> newTags) {
         tags = new ArrayList<>(newTags);

@@ -13,6 +13,7 @@ public class User {
     // XP system fields
     protected int experiencePoints;
     protected int level;
+    protected double rating;    // User rating (0.0 - 5.0)
 
     // Constructor for new users (auto-generates the ID)
     public User(String username, String email, String password) {
@@ -23,6 +24,7 @@ public class User {
         this.studyMaterials = new ArrayList<>();
         this.experiencePoints = 0;
         this.level = 1;
+        this.rating = 0.0;
     }
 
     // Constructor for existing users (ID provided)
@@ -34,6 +36,7 @@ public class User {
         this.studyMaterials = new ArrayList<>();
         this.experiencePoints = 0;
         this.level = 1;
+        this.rating = 0.0;
     }
 
     // Getters and setters
@@ -136,5 +139,21 @@ public class User {
     public int getXpProgressPercent() {
         int xpNeeded = getXpForNextLevel();
         return (experiencePoints * 100) / xpNeeded;
+    }
+
+    // Rating getter and setter
+    public double getRating() {
+        return rating;
+    }
+    
+    public void setRating(double rating) {
+        // Ensure rating is between 0 and 5
+        if (rating < 0) {
+            this.rating = 0.0;
+        } else if (rating > 5.0) {
+            this.rating = 5.0;
+        } else {
+            this.rating = rating;
+        }
     }
 }

@@ -16,14 +16,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyGuide;
+import comp3350.examit.objects.Tag;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.TagPersistence;
+import comp3350.examit.utilities.SMAccess;
 import io.noties.markwon.Markwon;
+
+import java.util.List;
 
 public class ViewStudyGuideActivity extends AppCompatActivity {
 
     private TextView titleView;
     private TextView contentView;
+    private TextView tagsView;
     private Button editButton;
     private Button deleteButton;
     private StudyGuidePersistence studyGuidePersistence;
@@ -34,6 +40,7 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
     private boolean isEditMode = false;
     private EditText titleEdit;
     private EditText contentEdit;
+    private EditText tagsEdit;
     private CheckBox previewCheck;
     private TextView previewText;
     private Button saveButton;
@@ -56,12 +63,14 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         editLayout = findViewById(R.id.editLayout);
         titleView = findViewById(R.id.textTitle);
         contentView = findViewById(R.id.textContent);
+        tagsView = findViewById(R.id.textTags);
         editButton = findViewById(R.id.buttonEdit);
         deleteButton = findViewById(R.id.buttonDelete);
         
         // Edit mode views
         titleEdit = findViewById(R.id.editTitle);
         contentEdit = findViewById(R.id.editContent);
+        tagsEdit = findViewById(R.id.editTags);
         previewCheck = findViewById(R.id.checkPreview);
         previewText = findViewById(R.id.textPreview);
         saveButton = findViewById(R.id.buttonSave);
@@ -82,7 +91,7 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         editButton.setOnClickListener(v -> {
             if (currentGuide != null) {
                 // Only allow editing if the current user is the owner
-                if (currentGuide.getOwner().equals(currentUser.getUsername())) {
+                if (currentGuide.getOwner().equals(currentUser.getUserId())) {
                     switchToEditMode();
                 } else {
                     Toast.makeText(this, "You can only edit your own study guides", Toast.LENGTH_SHORT).show();
@@ -93,7 +102,7 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         // Set up delete button
         deleteButton.setOnClickListener(v -> {
             if (currentGuide != null) {
-                if (currentGuide.getOwner().equals(currentUser.getUsername())) {
+                if (currentGuide.getOwner().equals(currentUser.getUserId())) {
                     confirmAndDelete();
                 } else {
                     Toast.makeText(this, "You can only delete your own study guides", Toast.LENGTH_SHORT).show();
@@ -153,6 +162,22 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         // Display the study guide content with markdown formatting
         titleView.setText(currentGuide.getTitle());
         markwon.setMarkdown(contentView, currentGuide.getContent());
+        
+        // Add tags display
+        List<Tag> tags = currentGuide.getTags();
+        if (tags != null && !tags.isEmpty()) {
+            StringBuilder tagsText = new StringBuilder();
+            for (Tag tag : tags) {
+                if (tagsText.length() > 0) {
+                    tagsText.append(", ");
+                }
+                tagsText.append(tag.getTag());
+            }
+            tagsView.setText(tagsText.toString());
+            tagsView.setVisibility(View.VISIBLE);
+        } else {
+            tagsView.setVisibility(View.GONE);
+        }
     }
 
     private void switchToEditMode() {
@@ -163,6 +188,9 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         // Pre-fill the edit fields
         titleEdit.setText(currentGuide.getTitle());
         contentEdit.setText(currentGuide.getContent());
+        
+        // Pre-fill the tags field
+        tagsEdit.setText(SMAccess.tagInOne(currentGuide));
         
         // Default to edit mode (not preview)
         previewCheck.setChecked(false);
@@ -178,6 +206,7 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
     private void saveChanges() {
         String title = titleEdit.getText().toString().trim();
         String content = contentEdit.getText().toString();
+        String tags = tagsEdit.getText().toString().trim();
         
         // Validation
         if (title.isEmpty()) {
@@ -193,6 +222,21 @@ public class ViewStudyGuideActivity extends AppCompatActivity {
         // Create updated study guide
         StudyGuide updatedGuide = new StudyGuide(title, currentGuide.getOwner(), content);
         updatedGuide.setID(currentGuide.getID());
+        
+        // Update tags
+        try {
+            SMAccess.removeAllTags(currentGuide);
+            if(!tags.isEmpty()) {
+                SMAccess.addTags(updatedGuide, tags);
+
+                TagPersistence tagDB = Services.getTagPersistence();
+                for(Tag tag : updatedGuide.getTags()) {
+                    tagDB.insertTag(tag);
+                }
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, "Error updating tags: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
         
         try {
             // Update using persistence layer

@@ -13,11 +13,11 @@ import comp3350.examit.objects.Mocktest;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.MocktestPersistence;
 import comp3350.examit.utilities.SMAccess;
+import comp3350.examit.utilities.UserXPManager;
 
 public class MockTestManager {
     private final MocktestPersistence mocktestPersistence;
     private int questionId = 0;
-
 
     public MockTestManager(Context context, MocktestPersistence mp) {
         this.mocktestPersistence = mp;//can change this from db to stub
@@ -25,6 +25,10 @@ public class MockTestManager {
 
     public void addMocktest(Mocktest test){
         mocktestPersistence.insertMockTest(test);
+        
+        // Award XP for creating the mock test using the centralized manager
+        UserXPManager.awardXPForCreatingMaterial(test);
+        
         questionId = 0;
     }
     public List<Mocktest> getCurrentUserMocktests(String currUserID) {
