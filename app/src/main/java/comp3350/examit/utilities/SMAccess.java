@@ -11,21 +11,15 @@ import comp3350.examit.persistence.TagPersistence;
 public class SMAccess {
 
     public static int addTags(StudyMaterial sm, String tagString){
-        int count = 0;
+
         List<Tag> listOfTags = new ArrayList<Tag>();
         List<String> listOfTagStrings = List.of(tagString.split(","));
         for(String oneString: listOfTagStrings) {
-            if(!oneString.isEmpty()){
-                //Tag newTag = new Tag(sm.getID(), oneString);
-                System.out.println(sm.getID());
-                System.out.println(tagString);
-                sm.addTagByPro(sm.getID(), tagString);
-                count++;
-            }
+            Tag newTag = new Tag(sm.getID(), oneString);
+            listOfTags.add(newTag);
         }
 
-
-        return count;
+        return sm.addTags(listOfTags);
     }
 
 
