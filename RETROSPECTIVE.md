@@ -1,6 +1,5 @@
 # Retrospective: Examit - Iteration 3
 
-## Discuss a part of your project that has not been as successful as you would have liked, and how it can be improved in this iteration. Determine concrete (and realistic) ways of improvement, and decide how its success will be evaluated at the end of the iteration (measurable and objective).
 One part of the project that hasn’t been as successful as we would have liked is the integration of HSQLDB. During the previous iteration, we encountered numerous issues with the database that severely hindered our progress. The most frequent problems included insertion failures, casting violations, and occasional stability issues that resulted in unexpected crashes or failures. These errors were especially frustrating since we had intended to use the database to support key features, and its unreliability prevented us from moving forward with crucial development tasks. The integration of HSQLDB was supposed to enable us to proceed with writing integration tests and further develop the application. However, due to the recurring instability, we were unable to fully implement and test the database interactions, which significantly delayed the entire process.
 
 Our primary expectation for this iteration was to stabilize the HSQLDB so we could continue with other aspects of the project, such as writing the necessary integration tests. Without a working database, our ability to validate and test the core functionality of the application was compromised, affecting the development timeline and overall progress. We had hoped to resolve these issues and begin testing the application’s features with a stable database setup, but the unpredictability of HSQLDB prevented us from making meaningful progress. As a result, we decided to shift our focus to resolving the database instability before proceeding further.
@@ -19,5 +18,4 @@ Here’s a chart showing the project velocity from the last two iterations:
 ![Velocity Chart](velocity_chart.png)
 
 
-## Conclusion
 
