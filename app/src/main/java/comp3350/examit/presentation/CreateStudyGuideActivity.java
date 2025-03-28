@@ -115,7 +115,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         }
         
         // Create a new StudyGuide object
-        StudyGuide studyGuide = new StudyGuide(title, currentUser.getUsername(), content);
+        StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId() , content);
         
         try {
             // Save to database using persistence layer

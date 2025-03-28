@@ -16,7 +16,7 @@
     <string name="warning">Warning</string>
     <string name="sign_up">Sign Up</string>
     <string name="login">Login</string>
-    <string name="flashcards">flashcards</string>
+    <string name="flashcards">Flashcards</string>
     <string name="mock_tests">Mock tests</string>
     <string name="study_guides">study guides</string>
     <string name="examit">Examit</string>
@@ -44,5 +44,5 @@
     <string name="test_name">test name</string>
     <string name="click_on_each_individual_question_and_input_your_answer">Click on each individual question and input your answer:</string>
     <string name="submit_test">Submit Test</string>
-    <string name="all_studymaterials">All StudyMaterials</string>
+    <string name="all_studymaterials">All Study Materials</string>
 </resources>
