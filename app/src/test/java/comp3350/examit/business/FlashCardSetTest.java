@@ -8,6 +8,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.FlashCardSet;
 
 public class FlashCardSetTest {
     private FlashCardSet flashCardSet;

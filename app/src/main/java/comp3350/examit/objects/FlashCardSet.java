@@ -1,12 +1,8 @@
-package comp3350.examit.business;
+package comp3350.examit.objects;
 
 
 import java.util.ArrayList;
 import java.util.List;
-
-
-import comp3350.examit.objects.FlashCard;
-import comp3350.examit.objects.StudyMaterial;
 
 // This class represents a whole set of flashcards, when a flashcard is created,
 // the user can add it to an existing set or create a new one

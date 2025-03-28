@@ -1,9 +1,9 @@
-package comp3350.examit;
+package comp3350.examit.systemTests;
 
 
 
+import comp3350.examit.R;
 import static androidx.test.espresso.Espresso.closeSoftKeyboard;
-import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;

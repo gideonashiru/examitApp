@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import comp3350.examit.R;
 import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.FlashCard;
 
 

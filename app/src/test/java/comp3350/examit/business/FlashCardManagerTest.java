@@ -4,7 +4,6 @@ import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
 import android.content.Context;
-import android.widget.Toast;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -15,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import comp3350.examit.objects.FlashCard;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.persistence.FlashCardPersistence;
 
 public class FlashCardManagerTest {

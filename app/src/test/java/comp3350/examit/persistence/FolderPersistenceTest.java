@@ -6,21 +6,12 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import comp3350.examit.application.Services;
-import comp3350.examit.business.FlashCardSet;
-import comp3350.examit.business.FolderMaterialDisplay;
-import comp3350.examit.business.MakeFolderByTags;
-import comp3350.examit.business.UserStudyMaterialTotalTags;
 import comp3350.examit.objects.FlashCard;
 import comp3350.examit.objects.Folder;
-import comp3350.examit.objects.Mocktest;
-import comp3350.examit.objects.StudyGuide;
-import comp3350.examit.objects.StudyMaterial;
 //import comp3350.examit.objects.TestQuestion;
 import comp3350.examit.objects.User;
-import comp3350.examit.persistence.stubs.StudyGuidePersistenceStub;
 
 public class FolderPersistenceTest {
 

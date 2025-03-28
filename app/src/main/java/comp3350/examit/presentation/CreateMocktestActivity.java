@@ -19,7 +19,7 @@ import comp3350.examit.application.Services;
 import comp3350.examit.business.FlashCardManager;
 import comp3350.examit.business.MockTestManager;
 import comp3350.examit.objects.FlashCard;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.objects.Mocktest;
 
 public class CreateMocktestActivity extends AppCompatActivity {

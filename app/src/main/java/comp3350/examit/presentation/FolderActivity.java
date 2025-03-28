@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import comp3350.examit.R;
 //logic
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.business.FolderMaterialDisplay;
 import comp3350.examit.business.MakeFolderByTags;
 import comp3350.examit.business.UserStudyMaterialTotalTags;

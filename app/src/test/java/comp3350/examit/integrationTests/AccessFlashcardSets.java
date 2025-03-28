@@ -1,7 +1,7 @@
 package comp3350.examit.integrationTests;
 
 import comp3350.examit.business.FlashCardManager;
-import comp3350.examit.business.FlashCardSet;
+import comp3350.examit.objects.FlashCardSet;
 import comp3350.examit.persistence.hsqldb.FlashCardPersistenceHSQLDB;
 import comp3350.examit.persistence.hsqldb.PersistenceException;
 import comp3350.examit.utils.TestUtils;
