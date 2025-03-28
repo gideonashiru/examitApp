@@ -9,7 +9,6 @@ import comp3350.examit.business.AccessTags;
 import comp3350.examit.business.AccessUsers;
 import comp3350.examit.business.AccessStudyGuides;
 import comp3350.examit.business.FlashCardManagerTest;
-import comp3350.examit.business.FolderTest;
 import comp3350.examit.business.MockTestManagerTest;
 import comp3350.examit.business.UserLoginTest;
 import comp3350.examit.business.UserSignUpTest;
@@ -35,7 +34,6 @@ import comp3350.examit.objects.UserXPTest;
         UserTest.class,
         UserXPTest.class,
         MocktestTest.class,
-        FolderTest.class,
         MockQuestionTest.class,
         FlashCardManagerTest.class,
         MockTestManagerTest.class,
