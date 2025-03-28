@@ -5,7 +5,6 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 
-import comp3350.examit.objects.Student;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
@@ -17,7 +16,7 @@ public class FolderTest {
     @Test
     public void testConstructor() {
         // 1. Create a User
-        User user1 = new Student("Tom", "x@gmail.com", PasswordManager.hashPassword("password123"));
+        User user1 = new User("Tom", "x@gmail.com", PasswordManager.hashPassword("password123"));
 
         // 2. Create StudyMaterial #1 (a StudyGuide) with ID = "Incompleteness"
         // Now using the new constructor: (id, owner, title, content)
