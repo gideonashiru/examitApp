@@ -99,11 +99,7 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                 }
             }
 
-            //INSERT TAG INTO STUDY MATERIALS
-            TagPersistence tagDB = Services.getTagPersistence();
-            for(Tag tag : guide.getTags()) {
-                tagDB.insertTag(tag);
-            }
+
 
             // Step 2: Insert into studyGuides table.
             String sqlGuide = "INSERT INTO studyGuides (materialId, title, content) VALUES (?, ?, ?)";
@@ -117,7 +113,15 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                     throw new PersistenceException("Failed to insert StudyGuide details", null);
                 }
             }
+
+
             conn.commit();
+
+            //INSERT TAG INTO STUDY MATERIALS
+            TagPersistence tagDB = Services.getTagPersistence();
+            for(Tag tag : guide.getTags()) {
+                tagDB.insertTag(tag);
+            }
             return guide;
         } catch (SQLException e) {
             if (conn != null) {
