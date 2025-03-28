@@ -15,7 +15,7 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
     }
 
     // Retrieves a connection to the HSQLDB database.
-    private Connection connection() {
+    public Connection connection() {
         try {
             return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {

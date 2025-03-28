@@ -26,9 +26,4 @@ public class StudyGuide extends StudyMaterial {
     public void setContent(String content) {
         this.content = content;
     }
-
-    public void renderContent(@NonNull Context context, @NonNull TextView textView) {
-        final Markwon markwon = Markwon.create(context);
-        markwon.setMarkdown(textView, content);
-    }
 }

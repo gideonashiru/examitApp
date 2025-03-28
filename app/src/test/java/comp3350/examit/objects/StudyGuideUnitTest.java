@@ -17,15 +17,7 @@ public class StudyGuideUnitTest {
     private final String testTitle = "Test Title";
     private final String testOwner = "test_owner";
     private final String testContent = "# Test Content\n\nThis is a test.";
-    
-    @Mock
-    private Context mockContext;
-    
-    @Mock
-    private TextView mockTextView;
-    
-    @Mock
-    private Markwon mockMarkwon;
+
     
     @Before
     public void setUp() {
