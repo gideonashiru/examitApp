@@ -55,6 +55,7 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
 
                     stmt2.setString(1, setId); // Set the testId parameter
 
+                    int cardID = 0;
                     try (ResultSet rs2 = stmt2.executeQuery()) { // Execute the query and retrieve results
                         while (rs2.next()) {
 
@@ -63,8 +64,10 @@ public class FlashCardPersistenceHSQLDB implements FlashCardPersistence {
                             String answer = rs2.getString("answer"); // Example column
 
                             FlashCard card = new FlashCard(question, answer, flashcardID);
+                            cardID ++;
                             set.addFlashcard(card);
                         }
+                        set.updateCardID(cardID);
                     }
                 }
                 cardSetsList.add(set);

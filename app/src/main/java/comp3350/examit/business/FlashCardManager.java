@@ -77,8 +77,6 @@ public class FlashCardManager {
             result = true;
         }
 
-
-
         return result;
     }
 

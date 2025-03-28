@@ -43,9 +43,7 @@ public class FlashCardAcceptanceTest {
 
     @Before
     public void setup() throws IOException {
-
         this.tempDB = TestUtils.copyDB(); // Copy test DB
-
         try {
             // Create a temporary database for testing
             this.tempDB = TestUtils.copyDB();

@@ -77,7 +77,7 @@ public class AccessFlashcardSets {
         tempManager.createFlashcardSet(sets,"testSetName","", currentUser );
         //uses flashcardDB.insertCardSet(cardSet); in above call
 
-         addSet = manager.isSetNameValid("testSetName",currentUser);
+        addSet = manager.isSetNameValid("testSetName",currentUser);
         assertFalse("Should not be able to add test with same name again",addSet);
 
         boolean addCard = tempManager.saveFlashcard("Q1","A1", 0, sets);
