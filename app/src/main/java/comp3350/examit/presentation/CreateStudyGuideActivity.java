@@ -24,12 +24,15 @@ import comp3350.examit.objects.FlashCard;
 import comp3350.examit.persistence.FlashCardPersistence;
 import comp3350.examit.objects.StudyGuide;
 import comp3350.examit.persistence.StudyGuidePersistence;
+import comp3350.examit.persistence.TagPersistence;
 import comp3350.examit.application.Services;
+import comp3350.examit.utilities.SMAccess;
 
 public class CreateStudyGuideActivity extends AppCompatActivity {
 
     private EditText contentEdit;
     private EditText titleEdit;
+    private EditText tagsEdit;
     private TextView previewText;
     private CheckBox previewCheck;
     private Button saveButton;
@@ -37,6 +40,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private Markwon markwon;
     private FlashCardPersistence flashcardPersistence;
     private StudyGuidePersistence studyGuidePersistence;
+    private TagPersistence tagPersistence;
 
 
     @Override
@@ -46,6 +50,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
 
         contentEdit = findViewById(R.id.editContent);
         titleEdit = findViewById(R.id.editTitle);
+        tagsEdit = findViewById(R.id.editTags);
         previewText = findViewById(R.id.textPreview);
         previewCheck = findViewById(R.id.checkPreview);
         saveButton = findViewById(R.id.buttonSave);
@@ -55,6 +60,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         // Initialize persistence layers
         flashcardPersistence = Services.getFlashCardDBPersistence();
         studyGuidePersistence = Services.getStudyGuidePersistence();
+        tagPersistence = Services.getTagPersistence();
 
         contentEdit.addTextChangedListener(new TextWatcher() {
             @Override
@@ -100,6 +106,7 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
     private void save() {
         String title = titleEdit.getText().toString().trim();
         String content = contentEdit.getText().toString();
+        String tags = tagsEdit.getText().toString().trim();
         
         // Validation
         if (title.isEmpty()) {
@@ -113,11 +120,16 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
         }
         
         // Create a new StudyGuide object
-        StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId() , content);
+        StudyGuide studyGuide = new StudyGuide(title, Services.getCurrentUser().getUserId(), content);
         
         try {
             // Save to database using persistence layer
             StudyGuide savedGuide = studyGuidePersistence.insertStudyGuide(studyGuide);
+            
+            if (savedGuide != null && !tags.isEmpty()) {
+                // Add tags using SMAccess utility
+                SMAccess.addTags(savedGuide, tags);
+            }
             
             if (savedGuide != null) {
                 Toast.makeText(this, "Study guide saved successfully!", Toast.LENGTH_SHORT).show();
@@ -182,5 +194,4 @@ public class CreateStudyGuideActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Flashcard set inserted", Toast.LENGTH_SHORT).show();
     }
-
 }

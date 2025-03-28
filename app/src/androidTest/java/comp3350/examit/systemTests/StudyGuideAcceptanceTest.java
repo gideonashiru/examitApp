@@ -59,20 +59,13 @@ public class StudyGuideAcceptanceTest {
     }
 
     @Test
-    public void testStudyGuide(){
+    public void testStudyGuide() {
         loginToSystem();
         createStudyGuide();
-        pressBack();
         signOut();
     }
 
-    private void createStudyGuide(){
-
-        try {
-            Thread.sleep(2500);
-        }catch (InterruptedException e){
-            e.printStackTrace(); }
-
+    private void createStudyGuide() {
         onView(withId(R.id.buttonStudyGuides)).perform(click());
 
         ViewInteraction inputTitle = Espresso.onView(ViewMatchers.withHint("Study Guide Title"));
@@ -88,13 +81,20 @@ public class StudyGuideAcceptanceTest {
         onView(withId(R.id.checkPreview)).perform(click());
         onView(withId(R.id.buttonSave)).perform(click());
     }
-    private void loginToSystem() {
 
+    private void loginToSystem() {
         onView(withId(R.id.buttonLogin)).perform(click());
         onView(withId(R.id.editTextEmail)).perform(typeText("alice@example.com"));
         onView(withId(R.id.editTextPassword)).perform(typeText("hashedPwd1"));
         closeSoftKeyboard();
         onView(withId(R.id.buttonLogin)).perform(click());
+
+        // Add a delay to allow for transition and loading
+        try {
+            Thread.sleep(2500); // 2.5-second delay
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
         //Leads to HomeActivity
     }

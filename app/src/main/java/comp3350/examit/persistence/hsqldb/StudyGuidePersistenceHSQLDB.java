@@ -19,7 +19,7 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
     }
 
     // Retrieves a connection to the HSQLDB database.
-    private Connection connection() {
+    public Connection connection() {
         try {
             return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
         } catch (SQLException e) {
@@ -42,7 +42,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                     String title = rs.getString("title");
                     String content = rs.getString("content");
                     String owner = rs.getString("owner");
-                    // Assume the StudyGuide constructor: StudyGuide(String id, String owner, String title, String content)
                     guide = new StudyGuide(materialId, owner, title, content);
                 }
             }
