@@ -1,24 +1,27 @@
-# Retrospective
+# Retrospective: Examit - Iteration 3
 
-# Team Iteration Review
-- This document consists of our group iteration Retrospective
+## What Went Well
+- Highlight the successes and improvements made during the previous iteration.
+- Mention any features completed, milestones achieved, or lessons learned.
 
-Overall, the group agreed that our communication and ability to work individually while still getting work done was consistent and solid during this iteration. We had chosen Discord as our primary form for communicating outside of classes, but that was also coupled with in-person meetings on campus where we tackled any issues together. Our team satisfaction is in a positive state, and so our approach to team communication will most likely not change too much from what we already have going on, with the exception of definitely having all of our members present during the **"generating user stories and dev tasks"** phase. In the previous iteration, we were always a member short during those meetings, and while it wasn't a huge problem, it just meant unanswered questions for those who weren’t there, and so we want to eliminate that during the next iteration.
+## What Didn't Go Well
+- **Area of Concern: [Describe the part of the project that hasn't been as successful]**
+    - Briefly describe the issue, what went wrong, and why it didn’t meet expectations.
+    - Example: "The implementation of the quiz functionality was delayed because we underestimated the complexity of integrating a timer and tracking user responses."
 
-## BitSpace Review
+## Plan for Improvement
+- **Action Plan for Improvement:**
+    - Define concrete and realistic steps to address the issue. 
+    - Example: "In the next iteration, we will prioritize better task breakdown and allocate time for testing, especially for the quiz functionality. We’ll also hold a team review meeting at the end of each sprint to ensure we’re on track."
+  
+- **How Success Will Be Measured:**
+    - Decide on clear, measurable, and objective metrics to evaluate success at the end of the iteration.
+    - Example: "The success of this action will be measured by the completion of the quiz feature with full functionality (timer, user responses) and its successful testing by the end of this iteration."
 
-- **Dixon:** I think the branch is good and organized, and merging went well. Throughout the coding part, understanding Android Studio was a challenge, but most of the problems were slow during the implementation. UI implementation will continue to be challenging, but I will definitely overcome it in the future.
-- **Gideon:** The hardest part to implement for me was the **FlashCard Activity class**. It was hard at first since I didn't understand how to represent what I wanted, for example, displaying the list of card decks, but now I have no problems with it. As for our group work, I didn't have any disagreements with the code style everyone used, and our architecture structure was well implemented. Our version control seemed messy since most of us are just getting used to Git and don't want to ruin everybody's code, but it can't be helped, and I think it'll get better in time.
-- **Rayan:** One of the challenging tasks for me was working with **activity and layout classes** in Android Studio. Since the platform was new to us, understanding how these classes function took some time. The layout syntax was initially confusing, and integrating pages into the **Android Manifest** was messy. After repeated use, these concepts became more familiar, and working with the UI, such as adding buttons and organizing elements, became more intuitive. Another significant challenge for our team was getting familiar with **Git and branching strategies**. Managing merges and pushes often led to conflicts, creating workflow difficulties. Despite these challenges, everyone adhered to coding standards, and our overall architecture was well-structured. With time and more hands-on experience, version control should become more manageable.
-- **Kunhao:** The hardest part was understanding **activities** and implementing one for myself. I didn't have experience with Android, and I had to read the code to understand how methods and objects interact with each other. I implemented **MaterialListActivity.java**, which is not included in the current release as it is not being used yet. The most difficult part was **ArrayAdapter**, which controls the display of content, as I did not know how the object works at all.
-- **Aydin:** The hardest part to implement was the **Study Guide Activity**. It was hard figuring out how to use XML files, and in the end, the code wasn’t fully complete for the milestone.
+## Velocity Chart
+Here’s a chart showing the project velocity from the last two iterations:
 
-## MeatSpace Review
+![Velocity Chart](./velocity_chart.png)
 
-- **Dixon:** I think next time we can make the definition and the design of some abstract features more clear so we can increase the efficiency of the implementation. Drawing a diagram would be a good approach. Other than that, we have good communication, both online and offline. If there is a problem, our team helps resolve it, and everyone in the team works well together.
-- **Gideon:** Our communication worked very well for this iteration. It’s good that we had constant meetings in person and on call and were able to leave every meeting with tasks to accomplish, so they were never wasted. But I hope that in the next iterations, everyone will be present when we create and assign user stories to individuals, so that any confusion can be immediately resolved. However, we also have **Discord** for communication, so it’s not that big a problem.
-- **Rayan:** Our communication throughout this iteration was solid. Having frequent in-person and virtual meetings helped us stay on track and ensured that every discussion had a purpose. Most of our meetings resulted in clear action tasks, which kept things moving smoothly. Other than that, we could improve participation when it comes to **creating and assigning user stories**. If everyone is present for that step, we can clear up any confusion right away rather than having to clarify things later. We also had the chance to communicate remotely and get things cleared up if there was any ambiguity regarding the code base. I would also say all members were helpful to each other when assistance was needed.
-- **Kunhao:** For group work, we were working on different branches and files, so we didn’t have to resolve conflicts in our code. I think our **Git strategy** is great, and we shall continue using it. Team communication was awesome and smooth, questions were asked and answered. As a result, we had nice coordination between branches, which made merging a lot easier.
-- **Aydin:** We were all able to work individually and keep our coding style consistent without much oversight. Although I do believe we will need to work more together, or at least update each other on certain interfaces as they're being implemented in the future.
-
-
+## Conclusion
+Summarize the team’s commitment to improving and how the discussed action points will help ensure better performance and outcomes for the next iteration.
