@@ -38,7 +38,6 @@ public class StudyGuidePersistenceHSQLDB implements StudyGuidePersistence {
                     String title = rs.getString("title");
                     String content = rs.getString("content");
                     String owner = rs.getString("owner");
-                    // Assume the StudyGuide constructor: StudyGuide(String id, String owner, String title, String content)
                     guide = new StudyGuide(materialId, owner, title, content);
                 }
             }
