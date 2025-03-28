@@ -69,7 +69,6 @@ public class FlashCardAcceptanceTest {
     public void testFlashcardFeatures() {
         loginToSystem();
         insertFlashcard();
-
         //go back to confirm its there
         pressBack();
         editFlashcard();
@@ -93,6 +92,12 @@ public class FlashCardAcceptanceTest {
 
 
     public void editFlashcard() {
+
+        try {
+            Thread.sleep(2500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         onView(withText("Sample Flashcard Set")).perform(click()); //opens the flashcard set
         onView(withId(R.id.btnViewFlashcard)).perform(click());
         // first click back and forth on the card then, edit the flashcard in the set
@@ -119,8 +124,15 @@ public class FlashCardAcceptanceTest {
 
     // Creates a flashcard set and Inserts a single flashcard into it
     private void insertFlashcard() {
+
+        try {
+            Thread.sleep(2500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         //Open flashcards section
-        onView(withId(R.id.btnOpenFlashcards)).perform(click());
+       // onView(withId(R.id.btnOpenFlashcards)).perform(click());
+        onView(withText("Flashcards")).perform(click());
 
         onView(withId(R.id.btnCreateFlashcard)).check(matches(isDisplayed())).perform(click());
 
