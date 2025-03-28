@@ -1,4 +1,4 @@
-package comp3350.examit.integrationTests;
+package comp3350.examit.business;
 
 import static org.junit.Assert.*;
 import org.junit.After;
@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import comp3350.examit.business.UserStudyMaterialTotalTags;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.Tag;
 import comp3350.examit.persistence.hsqldb.TagPersistenceHSQLDB;
