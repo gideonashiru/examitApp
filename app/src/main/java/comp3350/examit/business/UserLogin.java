@@ -13,28 +13,34 @@ public class UserLogin {
     }
 
     public String loginUser(String email, String password) {
+
+        String result = "";
         if (email.isEmpty() || password.isEmpty()) {
-            return "Email and password are required.";
+            result = "Email and password are required.";
         }
 
         if (!isValidEmail(email)) {
-            return "Invalid email format.";
+            result = "Invalid email format.";
         }
 
         User user = userDatabase.getUserByEmail(email);
+
         if (user == null) {
-            return "User not found.";
+            result = "User not found.";
         }
 
 
-        if (!PasswordManager.verifyPassword(password, user.getPassword())) {
-            return "Incorrect password.";
+        if (user != null && !PasswordManager.verifyPassword(password, user.getPassword())) {
+            result = "Incorrect password.";
         }
         
         // Set current user in both Services and UserSession
-        Services.setCurrentUser(user);
-        
-        return "Login successful! Welcome, " + user.getUsername() + ".";
+        if(user != null){
+            Services.setCurrentUser(user);
+            result = "Login successful! Welcome, " + user.getUsername() + ".";
+        }
+
+        return result;
     }
 
     private boolean isValidEmail(String email) {

@@ -58,19 +58,24 @@ public class FlashCardManager {
     }
 
     public boolean saveFlashcard(String question, String answer, int selectedPosition, List<FlashCardSet> flashcardSets) {
+
+        boolean result = false;
         if (question.isEmpty() || answer.isEmpty() || selectedPosition == -1) {
             showToast("Make sure the prompts are filled, also make sure you selected a set to add it to.");
-            return false;
+        }
+        else{
+            FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
+            FlashCard card = new FlashCard(question, answer, selectedSet.incrementCardID());
+            selectedSet.addFlashcard(card);
+
+            flashCardPersistence.insertFlashcard(card, selectedSet);
+            showToast("New flashcard added to " + selectedSet.getDeckName());
+            result = true;
         }
 
 
-        FlashCardSet selectedSet = flashcardSets.get(selectedPosition);
-        FlashCard card = new FlashCard(question, answer, selectedSet.incrementCardID());
-        selectedSet.addFlashcard(card);
 
-        flashCardPersistence.insertFlashcard(card, selectedSet);
-        showToast("New flashcard added to " + selectedSet.getDeckName());
-        return true;
+        return result;
     }
 
 
