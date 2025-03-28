@@ -33,12 +33,14 @@ public class AccessStudyGuides {
 
         try (Connection conn = mockStudyGuideDB.connection();
              PreparedStatement stmt = conn.prepareStatement(
-                     "INSERT INTO users VALUES(?, ?, ?, ?)"
+                     "INSERT INTO users VALUES(?, ?, ?, ?, ?, ?)"
              )) {
             stmt.setString(1, currentUser);
             stmt.setString(2, "test_user");
             stmt.setString(3, "test@example.com");
             stmt.setString(4, "password_hash");
+            stmt.setInt(5, 1);
+            stmt.setInt(6, 0);
 
             stmt.executeUpdate();
         } catch (SQLException e) {
