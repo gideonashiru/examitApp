@@ -168,7 +168,23 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `TagPersistence.java` → Interface for storing and retrieving tag information.
 - `UserPersistence.java` → Interface for user-related data storage and retrieval.
 
- 
+#### Stubs
+- `FlashCardPersistenceStub.java` → In-memory stub for flashcard data (used during testing).
+- `MocktestPersistenceStub.java` → Stub implementation of mocktest data storage.
+- `RatingPersistenceStub.java` → Stub for rating data used in test environments (inferred).
+- `StudyGuidePersistenceStub.java` → Temporary in-memory version of study guide storage.
+- `StudyMaterialPersistenceStub.java` → Stub for storing study materials without using a real database.
+- `UserPersistenceStub.java` → In-memory storage stub for user data
+
+#### HSQLDB
+- `FlashCardPersistenceHSQLDB.java` → HSQLDB implementation for storing and managing flashcards.
+- `MocktestPersistenceHSQLDB.java` → Manages persistence of mocktest data in HSQLDB.
+- `RatingPersistenceHSQLDB.java` → Connects to HSQLDB for saving and retrieving ratings.
+- `StudyGuidePersistenceHSQLDB.java` → Handles database operations for study guides using HSQLDB.
+- `StudyMaterialPersistenceHSQLDB.java` → Persists general study material records in HSQLDB.
+- `TagPersistenceHSQLDB.java` → HSQLDB class to manage tagging and tag retrieval.
+- `UserPersistenceHSQLDB.java` → Stores and fetches user-related data from HSQLDB.
+- `PersistenceException.java` → Handles exceptions related to persistence layer failures.
 
 ## Domain Specific Object (DSO)
 - `User` -> An abstract class which holds information and content related to the User
