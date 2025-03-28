@@ -10,7 +10,6 @@ public class User {
     private String email;
     private String password;    // Consider storing a hashed version.
     private List<StudyMaterial> studyMaterials;
-
     // XP system fields
     protected int experiencePoints;
     protected int level;
@@ -70,6 +69,22 @@ public class User {
     public void addStudyMaterial(StudyMaterial material) {
         if (material != null) {
             studyMaterials.add(material);
+            // Award XP for creating study material
+            addExperiencePoints(getXpRewardForStudyMaterial(material));
+        }
+    }
+
+    // Get XP reward based on study material type
+    private int getXpRewardForStudyMaterial(StudyMaterial material) {
+        switch(material.getType()) {
+            case 1: // Flashcard
+                return 5;
+            case 2: // Study guide
+                return 15;
+            case 3: // Mock test
+                return 20;
+            default:
+                return 0;
         }
     }
 
@@ -109,6 +124,7 @@ public class User {
             level++;
         }
     }
+
 
     // Calculate XP needed for next level
     public int getXpForNextLevel() {

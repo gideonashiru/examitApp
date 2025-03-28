@@ -18,9 +18,6 @@ public class UserXPSystemTest {
         // Test that a new user starts with correct initial XP values
         assertEquals(0, testUser.getExperiencePoints());
         assertEquals(1, testUser.getLevel());
-        assertEquals(0, testUser.getFlashcardsCreated());
-        assertEquals(0, testUser.getTestsCompleted());
-        assertEquals(0, testUser.getStudyGuidesCreated());
     }
     
     @Test
@@ -83,40 +80,19 @@ public class UserXPSystemTest {
     }
     
     @Test
-    public void testActivityXPRewards() {
-        // Test creating flashcards gives correct XP
-        testUser.incrementFlashcardsCreated();
+    public void testStudyMaterialXPRewards() {
+        // Create a study material and check XP awarded
+        StudyMaterial flashcard = new StudyMaterial("test-id", testUser.getUserId(), "Test Flashcard", 1);
+        testUser.addStudyMaterial(flashcard);
         assertEquals(5, testUser.getExperiencePoints());
-        assertEquals(1, testUser.getFlashcardsCreated());
         
-        // Test completing tests gives correct XP
-        testUser.incrementTestsCompleted();
-        assertEquals(25, testUser.getExperiencePoints()); // 5 + 20 = 25
-        assertEquals(1, testUser.getTestsCompleted());
+        // Test different study material types
+        StudyMaterial studyGuide = new StudyMaterial("test-id2", testUser.getUserId(), "Test Guide", 2);
+        testUser.addStudyMaterial(studyGuide);
+        assertEquals(20, testUser.getExperiencePoints()); // 5 + 15 = 20
         
-        // Test creating study guides gives correct XP
-        testUser.incrementStudyGuidesCreated();
-        assertEquals(40, testUser.getExperiencePoints()); // 25 + 15 = 40
-        assertEquals(1, testUser.getStudyGuidesCreated());
-    }
-    
-    @Test
-    public void testActivityLevelUp() {
-        // Add XP to get close to level up (95 XP)
-        testUser.addExperiencePoints(95);
-        assertEquals(1, testUser.getLevel());
-        
-        // Create a flashcard which gives 5 XP, should trigger level up
-        testUser.incrementFlashcardsCreated();
-        assertEquals(2, testUser.getLevel());
-        assertEquals(0, testUser.getExperiencePoints());
-        
-        // Test multiple activities causing multiple level ups
-        // Level 2 needs 200 XP to reach level 3
-        // Add 190 XP, then complete a test (20 XP) which should cause level up and have 10 XP remaining
-        testUser.addExperiencePoints(190);
-        testUser.incrementTestsCompleted();
-        assertEquals(3, testUser.getLevel());
-        assertEquals(10, testUser.getExperiencePoints());
+        StudyMaterial mockTest = new StudyMaterial("test-id3", testUser.getUserId(), "Test Exam", 3);
+        testUser.addStudyMaterial(mockTest);
+        assertEquals(40, testUser.getExperiencePoints()); // 20 + 20 = 40
     }
 } 
