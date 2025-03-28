@@ -1,11 +1,11 @@
-package comp3350.examit.business;
+package comp3350.examit.utilities;
 
 
 import comp3350.examit.application.Services;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.persistence.RatingPersistence;
 import comp3350.examit.persistence.StudyMaterialPersistence;
-import comp3350.examit.utilities.AvgRating;
+
 //using avgRating and db communcation
 public class RatingHelper {
     private static RatingPersistence RatingInstance = initializeRating();
