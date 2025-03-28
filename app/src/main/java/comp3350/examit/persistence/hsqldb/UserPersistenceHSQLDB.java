@@ -31,17 +31,8 @@ public class UserPersistenceHSQLDB implements UserPersistence {
         String username = rs.getString("username");
         String email = rs.getString("email");
         String passwordHash = rs.getString("passwordHash");
-        String userType = rs.getString("userType");
-        
         User user = null;
-        if ("Teacher".equals(userType)) {
-            // Assumes your Teacher class uses a constructor that accepts username, email, and password.
-            user = new Teacher(username, email, passwordHash);
-        } else if ("Student".equals(userType)) {
-            user = new Student(username, email, passwordHash);
-        }
-        
-        // Set the userId (since it's generated in the User constructor but we're loading from DB)
+
         if (user != null) {
             user.setUserId(userId);
 
@@ -57,7 +48,6 @@ public class UserPersistenceHSQLDB implements UserPersistence {
                 // Set XP directly (after leveling up)
                 user.addExperiencePoints(experiencePoints);
             } catch (SQLException e) {
-                // Fields might not exist yet in older database versions - ignore and use defaults
             }
         }
 

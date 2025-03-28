@@ -64,7 +64,6 @@ public class UserProfileActivity extends AppCompatActivity {
     private void updateUserInterface() {
         // Update basic profile info
         usernameText.setText(currentUser.getUsername());
-        userTypeText.setText(currentUser.getUserType());
         emailText.setText(currentUser.getEmail());
         
         // Update XP and level
