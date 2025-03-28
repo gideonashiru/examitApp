@@ -101,4 +101,13 @@
     <string name="flashcards2">Flashcards</string>
     <string name="all_studymaterials">All Study Materials</string>
     <string name="click_on_each_individual_question_and_input_your_answer">Click on each individuan question and input your answer</string>
+    <string name="profile_picture">Profile Picture</string>
+    <string name="open_folder">Open Folder</string>
+    <string name="xp">XP:</string>
+    <string name="level">Level:</string>
+    <string name="log_out">Log Out</string>
+    <string name="folders2">Folders</string>
+    <string name="title2">Title:</string>
+    <string name="content2">Content:</string>
+    <string name="foldername2">FolderName</string>
 </resources>

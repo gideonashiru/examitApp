@@ -1,8 +1,6 @@
 package comp3350.examit.presentation;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -25,6 +23,7 @@ import comp3350.examit.utilities.MaterialListAdapter;
 import comp3350.examit.persistence.StudyMaterialPersistence;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.application.Services;
+import comp3350.examit.utilities.Messages;
 import comp3350.examit.utilities.SMAccess;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -44,10 +43,6 @@ public class MaterialListActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.material_list);
 
-
-        //StudyMaterial testItem1 = new StudyMaterial("Quantum", "Planck", 1);
-        //StudyMaterial testItem2 = new StudyMaterial("Relativity", "Einstein", 2);
-        //StudyMaterial testItem3 = new StudyMaterial("Set Theory", "Contor", 3);
         try
         {
             studyMaterialDB = Services.getScPersistence();
@@ -57,9 +52,7 @@ public class MaterialListActivity extends Activity {
             for (StudyMaterial sm: materialList) {
                 SMAccess.getTags(sm, tagDB);
             }
-            //materialList.add(testItem1);
-            //materialList.add(testItem2);
-            //materialList.add(testItem3);
+
             itemArrayAdapter = new MaterialListAdapter(this, R.layout.material_item, R.id.textView1, materialList)
             {
                 @Override
@@ -94,19 +87,6 @@ public class MaterialListActivity extends Activity {
                         intent.putExtra("type", materialList.get(selectedItemPosition).getType());
                         MaterialListActivity.this.startActivity(intent);
 
-                        //Test...
-//                        TextView itemView = view.findViewById(R.id.textView1);
-//                        String title = itemView.getText().toString();
-//                        AlertDialog alertDialog = new AlertDialog.Builder(MaterialListActivity.this).create();
-//                        alertDialog.setTitle("Test!");
-//                        alertDialog.setMessage(title);
-//                        alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "Good Good",
-//                                new DialogInterface.OnClickListener() {
-//                                    public void onClick(DialogInterface dialog, int which) {
-//                                        dialog.dismiss();
-//                                    }
-//                                });
-//                        alertDialog.show();
                     } else {
                         listView.setItemChecked(position, true);
                         selectedItemPosition = position;
@@ -155,7 +135,6 @@ public class MaterialListActivity extends Activity {
     }
 
 
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -174,6 +153,15 @@ public class MaterialListActivity extends Activity {
     }
 
 
+    @Override
+    protected void onResume() {
+
+        materialList.clear();
+        materialList.addAll(studyMaterialDB.getList());
+        itemArrayAdapter.notifyDataSetChanged();
+        super.onResume();
+
+    }
 
 
 

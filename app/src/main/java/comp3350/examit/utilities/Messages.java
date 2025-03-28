@@ -1,4 +1,4 @@
-package comp3350.examit.presentation;
+package comp3350.examit.utilities;
 
 import android.app.Activity;
 import android.app.AlertDialog;

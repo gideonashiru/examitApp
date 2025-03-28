@@ -62,6 +62,10 @@ public class FlashCardSet extends StudyMaterial {
         return this.flashCardDeck;
     }
 
+    public void updateCardID (int id){
+        this.cardID = id;
+    }
+
 
 }
 

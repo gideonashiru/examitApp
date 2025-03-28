@@ -22,7 +22,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Folders"
+                android:text="@string/folders2"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -32,15 +32,18 @@
                 android:layout_height="547dp"
                 android:layout_marginTop="16dp"
                 android:choiceMode="singleChoice"
-                android:nestedScrollingEnabled="true" />
+                android:nestedScrollingEnabled="true"
+                tools:ignore="UnusedAttribute" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/OpenFolder"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:background="@android:color/holo_blue_dark"
+                android:background="@color/md_theme_primaryContainer"
                 android:onClick="viewStudyMaterial"
-                android:text="OpenFolder" />
+                android:text="@string/open_folder"
+                tools:ignore="UsingOnClickInXml,TextContrastCheck" />
 
 
         </LinearLayout>
@@ -56,7 +59,7 @@
                 android:id="@+id/materialTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Title: "
+                android:text="@string/title2"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -65,7 +68,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Content: "
+                android:text="@string/content2"
                 android:textSize="18sp" />
 
         </LinearLayout>
@@ -80,7 +83,7 @@
                 android:id="@+id/FolderName"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
-                android:text="FolderName"
+                android:text="@string/foldername2"
                 android:textSize="35sp" />
 
             <ListView
@@ -89,9 +92,12 @@
                 android:layout_height="528dp"
                 android:layout_marginTop="16dp"
                 android:choiceMode="singleChoice"
-                android:nestedScrollingEnabled="true" />
+                android:nestedScrollingEnabled="true"
+                tools:ignore="UnusedAttribute" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button"
+                android:background="@color/md_theme_primaryContainer"
                 android:id="@+id/OpenMaterial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

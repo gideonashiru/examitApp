@@ -51,6 +51,7 @@ public class RatingPersistenceHSQLDB implements RatingPersistence{
         }
         return rating;
     }
+
     //get number people that rated  the studyMaterial
     public int getRatingPeople(String StudyMaterialID){
         int ratedPeople =0 ;
