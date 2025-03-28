@@ -108,8 +108,6 @@ The project follows a **three-layer architecture** consisting of:
 ---
 
 
-
-
 ## Presentation Layer (UI)
 The **presentation layer** consists of **activities and XML layouts** that allow users to interact with the system.
 
@@ -187,13 +185,11 @@ The **persistence layer** is responsible for storing and retrieving data.
 - `PersistenceException.java` → Handles exceptions related to persistence layer failures.
 
 ## Domain Specific Object (DSO)
-- `User` -> An abstract class which holds information and content related to the User
-- `Student` -> A subclass of User
-- `Teacher` -> A subclass of User
-- `Folder` -> A class which stores a list of studyMaterial curruser have created 
-- `StudyMaterial` -> An superclass which holds information for multiple types of StudyMaterial
-- `FlashCard` -> A subclass of StudyMaterial which adds extra functionality specific to Flashcards
-- `StudyGuide` -> A subclass of StudyMaterial which adds extra functionality specific to StudyGuides
+- `User` → An abstract class that holds general information and content related to the user.
+- `Folder` → A class that stores a list of `StudyMaterial` the current user has created.
+- `StudyMaterial` → A superclass that holds shared information for various types of study materials.
+- `FlashCard` → A subclass of `StudyMaterial` that adds functionality specific to flashcards.
+- `StudyGuide` → A subclass of `StudyMaterial` that adds functionality specific to study guides.
 - `Mocktest.java` → A class for mock exams composed of questions pulled from flashcards or custom input.
-- `MockQuestion.java` → Represents individual questions used in a mocktest
-- `Tag.java` → Represents a label or keyword assigned to StudyMaterial objects for filtering or categorization.
+- `MockQuestion.java` → Represents individual questions used in a mocktest.
+- `Tag.java` → Represents a label or keyword assigned to `StudyMaterial` for filtering or categorization.
