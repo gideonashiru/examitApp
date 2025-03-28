@@ -128,13 +128,12 @@ public class AccessStudyGuides {
     @Test
     public void testGetStudyGuideByUserId() {
         // Insert a study guide with a specific owner
-        String testOwner = "test_integration_owner";
-        StudyGuide ownerGuide = new StudyGuide("Owner's Guide", testOwner, "# Owner Content");
+        StudyGuide ownerGuide = new StudyGuide("Owner's Guide", currentUser, "# Owner Content");
         mockStudyGuideDB.insertStudyGuide(ownerGuide);
 
         // Retrieve study guide by owner
-        StudyGuide retrieved = mockStudyGuideDB.getStudyGuideByUserId(testOwner);
+        StudyGuide retrieved = mockStudyGuideDB.getStudyGuideByUserId(currentUser);
         assertNotNull("Should retrieve a study guide for the owner", retrieved);
-        assertEquals("Owner should match", testOwner, retrieved.getOwner());
+        assertEquals("Owner should match", currentUser, retrieved.getOwner());
     }
 }
