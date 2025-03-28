@@ -67,8 +67,13 @@ public class AllStudyMaterialsAcceptanceTest {
     }
 
     private void searchForMaterial() {
-        onView(withId(R.id.buttonListTest)).perform(click());
 
+        try {
+            Thread.sleep(2500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
+        onView(withId(R.id.buttonListTest)).perform(click());
         ViewInteraction inputTag = Espresso.onView(ViewMatchers.withHint("Search for tags"));
         inputTag.perform(typeText("Alice"));
         closeSoftKeyboard();

@@ -39,13 +39,12 @@ public class AccessMocktests {
         // Insert the required user for foreign key constraint in study materials
         try (Connection conn = mocktestDB.connection();
              PreparedStatement stmt = conn.prepareStatement(
-                     "INSERT INTO users VALUES(?, ?, ?, ?, ?)"
+                     "INSERT INTO users VALUES(?, ?, ?, ?)"
              )) {
             stmt.setString(1, currentUser);
             stmt.setString(2, "testUser");
             stmt.setString(3, "test@example.com");
             stmt.setString(4, "passWORD");
-            stmt.setString(5, "Student");
 
             stmt.executeUpdate();
         } catch (SQLException e) {

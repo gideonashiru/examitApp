@@ -79,6 +79,11 @@ public class MocktestAcceptanceTest {
 
     private void takeTest() {
 
+        try {
+            Thread.sleep(2500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         onData(anything()).inAdapterView(withId(R.id.mocktests)).atPosition(0).perform(click());
         onView(withId(R.id.btnTakeMocktest)).perform(click());
 
@@ -94,6 +99,12 @@ public class MocktestAcceptanceTest {
     }
 
     private void createMocktest() {
+
+        try {
+            Thread.sleep(2500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         // opens mocktest feature
         onView(withId(R.id.buttonMocktest)).perform(click());
         onView(withId(R.id.btnCreateMocktest)).perform(click());

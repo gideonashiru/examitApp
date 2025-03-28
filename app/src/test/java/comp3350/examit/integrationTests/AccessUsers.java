@@ -1,4 +1,4 @@
-package comp3350.examit.business;
+package comp3350.examit.integrationTests;
 
 import static org.junit.Assert.*;
 import org.junit.After;
@@ -10,10 +10,10 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
+import comp3350.examit.business.UserSignUp;
 import comp3350.examit.objects.StudyMaterial;
 import comp3350.examit.objects.User;
 import comp3350.examit.persistence.hsqldb.UserPersistenceHSQLDB;
-import comp3350.examit.utilities.PasswordManager;
 import comp3350.examit.utils.TestUtils;
 
 public class AccessUsers {
