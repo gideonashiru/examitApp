@@ -11,6 +11,7 @@ import comp3350.examit.persistence.TagPersistence;
 public class SMAccess {
 
     public static int addTags(StudyMaterial sm, String tagString){
+
         List<Tag> listOfTags = new ArrayList<Tag>();
         List<String> listOfTagStrings = List.of(tagString.split(","));
         for(String oneString: listOfTagStrings) {
