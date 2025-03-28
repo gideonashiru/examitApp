@@ -29,17 +29,19 @@ public class UserSignUp {
             errorMessage = "Email is already registered.";
         }
 
-        // If any validation failed, return the error message.
-        if (!errorMessage.isEmpty()) {
-            return errorMessage;
+
+        //If errors were not found, add the user to db
+        if(errorMessage.isEmpty()){
+            // Hash the password before storing.
+            String hashedPassword = PasswordManager.hashPassword(password);
+            User newUser = new User(username, email, hashedPassword);
+            boolean success = userDatabase.addUser(newUser);
+            errorMessage = success ? "User signed up successfully!" : "Error: Could not create user. Try again!";
         }
 
-        // Hash the password before storing.
-        String hashedPassword = PasswordManager.hashPassword(password);
-        User newUser = new User(username, email, hashedPassword);
 
-        boolean success = userDatabase.addUser(newUser);
-        return success ? "User signed up successfully!" : "Error: Could not create user. Try again!";
+
+        return errorMessage;
     }
 
     // Checks if an email is in the current format.
