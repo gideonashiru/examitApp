@@ -45,7 +45,7 @@ public class FlashCardActivity extends AppCompatActivity {
 
         //gets user flashcards
         flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
-        listOfCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
+        listOfCardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
         homeLayout = findViewById(R.id.homeLayout);
         viewCardLayout = findViewById(R.id.viewCardLayout);
@@ -345,7 +345,7 @@ public class FlashCardActivity extends AppCompatActivity {
         }
 
         listOfCardSets.clear();
-        listOfCardSets.addAll(flashCardManager.getCurrentUserFlashCardSets( Services.getCurrentUser().getUserId() ));
+        listOfCardSets.addAll(flashCardManager.getFlashCardSets( Services.getCurrentUser().getUserId() ));
         flashCardSetArrayAdapter.notifyDataSetChanged();
         super.onResume();
 

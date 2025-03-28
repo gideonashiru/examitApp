@@ -95,6 +95,7 @@ public class MockTestManager {
     }
 
 
+    // Mocktest needs a minimum of 4 mock questions to be added to it so this method works well
     public List<String> getSubstituteAnswers(Mocktest mt, int pos) {
 
         List<MockQuestion> mockQuestionList = mt.getMocktestQuestions();

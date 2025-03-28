@@ -46,7 +46,7 @@ public class CreateMocktestActivity extends AppCompatActivity {
 
         mocktestManager = new MockTestManager(this, Services.getMocktestDBPersistence());
         FlashCardManager flashCardManager = new FlashCardManager(this, Services.getFlashCardDBPersistence());
-        flashCardSets = flashCardManager.getCurrentUserFlashCardSets(Services.getCurrentUser().getUserId() );
+        flashCardSets = flashCardManager.getFlashCardSets(Services.getCurrentUser().getUserId() );
 
 
         promptMocktestName();

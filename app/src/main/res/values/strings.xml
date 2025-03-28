@@ -27,4 +27,22 @@
     <string name="Folder">Folder</string>
     <string name="Study_guides">Study_guides</string>
     <string name="study_guidess">Study guides</string>
+    <string name="your_flashcard_sets">Your Flashcard Sets</string>
+    <string name="create_new_flashcard">Create New Flashcard</string>
+    <string name="choose_a_flashcard_set_to_open_or_delete">Choose a flashcard set to open or delete:</string>
+    <string name="open_flashcard_set">Open Flashcard Set</string>
+    <string name="delete_flashcard_set">Delete Flashcard Set</string>
+    <string name="deck">Deck \' \'</string>
+    <string name="click_on_each_flashcard_below_to_flip_back_and_forth_though_it_s_question_and_answer">Click on each flashcard below to flip back and forth though it\'s question and answer:</string>
+    <string name="delete_or_edit_selected_flashcard">Delete or Edit selected flashcard:</string>
+    <string name="delete_flashcard">Delete Flashcard</string>
+    <string name="edit_flashcard">Edit Flashcard</string>
+    <string name="flashcards2">Flashcards</string>
+    <string name="take_test">Take Test</string>
+    <string name="create_test">Create Test</string>
+    <string name="delete_test">Delete Test</string>
+    <string name="test_name">test name</string>
+    <string name="click_on_each_individual_question_and_input_your_answer">Click on each individual question and input your answer:</string>
+    <string name="submit_test">Submit Test</string>
+    <string name="all_studymaterials">All StudyMaterials</string>
 </resources>

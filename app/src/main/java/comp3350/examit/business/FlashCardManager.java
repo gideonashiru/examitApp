@@ -19,7 +19,7 @@ public class FlashCardManager {
         this.flashCardPersistence = fp;
     }
 
-    public List<FlashCardSet> getCurrentUserFlashCardSets(String currUser) {
+    public List<FlashCardSet> getFlashCardSets(String currUser) {
         return this.flashCardPersistence.getCurrentUserFlashCardSets(currUser);
     }
 
@@ -39,7 +39,7 @@ public class FlashCardManager {
     }
 
     public boolean isSetNameValid(String name, String currUserID) {
-        List<FlashCardSet> allCardSets = getCurrentUserFlashCardSets(currUserID);
+        List<FlashCardSet> allCardSets = getFlashCardSets(currUserID);
         boolean result = true;
         int index = 0;
 
@@ -87,7 +87,7 @@ public class FlashCardManager {
         }
     }
 
-    private void showToast(String message) {
+    public void showToast(String message) {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
     }
 

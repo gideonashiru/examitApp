@@ -1,38 +1,59 @@
 package comp3350.examit.business;
 
-import org.junit.Test;
 import static org.junit.Assert.*;
+
+import java.util.List;
+
+import org.junit.Before;
+import org.junit.Test;
 
 import comp3350.examit.objects.FlashCard;
 
 public class FlashCardSetTest {
+    private FlashCardSet flashCardSet;
 
-    private FlashCardSet cardSet;
-
-
-    @Test
-    public void testConstructor(){
-        FlashCard flashCard1 = new FlashCard("Hi","hello");
-        FlashCard flashCard2 = new FlashCard("HIIII","hello");
-
-
-        cardSet = new FlashCardSet("COMP 3350 MIDTERM", "me");
-        assertEquals(cardSet.getDeckName(), "COMP 3350 MIDTERM");
-
-        cardSet.addFlashcard(flashCard1);
-        assertEquals(1, cardSet.getflashCards().size());
-        assertEquals(flashCard1, cardSet.getflashCards().get(0));
-
-
-        cardSet.addFlashcard(flashCard2);
-        cardSet.removeFlashcard(flashCard1);
-        assertEquals(1, cardSet.getflashCards().size());
-        assertEquals(flashCard2, cardSet.getflashCards().get(0));
-
-        cardSet.addFlashcard(flashCard1);
-        cardSet.addFlashcard(flashCard2);
-        assertEquals(3, cardSet.getflashCards().size());
-
+    @Before
+    public void setUp() {
+        flashCardSet = new FlashCardSet("Test Deck", "User1");
     }
 
+    @Test
+    public void testDeckInitialization() {
+        assertEquals("Test Deck", flashCardSet.getDeckName());
+        assertTrue(flashCardSet.getflashCards().isEmpty());
+    }
+
+    @Test
+    public void testAddFlashCard() {
+        FlashCard flashCard = new FlashCard("Question 1", "Answer 1");
+        flashCardSet.addFlashcard(flashCard);
+        List<FlashCard> cards = flashCardSet.getflashCards();
+
+        assertEquals(1, cards.size());
+        assertEquals("Question 1", cards.get(0).getQuestion());
+    }
+
+    @Test
+    public void testRemoveFlashCard() {
+        FlashCard flashCard = new FlashCard("Question 1", "Answer 1");
+        flashCardSet.addFlashcard(flashCard);
+        flashCardSet.removeFlashcard(flashCard);
+
+        assertTrue(flashCardSet.getflashCards().isEmpty());
+    }
+
+    @Test
+    public void testEditDeckName() {
+        flashCardSet.editDeckName("New Deck Name");
+        assertEquals("New Deck Name", flashCardSet.getDeckName());
+    }
+
+    @Test
+    public void testIncrementCardID() {
+        int firstID = flashCardSet.incrementCardID();
+        int secondID = flashCardSet.incrementCardID();
+
+        assertEquals(0, firstID);
+        assertEquals(1, secondID);
+    }
 }
