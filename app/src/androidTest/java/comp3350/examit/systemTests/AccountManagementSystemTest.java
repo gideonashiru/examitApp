@@ -57,6 +57,11 @@ public class AccountManagementSystemTest {
         // 6. On HomePageActivity, click the "Login" button.
         onView(withId(R.id.buttonLogin)).perform(click());
 
+        try {
+            Thread.sleep(1500);
+        }catch (InterruptedException e){
+            e.printStackTrace(); }
+
         // 7. On the LoginActivity, fill out the login form.
         onView(withId(R.id.editTextEmail)).perform(typeText("testuser@example.com"));
         onView(withId(R.id.editTextPassword)).perform(typeText("Password123"));
